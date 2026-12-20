@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:compileSdkVersion="37" android:compileSdkVersionCodename="17" package="io.github.cherwing.mixspacepp" platformBuildVersionCode="37" platformBuildVersionName="17">
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"/>
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <data android:scheme="https"/>
+        </intent>
+        <package android:name="com.miui.securitycore"/>
+    </queries>
+    <application android:allowBackup="false" android:description="@string/module_description" android:hasCode="true" android:icon="@drawable/ic_launcher" android:label="MiXspace++" android:name=".ModuleApplication" android:theme="@style/AppTheme">
+        <activity android:exported="true" android:name=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+                <category android:name="de.robv.android.xposed.category.MODULE_SETTINGS"/>
+            </intent-filter>
+        </activity>
+        <activity android:exported="false" android:label="分身管理" android:name=".ManagementActivity"/>
+        <provider android:authorities="io.github.cherwing.mixspacepp.XposedService" android:exported="true" android:name="io.github.libxposed.service.XposedProvider"/>
+    </application>
+</manifest>

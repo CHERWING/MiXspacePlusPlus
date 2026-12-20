@@ -1,0 +1,15 @@
+version: 3.0.3
+apkFileName: bridge.apk
+usesFramework:
+  ids:
+  - 1
+sdkInfo:
+  minSdkVersion: 26
+  targetSdkVersion: 37
+versionInfo:
+  versionCode: 10027
+  versionName: 1.2.7
+resourcesInfo:
+  packageId: 127
+doNotCompress:
+- arsc
