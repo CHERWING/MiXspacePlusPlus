@@ -56,6 +56,8 @@ public final class ManagementActivity extends Activity {
     private final Map<Integer, Set<String>> slotApps = new HashMap<>();
     private final Set<Integer> spaces = new HashSet<>();
     private boolean busy;
+    private Activity host;
+    private Activity ctx() { return host != null ? host : this; }
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
@@ -64,6 +66,7 @@ public final class ManagementActivity extends Activity {
 
     /** Embed management UI inside MainActivity tab (no separate page). */
     public android.view.View embed(Activity host) {
+        this.host = host;
         attachBaseContext(host);
         return buildContent();
     }
@@ -450,7 +453,7 @@ public final class ManagementActivity extends Activity {
         box.addView(list, new LinearLayout.LayoutParams(-1, dp(420)));
         // Same stacked-layer fix as the file-explorer picker: no dialog
         // button panel, cancel row inside the card, transparent window.
-        AlertDialog dialog = new AlertDialog.Builder(this)
+        AlertDialog dialog = new AlertDialog.Builder(ctx())
                 .setView(box)
                 .create();
         if (dialog.getWindow() != null)
@@ -476,7 +479,7 @@ public final class ManagementActivity extends Activity {
         list.setOnItemClickListener((parent, view, position, id) -> {
             String pkg = shown.get(position).packageName;
             dialog.dismiss();
-            new AlertDialog.Builder(this)
+            new AlertDialog.Builder(ctx())
                     .setTitle("确认创建")
                     .setMessage("为「" + label(pkg) + "」创建" + CloneSlots.description(slot)
                             + "（用户ID " + slot + "）？")
@@ -489,7 +492,7 @@ public final class ManagementActivity extends Activity {
     }
 
     private void confirmDelete(String pkg, int slot) {
-        new AlertDialog.Builder(this)
+        new AlertDialog.Builder(ctx())
                 .setTitle("确认删除分身")
                 .setMessage("删除「" + label(pkg) + "」的" + CloneSlots.description(slot)
                         + "（" + slot + "）？该分身的全部应用数据会被清除。")
@@ -505,7 +508,7 @@ public final class ManagementActivity extends Activity {
         statusView.setText(doing);
         su(command, (out, code) -> {
             busy = false;
-            Toast.makeText(this, code == 0 ? "操作完成" : "操作失败（exit=" + code + "）",
+            Toast.makeText(ctx(), code == 0 ? "操作完成" : "操作失败（exit=" + code + "）",
                     Toast.LENGTH_LONG).show();
             statusView.setText(out);
             refresh();
