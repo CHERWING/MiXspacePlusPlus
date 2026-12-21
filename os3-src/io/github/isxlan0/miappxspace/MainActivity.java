@@ -63,7 +63,7 @@ public final class MainActivity extends Activity {
     private View homePage() {
         LinearLayout root = pageRoot();
         root.addView(text("MiXspace++", 34, ink, true));
-        TextView subtitle = text("多分身模块 · 1.2.18 · HyperOS 3 / 4", 14, muted, false);
+        TextView subtitle = text("多分身模块 · 1.2.19 · HyperOS 3 / 4", 14, muted, false);
         subtitle.setPadding(dp(2), dp(6), 0, dp(24));
         root.addView(subtitle);
 
@@ -96,9 +96,9 @@ public final class MainActivity extends Activity {
         LinearLayout about = cardBox();
         about.addView(body("模块额外增加系统分身数量，使系统最多支持 9 个分身（系统自带一个，模块提供八个位置：998 / 997 / 996 / 995 / 994 / 993 / 992 / 991）。支持 HyperOS 3 / HyperOS 4 双兼容。"));
         about.addView(dividerView());
-        about.addView(infoRow("版本", "1.2.18（10038）"));
+        about.addView(infoRow("版本", "1.2.19（10039）"));
         about.addView(infoRow("作者", "CHERWIN"));
-        about.addView(infoRow("模块 ID", "miapp_xspace"));
+        about.addView(infoRow("模块 ID", "mi_xspace_pp"));
         about.addView(infoRow("包名", "io.github.cherwing.mixspacepp"));
         root.addView(about);
         return scrollWrap(root);

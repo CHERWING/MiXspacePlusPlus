@@ -103,9 +103,9 @@
 - **命令行**（root shell）：
 
   ```sh
-  /data/adb/modules/miapp_xspace/bin/miapp status
-  /data/adb/modules/miapp_xspace/bin/miapp create com.tencent.mm 998
-  /data/adb/modules/miapp_xspace/bin/miapp remove com.tencent.mm 998
+  /data/adb/modules/mi_xspace_pp/bin/miapp status
+  /data/adb/modules/mi_xspace_pp/bin/miapp create com.tencent.mm 998
+  /data/adb/modules/mi_xspace_pp/bin/miapp remove com.tencent.mm 998
   ```
 
   槽位顺序为 999（应用2，系统分身）、998（应用3）、997（应用4）……删除会清除对应分身数据。
@@ -116,7 +116,7 @@
 2. 再卸载 LSPosed 模块 APK；
 3. 最后在 KernelSU / Magisk 管理器中卸载本模块。
 
-出现桌面或 system_server 异常时，可在管理器中禁用 / 删除模块后重启；无法开机时进 Recovery 删除 `/data/adb/modules/miapp_xspace` 目录。
+出现桌面或 system_server 异常时，可在管理器中禁用 / 删除模块后重启；无法开机时进 Recovery 删除 `/data/adb/modules/mi_xspace_pp` 目录。
 
 ## ⚠️ 已知限制
 

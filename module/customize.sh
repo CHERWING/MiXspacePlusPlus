@@ -29,7 +29,7 @@ fi
 rmdir "$MODPATH/.native-prepare/system_ext" "$MODPATH/.native-prepare" || miapp_abort "无法清理临时目录。"
 miapp_print "- 系统原始库已提取；后续开机自动检查 OTA 变化。"
 miapp_print "- 模块额外增加系统分身数量,使系统最多支持9个分身(系统自带一个+模块提供八个位置:998/997/996/995/994/993/992/991)。"
-miapp_print "- 模块开源地址: https://github.com/CHERWING/MiXspacePlusPlus"
+miapp_print "- 模块开源地址: https://github.com/CHERWING/MiXspace++"
 miapp_print "- 原项目(上游): https://github.com/isxlan0/MiAppRepeatedlyPass"
 if [ -f "$DATA_DIR/registry.properties" ]; then
   grep -q '^alias\.' "$DATA_DIR/registry.properties" && miapp_abort "请先使用旧版 remove-all 清理包别名实例。"

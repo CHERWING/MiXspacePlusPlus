@@ -48,7 +48,7 @@ import java.util.TreeMap;
  * listed as clones; system packages present in a space are hidden.
  */
 public final class ManagementActivity extends Activity {
-    private static final String CLI = "/data/adb/modules/miapp_xspace/bin/miapp";
+    private static final String CLI = "/data/adb/modules/mi_xspace_pp/bin/miapp";
     private LinearLayout content;
     private TextView statusView;
     private int background, surface, ink, muted, accent, border;

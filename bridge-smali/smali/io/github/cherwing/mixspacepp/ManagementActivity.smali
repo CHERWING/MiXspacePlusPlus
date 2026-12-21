@@ -13,7 +13,7 @@
 
 
 # static fields
-.field private static final CLI:Ljava/lang/String; = "/data/adb/modules/miapp_xspace/bin/miapp"
+.field private static final CLI:Ljava/lang/String; = "/data/adb/modules/mi_xspace_pp/bin/miapp"
 
 
 # instance fields
@@ -960,7 +960,7 @@
 
     invoke-direct {p3}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string p4, "/data/adb/modules/miapp_xspace/bin/miapp remove "
+    const-string p4, "/data/adb/modules/mi_xspace_pp/bin/miapp remove "
 
     invoke-virtual {p3, p4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1092,7 +1092,7 @@
 
     invoke-direct {p3}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string p4, "/data/adb/modules/miapp_xspace/bin/miapp create "
+    const-string p4, "/data/adb/modules/mi_xspace_pp/bin/miapp create "
 
     invoke-virtual {p3, p4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2517,7 +2517,7 @@
 
     invoke-direct {v0, p0}, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda12;-><init>(Lio/github/cherwing/mixspacepp/ManagementActivity;)V
 
-    const-string v1, "/data/adb/modules/miapp_xspace/bin/miapp list; echo ---999---; cmd package list packages --user 999 2>/dev/null; echo ---STATUS---; /data/adb/modules/miapp_xspace/bin/miapp status 2>&1"
+    const-string v1, "/data/adb/modules/mi_xspace_pp/bin/miapp list; echo ---999---; cmd package list packages --user 999 2>/dev/null; echo ---STATUS---; /data/adb/modules/mi_xspace_pp/bin/miapp status 2>&1"
 
     invoke-direct {p0, v1, v0}, Lio/github/cherwing/mixspacepp/ManagementActivity;->su(Ljava/lang/String;Lio/github/cherwing/mixspacepp/ManagementActivity$Done;)V
 
