@@ -4,7 +4,7 @@
 
 
 # static fields
-.field static final DESCRIPTION:Ljava/lang/String; = "\u989d\u5916\u589e\u52a0\u7cfb\u7edf\u5206\u8eab\u6570\u91cf,\u4f7f\u7cfb\u7edf\u6700\u591a\u652f\u63019\u4e2a\u5206\u8eab(\u7cfb\u7edf\u81ea\u5e26\u4e00\u4e2a+\u6a21\u5757\u63d0\u4f9b\u516b\u4e2a\u4f4d\u7f6e) Github:isxlan0/MiAppRepeatedlyPass"
+.field static final DESCRIPTION:Ljava/lang/String; = "\u989d\u5916\u589e\u52a0\u7cfb\u7edf\u5206\u8eab\u6570\u91cf,\u4f7f\u7cfb\u7edf\u6700\u591a\u652f\u63019\u4e2a\u5206\u8eab(\u7cfb\u7edf\u81ea\u5e26\u4e00\u4e2a+\u6a21\u5757\u63d0\u4f9b\u516b\u4e2a\u4f4d\u7f6e) Github:CHERWING/MiXspacePlusPlus"
 
 .field static final NORMAL:Ljava/lang/String; = "\u2713 \u6b63\u5e38\u8fd0\u884c\u4e2d"
 
@@ -729,7 +729,7 @@
 
     move-result-object v1
 
-    const-string v2, "] \u989d\u5916\u589e\u52a0\u7cfb\u7edf\u5206\u8eab\u6570\u91cf,\u4f7f\u7cfb\u7edf\u6700\u591a\u652f\u63019\u4e2a\u5206\u8eab(\u7cfb\u7edf\u81ea\u5e26\u4e00\u4e2a+\u6a21\u5757\u63d0\u4f9b\u516b\u4e2a\u4f4d\u7f6e) Github:isxlan0/MiAppRepeatedlyPass"
+    const-string v2, "] \u989d\u5916\u589e\u52a0\u7cfb\u7edf\u5206\u8eab\u6570\u91cf,\u4f7f\u7cfb\u7edf\u6700\u591a\u652f\u63019\u4e2a\u5206\u8eab(\u7cfb\u7edf\u81ea\u5e26\u4e00\u4e2a+\u6a21\u5757\u63d0\u4f9b\u516b\u4e2a\u4f4d\u7f6e) Github:CHERWING/MiXspacePlusPlus"
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
