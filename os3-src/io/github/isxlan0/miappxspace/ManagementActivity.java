@@ -315,6 +315,8 @@ public final class ManagementActivity extends Activity {
             chevron.setTextColor(muted);
             row.addView(chevron);
             row.setOnClickListener(v -> pickApp(slot));
+            if (exists && slot != 999)
+                row.setOnLongClickListener(v -> { confirmRemoveSpace(slot); return true; });
             slots.addView(row, new LinearLayout.LayoutParams(-1, -2));
             if (id > 991) {
                 View divider = new View(this);
@@ -372,6 +374,7 @@ public final class ManagementActivity extends Activity {
                 del.setOnClickListener(v -> confirmDelete(target, slot));
                 row.addView(del);
             }
+            row.setOnClickListener(v -> cloneActions(target, slot));
             clonesCard.addView(row, new LinearLayout.LayoutParams(-1, -2));
         }
         actionButton(clonesCard, "刷新").setOnClickListener(v -> refresh());
@@ -491,6 +494,59 @@ public final class ManagementActivity extends Activity {
                     .show();
         });
         dialog.show();
+    }
+
+    private void cloneActions(String pkg, int slot) {
+        String[] items = slot == 999
+                ? new String[]{"启动", "改名", "清除数据"}
+                : new String[]{"启动", "改名", "清除数据", "删除分身"};
+        new AlertDialog.Builder(ctx())
+                .setTitle(label(pkg) + " · " + CloneSlots.description(slot))
+                .setItems(items, (d, which) -> {
+                    if (which == 0) operate(CLI + " start " + pkg + " " + slot, "正在启动…");
+                    else if (which == 1) renameDialog(pkg, slot);
+                    else if (which == 2) confirmClear(pkg, slot);
+                    else confirmDelete(pkg, slot);
+                })
+                .show();
+    }
+
+    private void renameDialog(String pkg, int slot) {
+        EditText input = new EditText(ctx());
+        input.setHint("留空恢复默认名称");
+        input.setSingleLine(true);
+        new AlertDialog.Builder(ctx())
+                .setTitle("改名 · " + label(pkg) + CloneSlots.description(slot).replace("分身 ", ""))
+                .setView(input)
+                .setPositiveButton("保存", (d, w) -> {
+                    String name = input.getText().toString().trim().replace("'", "");
+                    operate(CLI + " rename " + pkg + " " + slot
+                            + (name.isEmpty() ? "" : " '" + name + "'"), "正在改名…");
+                })
+                .setNegativeButton("取消", null)
+                .show();
+    }
+
+    private void confirmClear(String pkg, int slot) {
+        new AlertDialog.Builder(ctx())
+                .setTitle("清除数据")
+                .setMessage("清除「" + label(pkg) + "」" + CloneSlots.description(slot)
+                        + "的全部应用数据？分身本身保留，账号需重新登录。")
+                .setPositiveButton("清除", (d, w) -> operate(
+                        "pm clear --user " + slot + " " + pkg, "正在清除数据…"))
+                .setNegativeButton("取消", null)
+                .show();
+    }
+
+    private void confirmRemoveSpace(int slot) {
+        new AlertDialog.Builder(ctx())
+                .setTitle("删除整个槽位")
+                .setMessage("删除" + CloneSlots.description(slot) + "（用户ID " + slot
+                        + "）整个空间？该槽位全部应用分身和数据都会被清除。")
+                .setPositiveButton("删除", (d, w) -> operate(
+                        CLI + " remove-space " + slot, "正在删除槽位…"))
+                .setNegativeButton("取消", null)
+                .show();
     }
 
     private void confirmDelete(String pkg, int slot) {

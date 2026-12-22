@@ -3,7 +3,7 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Lio/github/cherwing/mixspacepp/ManagementActivity$Done;
+.implements Ljava/util/Comparator;
 
 
 # instance fields
@@ -24,13 +24,19 @@
 
 
 # virtual methods
-.method public final run(Ljava/lang/String;I)V
+.method public final compare(Ljava/lang/Object;Ljava/lang/Object;)I
     .locals 1
 
     .line 0
     iget-object v0, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda12;->f$0:Lio/github/cherwing/mixspacepp/ManagementActivity;
 
-    invoke-static {v0, p1, p2}, Lio/github/cherwing/mixspacepp/ManagementActivity;->$r8$lambda$yqPyPtwaY_SPK2DeIDUV5Fw70ZM(Lio/github/cherwing/mixspacepp/ManagementActivity;Ljava/lang/String;I)V
+    check-cast p1, Landroid/content/pm/ApplicationInfo;
 
-    return-void
+    check-cast p2, Landroid/content/pm/ApplicationInfo;
+
+    invoke-static {v0, p1, p2}, Lio/github/cherwing/mixspacepp/ManagementActivity;->$r8$lambda$EcuICSRJF3GN-vY_InND3JfDZ6M(Lio/github/cherwing/mixspacepp/ManagementActivity;Landroid/content/pm/ApplicationInfo;Landroid/content/pm/ApplicationInfo;)I
+
+    move-result p1
+
+    return p1
 .end method

@@ -3,15 +3,21 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Ljava/util/function/Predicate;
+.implements Landroid/widget/AdapterView$OnItemClickListener;
 
 
 # instance fields
 .field public final synthetic f$0:Lio/github/cherwing/mixspacepp/ManagementActivity;
 
+.field public final synthetic f$1:Ljava/util/List;
+
+.field public final synthetic f$2:Landroid/app/AlertDialog;
+
+.field public final synthetic f$3:I
+
 
 # direct methods
-.method public synthetic constructor <init>(Lio/github/cherwing/mixspacepp/ManagementActivity;)V
+.method public synthetic constructor <init>(Lio/github/cherwing/mixspacepp/ManagementActivity;Ljava/util/List;Landroid/app/AlertDialog;I)V
     .locals 0
 
     .line 0
@@ -19,22 +25,38 @@
 
     iput-object p1, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda14;->f$0:Lio/github/cherwing/mixspacepp/ManagementActivity;
 
+    iput-object p2, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda14;->f$1:Ljava/util/List;
+
+    iput-object p3, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda14;->f$2:Landroid/app/AlertDialog;
+
+    iput p4, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda14;->f$3:I
+
     return-void
 .end method
 
 
 # virtual methods
-.method public final test(Ljava/lang/Object;)Z
-    .locals 1
+.method public final onItemClick(Landroid/widget/AdapterView;Landroid/view/View;IJ)V
+    .locals 9
 
     .line 0
     iget-object v0, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda14;->f$0:Lio/github/cherwing/mixspacepp/ManagementActivity;
 
-    check-cast p1, Ljava/lang/String;
+    iget-object v1, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda14;->f$1:Ljava/util/List;
 
-    invoke-static {v0, p1}, Lio/github/cherwing/mixspacepp/ManagementActivity;->$r8$lambda$cy2kEcCcEsJFjltT_ItJfsdRBzs(Lio/github/cherwing/mixspacepp/ManagementActivity;Ljava/lang/String;)Z
+    iget-object v2, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda14;->f$2:Landroid/app/AlertDialog;
 
-    move-result p1
+    iget v3, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda14;->f$3:I
 
-    return p1
+    move-object v4, p1
+
+    move-object v5, p2
+
+    move v6, p3
+
+    move-wide v7, p4
+
+    invoke-static/range {v0 .. v8}, Lio/github/cherwing/mixspacepp/ManagementActivity;->$r8$lambda$c-DF9v1pH8ZoLOJ6M5HFqlQP7DE(Lio/github/cherwing/mixspacepp/ManagementActivity;Ljava/util/List;Landroid/app/AlertDialog;ILandroid/widget/AdapterView;Landroid/view/View;IJ)V
+
+    return-void
 .end method

@@ -36,7 +36,7 @@
         }
     .end annotation
 
-    .line 466
+    .line 469
     iput-object p1, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$2;->this$0:Lio/github/cherwing/mixspacepp/ManagementActivity;
 
     iput-object p2, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$2;->val$shown:Ljava/util/List;
@@ -55,21 +55,21 @@
 .method public afterTextChanged(Landroid/text/Editable;)V
     .locals 0
 
-    .line 477
+    .line 480
     return-void
 .end method
 
 .method public beforeTextChanged(Ljava/lang/CharSequence;III)V
     .locals 0
 
-    .line 467
+    .line 470
     return-void
 .end method
 
 .method public onTextChanged(Ljava/lang/CharSequence;III)V
     .locals 1
 
-    .line 469
+    .line 472
     invoke-interface {p1}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
 
     move-result-object p1
@@ -84,12 +84,12 @@
 
     move-result-object p1
 
-    .line 470
+    .line 473
     iget-object p2, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$2;->val$shown:Ljava/util/List;
 
     invoke-interface {p2}, Ljava/util/List;->clear()V
 
-    .line 471
+    .line 474
     iget-object p2, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$2;->val$apps:Ljava/util/List;
 
     invoke-interface {p2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -109,7 +109,7 @@
 
     check-cast p3, Landroid/content/pm/ApplicationInfo;
 
-    .line 472
+    .line 475
     invoke-virtual {p1}, Ljava/lang/String;->isEmpty()Z
 
     move-result p4
@@ -140,7 +140,7 @@
 
     sget-object v0, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
 
-    .line 473
+    .line 476
     invoke-virtual {p4, v0}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
 
     move-result-object p4
@@ -151,22 +151,22 @@
 
     if-eqz p4, :cond_1
 
-    .line 474
+    .line 477
     :cond_0
     iget-object p4, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$2;->val$shown:Ljava/util/List;
 
     invoke-interface {p4, p3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 472
+    .line 475
     :cond_1
     goto :goto_0
 
-    .line 475
+    .line 478
     :cond_2
     iget-object p1, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$2;->val$adapter:Landroid/widget/BaseAdapter;
 
     invoke-virtual {p1}, Landroid/widget/BaseAdapter;->notifyDataSetChanged()V
 
-    .line 476
+    .line 479
     return-void
 .end method

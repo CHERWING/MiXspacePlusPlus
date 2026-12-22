@@ -3,46 +3,30 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Landroid/content/DialogInterface$OnClickListener;
-
-
-# instance fields
-.field public final synthetic f$0:Lio/github/cherwing/mixspacepp/ManagementActivity;
-
-.field public final synthetic f$1:Ljava/lang/String;
-
-.field public final synthetic f$2:I
+.implements Ljava/util/function/Function;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lio/github/cherwing/mixspacepp/ManagementActivity;Ljava/lang/String;I)V
+.method public synthetic constructor <init>()V
     .locals 0
 
     .line 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-
-    iput-object p1, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda8;->f$0:Lio/github/cherwing/mixspacepp/ManagementActivity;
-
-    iput-object p2, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda8;->f$1:Ljava/lang/String;
-
-    iput p3, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda8;->f$2:I
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final onClick(Landroid/content/DialogInterface;I)V
-    .locals 3
+.method public final apply(Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 0
 
     .line 0
-    iget-object v0, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda8;->f$0:Lio/github/cherwing/mixspacepp/ManagementActivity;
+    check-cast p1, Ljava/lang/Integer;
 
-    iget-object v1, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda8;->f$1:Ljava/lang/String;
+    invoke-static {p1}, Lio/github/cherwing/mixspacepp/ManagementActivity;->lambda$parseRefresh$4(Ljava/lang/Integer;)Ljava/util/Set;
 
-    iget v2, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda8;->f$2:I
+    move-result-object p1
 
-    invoke-static {v0, v1, v2, p1, p2}, Lio/github/cherwing/mixspacepp/ManagementActivity;->$r8$lambda$QSB0sDwBmYqtydkPVrYfrcMfElE(Lio/github/cherwing/mixspacepp/ManagementActivity;Ljava/lang/String;ILandroid/content/DialogInterface;I)V
-
-    return-void
+    return-object p1
 .end method

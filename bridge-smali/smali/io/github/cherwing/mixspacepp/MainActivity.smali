@@ -659,7 +659,7 @@
     .line 66
     iget v1, p0, Lio/github/cherwing/mixspacepp/MainActivity;->muted:I
 
-    const-string v2, "\u591a\u5206\u8eab\u6a21\u5757 \u00b7 1.2.23 \u00b7 HyperOS 3 / 4"
+    const-string v2, "\u591a\u5206\u8eab\u6a21\u5757 \u00b7 1.2.24 \u00b7 HyperOS 3 / 4"
 
     const/16 v3, 0xe
 
@@ -920,7 +920,7 @@
     .line 99
     const-string v2, "\u7248\u672c"
 
-    const-string v3, "1.2.23\uff0810043\uff09"
+    const-string v3, "1.2.24\uff0810044\uff09"
 
     invoke-direct {p0, v2, v3}, Lio/github/cherwing/mixspacepp/MainActivity;->infoRow(Ljava/lang/String;Ljava/lang/String;)Landroid/view/View;
 

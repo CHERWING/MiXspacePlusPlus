@@ -3,15 +3,19 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Ljava/util/Comparator;
+.implements Landroid/content/DialogInterface$OnClickListener;
 
 
 # instance fields
 .field public final synthetic f$0:Lio/github/cherwing/mixspacepp/ManagementActivity;
 
+.field public final synthetic f$1:Ljava/lang/String;
+
+.field public final synthetic f$2:I
+
 
 # direct methods
-.method public synthetic constructor <init>(Lio/github/cherwing/mixspacepp/ManagementActivity;)V
+.method public synthetic constructor <init>(Lio/github/cherwing/mixspacepp/ManagementActivity;Ljava/lang/String;I)V
     .locals 0
 
     .line 0
@@ -19,24 +23,26 @@
 
     iput-object p1, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda9;->f$0:Lio/github/cherwing/mixspacepp/ManagementActivity;
 
+    iput-object p2, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda9;->f$1:Ljava/lang/String;
+
+    iput p3, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda9;->f$2:I
+
     return-void
 .end method
 
 
 # virtual methods
-.method public final compare(Ljava/lang/Object;Ljava/lang/Object;)I
-    .locals 1
+.method public final onClick(Landroid/content/DialogInterface;I)V
+    .locals 3
 
     .line 0
     iget-object v0, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda9;->f$0:Lio/github/cherwing/mixspacepp/ManagementActivity;
 
-    check-cast p1, Landroid/content/pm/ApplicationInfo;
+    iget-object v1, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda9;->f$1:Ljava/lang/String;
 
-    check-cast p2, Landroid/content/pm/ApplicationInfo;
+    iget v2, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda9;->f$2:I
 
-    invoke-static {v0, p1, p2}, Lio/github/cherwing/mixspacepp/ManagementActivity;->$r8$lambda$pYcvJPe0DmKZzdViqtDeUCiTNo4(Lio/github/cherwing/mixspacepp/ManagementActivity;Landroid/content/pm/ApplicationInfo;Landroid/content/pm/ApplicationInfo;)I
+    invoke-static {v0, v1, v2, p1, p2}, Lio/github/cherwing/mixspacepp/ManagementActivity;->$r8$lambda$4Xzg9eRa6OYXiy3YUCniYv9BLSQ(Lio/github/cherwing/mixspacepp/ManagementActivity;Ljava/lang/String;ILandroid/content/DialogInterface;I)V
 
-    move-result p1
-
-    return p1
+    return-void
 .end method

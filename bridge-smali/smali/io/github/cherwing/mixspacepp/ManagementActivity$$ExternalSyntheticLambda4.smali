@@ -3,28 +3,46 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Landroid/view/View$OnApplyWindowInsetsListener;
+.implements Landroid/view/View$OnClickListener;
+
+
+# instance fields
+.field public final synthetic f$0:Lio/github/cherwing/mixspacepp/ManagementActivity;
+
+.field public final synthetic f$1:Ljava/lang/String;
+
+.field public final synthetic f$2:I
 
 
 # direct methods
-.method public synthetic constructor <init>()V
+.method public synthetic constructor <init>(Lio/github/cherwing/mixspacepp/ManagementActivity;Ljava/lang/String;I)V
     .locals 0
 
     .line 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda4;->f$0:Lio/github/cherwing/mixspacepp/ManagementActivity;
+
+    iput-object p2, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda4;->f$1:Ljava/lang/String;
+
+    iput p3, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda4;->f$2:I
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final onApplyWindowInsets(Landroid/view/View;Landroid/view/WindowInsets;)Landroid/view/WindowInsets;
-    .locals 0
+.method public final onClick(Landroid/view/View;)V
+    .locals 3
 
     .line 0
-    invoke-static {p1, p2}, Lio/github/cherwing/mixspacepp/ManagementActivity;->lambda$buildContent$0(Landroid/view/View;Landroid/view/WindowInsets;)Landroid/view/WindowInsets;
+    iget-object v0, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda4;->f$0:Lio/github/cherwing/mixspacepp/ManagementActivity;
 
-    move-result-object p1
+    iget-object v1, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda4;->f$1:Ljava/lang/String;
 
-    return-object p1
+    iget v2, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda4;->f$2:I
+
+    invoke-static {v0, v1, v2, p1}, Lio/github/cherwing/mixspacepp/ManagementActivity;->$r8$lambda$xweYa3TF23755bR9CcHOa2Mpm48(Lio/github/cherwing/mixspacepp/ManagementActivity;Ljava/lang/String;ILandroid/view/View;)V
+
+    return-void
 .end method

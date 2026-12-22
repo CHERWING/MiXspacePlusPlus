@@ -3,7 +3,7 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Ljava/util/function/Function;
+.implements Landroid/view/View$OnApplyWindowInsetsListener;
 
 
 # direct methods
@@ -18,13 +18,11 @@
 
 
 # virtual methods
-.method public final apply(Ljava/lang/Object;)Ljava/lang/Object;
+.method public final onApplyWindowInsets(Landroid/view/View;Landroid/view/WindowInsets;)Landroid/view/WindowInsets;
     .locals 0
 
     .line 0
-    check-cast p1, Ljava/lang/Integer;
-
-    invoke-static {p1}, Lio/github/cherwing/mixspacepp/ManagementActivity;->lambda$parseRefresh$4(Ljava/lang/Integer;)Ljava/util/Set;
+    invoke-static {p1, p2}, Lio/github/cherwing/mixspacepp/ManagementActivity;->lambda$buildContent$0(Landroid/view/View;Landroid/view/WindowInsets;)Landroid/view/WindowInsets;
 
     move-result-object p1
 
