@@ -79,10 +79,10 @@
     return-void
 .end method
 
-.method public static synthetic $r8$lambda$NkdT07JajA6tzwtNGitc_lW5d4I(Lio/github/cherwing/mixspacepp/ManagementActivity;Ljava/lang/String;I)V
+.method public static synthetic $r8$lambda$IystpGgwqPv28b1PpIlW8kjHS7E(Lio/github/cherwing/mixspacepp/ManagementActivity;Landroid/app/AlertDialog;Ljava/lang/String;I)V
     .locals 0
 
-    invoke-direct {p0, p1, p2}, Lio/github/cherwing/mixspacepp/ManagementActivity;->lambda$operate$14(Ljava/lang/String;I)V
+    invoke-direct {p0, p1, p2, p3}, Lio/github/cherwing/mixspacepp/ManagementActivity;->lambda$operate$14(Landroid/app/AlertDialog;Ljava/lang/String;I)V
 
     return-void
 .end method
@@ -721,7 +721,7 @@
 .method private confirmDelete(Ljava/lang/String;I)V
     .locals 5
 
-    .line 495
+    .line 497
     new-instance v0, Landroid/app/AlertDialog$Builder;
 
     invoke-direct {p0}, Lio/github/cherwing/mixspacepp/ManagementActivity;->ctx()Landroid/app/Activity;
@@ -730,14 +730,14 @@
 
     invoke-direct {v0, v1}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    .line 496
+    .line 498
     const-string v1, "\u786e\u8ba4\u5220\u9664\u5206\u8eab"
 
     invoke-virtual {v0, v1}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
     move-result-object v0
 
-    .line 497
+    .line 499
     invoke-direct {p0, p1}, Lio/github/cherwing/mixspacepp/ManagementActivity;->label(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
@@ -798,14 +798,14 @@
 
     invoke-direct {v1, p0, p1, p2}, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda15;-><init>(Lio/github/cherwing/mixspacepp/ManagementActivity;Ljava/lang/String;I)V
 
-    .line 499
+    .line 501
     const-string p1, "\u5220\u9664"
 
     invoke-virtual {v0, p1, v1}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
     move-result-object p1
 
-    .line 501
+    .line 503
     const-string p2, "\u53d6\u6d88"
 
     const/4 v0, 0x0
@@ -814,10 +814,10 @@
 
     move-result-object p1
 
-    .line 502
+    .line 504
     invoke-virtual {p1}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 
-    .line 503
+    .line 505
     return-void
 .end method
 
@@ -980,7 +980,7 @@
 .method private synthetic lambda$confirmDelete$13(Ljava/lang/String;ILandroid/content/DialogInterface;I)V
     .locals 0
 
-    .line 499
+    .line 501
     new-instance p3, Ljava/lang/StringBuilder;
 
     invoke-direct {p3}, Ljava/lang/StringBuilder;-><init>()V
@@ -1016,69 +1016,72 @@
     return-void
 .end method
 
-.method private synthetic lambda$operate$14(Ljava/lang/String;I)V
-    .locals 3
+.method private synthetic lambda$operate$14(Landroid/app/AlertDialog;Ljava/lang/String;I)V
+    .locals 2
 
-    .line 510
+    .line 527
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lio/github/cherwing/mixspacepp/ManagementActivity;->busy:Z
 
-    .line 511
+    .line 528
+    invoke-virtual {p1}, Landroid/app/AlertDialog;->dismiss()V
+
+    .line 529
     invoke-direct {p0}, Lio/github/cherwing/mixspacepp/ManagementActivity;->ctx()Landroid/app/Activity;
 
-    move-result-object v0
+    move-result-object p1
 
-    if-nez p2, :cond_0
+    if-nez p3, :cond_0
 
-    const-string p2, "\u64cd\u4f5c\u5b8c\u6210"
+    const-string p3, "\u64cd\u4f5c\u5b8c\u6210"
 
     goto :goto_0
 
     :cond_0
-    new-instance v1, Ljava/lang/StringBuilder;
+    new-instance v0, Ljava/lang/StringBuilder;
 
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "\u64cd\u4f5c\u5931\u8d25\uff08exit="
+    const-string v1, "\u64cd\u4f5c\u5931\u8d25\uff08exit="
 
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v1
+    move-result-object v0
 
-    invoke-virtual {v1, p2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, p3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    move-result-object p2
+    move-result-object p3
 
-    const-string v1, "\uff09"
+    const-string v0, "\uff09"
 
-    invoke-virtual {p2, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {p3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object p2
+    move-result-object p3
 
-    invoke-virtual {p2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-virtual {p3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    move-result-object p2
+    move-result-object p3
 
     :goto_0
-    const/4 v1, 0x1
+    const/4 v0, 0x1
 
-    invoke-static {v0, p2, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+    invoke-static {p1, p3, v0}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
 
-    move-result-object p2
+    move-result-object p1
 
-    .line 512
-    invoke-virtual {p2}, Landroid/widget/Toast;->show()V
+    .line 530
+    invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 
-    .line 513
-    iget-object p2, p0, Lio/github/cherwing/mixspacepp/ManagementActivity;->statusView:Landroid/widget/TextView;
+    .line 531
+    iget-object p1, p0, Lio/github/cherwing/mixspacepp/ManagementActivity;->statusView:Landroid/widget/TextView;
 
-    invoke-virtual {p2, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {p1, p2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 514
+    .line 532
     invoke-direct {p0}, Lio/github/cherwing/mixspacepp/ManagementActivity;->refresh()V
 
-    .line 515
+    .line 533
     return-void
 .end method
 
@@ -1116,7 +1119,7 @@
 .method private synthetic lambda$pickApp$11(Ljava/lang/String;ILandroid/content/DialogInterface;I)V
     .locals 0
 
-    .line 486
+    .line 488
     new-instance p3, Ljava/lang/StringBuilder;
 
     invoke-direct {p3}, Ljava/lang/StringBuilder;-><init>()V
@@ -1192,23 +1195,45 @@
 
     move-result-object p5
 
-    new-instance p6, Ljava/lang/StringBuilder;
+    .line 486
+    iget-object p6, p0, Lio/github/cherwing/mixspacepp/ManagementActivity;->spaces:Ljava/util/Set;
 
-    invoke-direct {p6}, Ljava/lang/StringBuilder;-><init>()V
+    invoke-static {p3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
-    const-string p7, "\u4e3a\u300c"
+    move-result-object p7
 
-    invoke-virtual {p6, p7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-interface {p6, p7}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
 
-    move-result-object p6
+    move-result p6
 
-    invoke-virtual {p6, p4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    if-eqz p6, :cond_0
+
+    const-string p6, ""
+
+    goto :goto_0
+
+    .line 487
+    :cond_0
+    const-string p6, "\n\n\u8fd9\u662f\u65b0\u69fd\u4f4d\u9996\u6b21\u521b\u5efa\uff0c\u7ea6\u9700\u5341\u51e0\u79d2\uff0c\u671f\u95f4\u624b\u52bf\u64cd\u4f5c\u53ef\u80fd\u6682\u65f6\u65e0\u54cd\u5e94\uff0c\u8bf7\u8010\u5fc3\u7b49\u5f85\uff0c\u4e0d\u8981\u53cd\u590d\u6ed1\u52a8\u6216\u91cd\u542f\u3002"
+
+    :goto_0
+    new-instance p7, Ljava/lang/StringBuilder;
+
+    invoke-direct {p7}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string p8, "\u4e3a\u300c"
+
+    invoke-virtual {p7, p8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p7
+
+    invoke-virtual {p7, p4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object p4
 
-    const-string p6, "\u300d\u521b\u5efa"
+    const-string p7, "\u300d\u521b\u5efa"
 
-    invoke-virtual {p4, p6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {p4, p7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object p4
 
@@ -1232,10 +1257,15 @@
 
     move-result-object p4
 
+    invoke-virtual {p4, p6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p4
+
     invoke-virtual {p4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object p4
 
+    .line 484
     invoke-virtual {p2, p4}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
     move-result-object p2
@@ -1244,14 +1274,14 @@
 
     invoke-direct {p4, p0, p1, p3}, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda8;-><init>(Lio/github/cherwing/mixspacepp/ManagementActivity;Ljava/lang/String;I)V
 
-    .line 486
+    .line 488
     const-string p1, "\u521b\u5efa"
 
     invoke-virtual {p2, p1, p4}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
     move-result-object p1
 
-    .line 488
+    .line 490
     const-string p2, "\u53d6\u6d88"
 
     const/4 p3, 0x0
@@ -1260,10 +1290,10 @@
 
     move-result-object p1
 
-    .line 489
+    .line 491
     invoke-virtual {p1}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 
-    .line 490
+    .line 492
     return-void
 .end method
 
@@ -1579,34 +1609,176 @@
 .end method
 
 .method private operate(Ljava/lang/String;Ljava/lang/String;)V
-    .locals 1
+    .locals 7
 
-    .line 506
+    .line 508
     iget-boolean v0, p0, Lio/github/cherwing/mixspacepp/ManagementActivity;->busy:Z
 
     if-eqz v0, :cond_0
 
     return-void
 
-    .line 507
+    .line 509
     :cond_0
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lio/github/cherwing/mixspacepp/ManagementActivity;->busy:Z
 
-    .line 508
+    .line 510
     iget-object v0, p0, Lio/github/cherwing/mixspacepp/ManagementActivity;->statusView:Landroid/widget/TextView;
 
     invoke-virtual {v0, p2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 509
-    new-instance p2, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda7;
+    .line 511
+    invoke-direct {p0}, Lio/github/cherwing/mixspacepp/ManagementActivity;->column()Landroid/widget/LinearLayout;
 
-    invoke-direct {p2, p0}, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda7;-><init>(Lio/github/cherwing/mixspacepp/ManagementActivity;)V
+    move-result-object v2
 
-    invoke-direct {p0, p1, p2}, Lio/github/cherwing/mixspacepp/ManagementActivity;->su(Ljava/lang/String;Lio/github/cherwing/mixspacepp/ManagementActivity$Done;)V
+    .line 512
+    const/16 v0, 0x18
+
+    invoke-direct {p0, v0}, Lio/github/cherwing/mixspacepp/ManagementActivity;->dp(I)I
+
+    move-result v1
+
+    const/16 v3, 0x14
+
+    invoke-direct {p0, v3}, Lio/github/cherwing/mixspacepp/ManagementActivity;->dp(I)I
+
+    move-result v4
+
+    invoke-direct {p0, v0}, Lio/github/cherwing/mixspacepp/ManagementActivity;->dp(I)I
+
+    move-result v0
+
+    invoke-direct {p0, v3}, Lio/github/cherwing/mixspacepp/ManagementActivity;->dp(I)I
+
+    move-result v3
+
+    invoke-virtual {v2, v1, v4, v0, v3}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+
+    .line 513
+    iget v0, p0, Lio/github/cherwing/mixspacepp/ManagementActivity;->surface:I
+
+    invoke-direct {p0, v0}, Lio/github/cherwing/mixspacepp/ManagementActivity;->panel(I)Landroid/graphics/drawable/GradientDrawable;
+
+    move-result-object v0
+
+    invoke-virtual {v2, v0}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    .line 514
+    new-instance v0, Landroid/widget/ProgressBar;
+
+    invoke-direct {p0}, Lio/github/cherwing/mixspacepp/ManagementActivity;->ctx()Landroid/app/Activity;
+
+    move-result-object v1
+
+    invoke-direct {v0, v1}, Landroid/widget/ProgressBar;-><init>(Landroid/content/Context;)V
+
+    .line 515
+    new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v3, -0x2
+
+    invoke-direct {v1, v3, v3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v2, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 516
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p2
+
+    const-string v0, "\n\u7cfb\u7edf\u6b63\u5728\u5904\u7406\uff0c\u671f\u95f4\u624b\u52bf\u53ef\u80fd\u6682\u65f6\u65e0\u54cd\u5e94\uff0c\u8bf7\u52ff\u53cd\u590d\u6ed1\u52a8\u6216\u91cd\u542f\uff0c\u5b8c\u6210\u540e\u4f1a\u81ea\u52a8\u6062\u590d\u3002"
+
+    invoke-virtual {p2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p2
+
+    invoke-virtual {p2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v3
+
+    iget v5, p0, Lio/github/cherwing/mixspacepp/ManagementActivity;->ink:I
+
+    const/4 v6, 0x0
+
+    const/16 v4, 0xf
+
+    move-object v1, p0
+
+    invoke-direct/range {v1 .. v6}, Lio/github/cherwing/mixspacepp/ManagementActivity;->text(Landroid/widget/LinearLayout;Ljava/lang/String;IIZ)Landroid/widget/TextView;
+
+    move-result-object p2
+
+    .line 518
+    const/16 v0, 0xc
+
+    invoke-direct {p0, v0}, Lio/github/cherwing/mixspacepp/ManagementActivity;->dp(I)I
+
+    move-result v0
+
+    const/4 v3, 0x0
+
+    invoke-virtual {p2, v3, v0, v3, v3}, Landroid/widget/TextView;->setPadding(IIII)V
+
+    .line 519
+    new-instance p2, Landroid/app/AlertDialog$Builder;
+
+    invoke-direct {p0}, Lio/github/cherwing/mixspacepp/ManagementActivity;->ctx()Landroid/app/Activity;
+
+    move-result-object v0
+
+    invoke-direct {p2, v0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
+
+    invoke-virtual {p2, v2}, Landroid/app/AlertDialog$Builder;->setView(Landroid/view/View;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object p2
+
+    invoke-virtual {p2}, Landroid/app/AlertDialog$Builder;->create()Landroid/app/AlertDialog;
+
+    move-result-object p2
+
+    .line 520
+    invoke-virtual {p2, v3}, Landroid/app/AlertDialog;->setCancelable(Z)V
+
+    .line 521
+    invoke-virtual {p2, v3}, Landroid/app/AlertDialog;->setCanceledOnTouchOutside(Z)V
+
+    .line 522
+    invoke-virtual {p2}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_1
+
+    .line 523
+    invoke-virtual {p2}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
+
+    move-result-object v0
+
+    new-instance v2, Landroid/graphics/drawable/ColorDrawable;
+
+    invoke-direct {v2, v3}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
+
+    invoke-virtual {v0, v2}, Landroid/view/Window;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
+
+    .line 525
+    :cond_1
+    invoke-virtual {p2}, Landroid/app/AlertDialog;->show()V
+
+    .line 526
+    new-instance v0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda7;
+
+    invoke-direct {v0, p0, p2}, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda7;-><init>(Lio/github/cherwing/mixspacepp/ManagementActivity;Landroid/app/AlertDialog;)V
+
+    invoke-direct {p0, p1, v0}, Lio/github/cherwing/mixspacepp/ManagementActivity;->su(Ljava/lang/String;Lio/github/cherwing/mixspacepp/ManagementActivity$Done;)V
+
+    .line 534
     return-void
 .end method
 
@@ -2523,10 +2695,10 @@
 
     invoke-virtual {v10, v1}, Landroid/widget/ListView;->setOnItemClickListener(Landroid/widget/AdapterView$OnItemClickListener;)V
 
-    .line 491
+    .line 493
     invoke-virtual {v7}, Landroid/app/AlertDialog;->show()V
 
-    .line 492
+    .line 494
     return-void
 .end method
 

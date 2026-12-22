@@ -482,7 +482,9 @@ public final class ManagementActivity extends Activity {
             new AlertDialog.Builder(ctx())
                     .setTitle("确认创建")
                     .setMessage("为「" + label(pkg) + "」创建" + CloneSlots.description(slot)
-                            + "（用户ID " + slot + "）？")
+                            + "（用户ID " + slot + "）？"
+                            + (spaces.contains(slot) ? ""
+                                    : "\n\n这是新槽位首次创建，约需十几秒，期间手势操作可能暂时无响应，请耐心等待，不要反复滑动或重启。"))
                     .setPositiveButton("创建", (d2, w2) -> operate(
                             CLI + " create " + pkg + " " + slot, "正在创建分身…"))
                     .setNegativeButton("取消", null)
@@ -506,8 +508,24 @@ public final class ManagementActivity extends Activity {
         if (busy) return;
         busy = true;
         statusView.setText(doing);
+        LinearLayout box = column();
+        box.setPadding(dp(24), dp(20), dp(24), dp(20));
+        box.setBackground(panel(surface));
+        android.widget.ProgressBar bar = new android.widget.ProgressBar(ctx());
+        box.addView(bar, new LinearLayout.LayoutParams(-2, -2));
+        TextView tip = text(box, doing + "\n系统正在处理，期间手势可能暂时无响应，请勿反复滑动或重启，完成后会自动恢复。",
+                15, ink, false);
+        tip.setPadding(0, dp(12), 0, 0);
+        AlertDialog progress = new AlertDialog.Builder(ctx()).setView(box).create();
+        progress.setCancelable(false);
+        progress.setCanceledOnTouchOutside(false);
+        if (progress.getWindow() != null)
+            progress.getWindow().setBackgroundDrawable(
+                    new android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT));
+        progress.show();
         su(command, (out, code) -> {
             busy = false;
+            progress.dismiss();
             Toast.makeText(ctx(), code == 0 ? "操作完成" : "操作失败（exit=" + code + "）",
                     Toast.LENGTH_LONG).show();
             statusView.setText(out);
