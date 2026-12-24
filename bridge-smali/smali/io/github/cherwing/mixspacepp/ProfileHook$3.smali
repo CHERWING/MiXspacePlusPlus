@@ -156,15 +156,13 @@
 
     if-lt v1, v2, :cond_2
 
-    invoke-static {v1}, Lio/github/cherwing/mixspacepp/CloneRegistry;->name(I)Ljava/lang/String;
-
-    move-result-object v2
-
     iget-object v3, p1, Lio/github/cherwing/mixspacepp/HookCallback$Param;->args:[Ljava/lang/Object;
 
     aget-object v3, v3, v0
 
-    invoke-virtual {v2, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    check-cast v3, Ljava/lang/String;
+
+    invoke-static {v1, v3}, Lio/github/cherwing/mixspacepp/CloneRegistry;->matches(ILjava/lang/String;)Z
 
     move-result v2
 

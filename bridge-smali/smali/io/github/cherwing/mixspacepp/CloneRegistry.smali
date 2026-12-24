@@ -99,7 +99,7 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "MiApp XSpace "
+    const-string v1, "MiXspace "
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -114,6 +114,35 @@
     move-result-object p0
 
     return-object p0
+.end method
+
+
+.method static matches(ILjava/lang/String;)Z
+    .locals 2
+    if-eqz p1, :cond_false
+    invoke-static {p0}, Lio/github/cherwing/mixspacepp/CloneRegistry;->name(I)Ljava/lang/String;
+    move-result-object v0
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v0
+    if-nez v0, :cond_true
+    new-instance v0, Ljava/lang/StringBuilder;
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+    const-string v1, "MiApp XSpace "
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    move-result-object v0
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    move-result-object v0
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    move-result-object v0
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v0
+    return v0
+    :cond_true
+    const/4 v0, 0x1
+    return v0
+    :cond_false
+    const/4 v0, 0x0
+    return v0
 .end method
 
 .method static read()Ljava/util/Properties;

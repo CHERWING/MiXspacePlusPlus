@@ -59,21 +59,23 @@
 
     const/4 v2, 0x0
 
-    :goto_0
-    if-ge v2, v1, :cond_2
+    const/4 v3, 0x0
 
-    aget v3, v0, v2
+    :goto_0
+    if-ge v3, v1, :cond_2
+
+    aget v4, v0, v3
 
     .line 84
-    const/4 v4, 0x1
+    invoke-static {v4, v2}, Lio/github/cherwing/mixspacepp/FileExplorerHooks;->-$$Nest$smstorageDir(IZ)Ljava/io/File;
 
-    invoke-static {v3, v4}, Lio/github/cherwing/mixspacepp/FileExplorerHooks;->-$$Nest$smstorageDir(IZ)Ljava/io/File;
+    move-result-object v4
 
-    move-result-object v3
+    if-eqz v4, :cond_1
 
-    if-eqz v3, :cond_1
+    const/4 v0, 0x1
 
-    invoke-static {v4}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
 
     move-result-object v0
 
@@ -83,7 +85,7 @@
 
     .line 83
     :cond_1
-    add-int/lit8 v2, v2, 0x1
+    add-int/lit8 v3, v3, 0x1
 
     goto :goto_0
 

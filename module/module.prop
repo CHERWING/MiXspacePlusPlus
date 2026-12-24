@@ -1,7 +1,7 @@
 id=mi_xspace_pp
 name=MiXspace++
-version=1.2.24
-versionCode=10044
+version=1.2.39
+versionCode=10059
 author=CHERWIN
 description=[HyperOS3/4双兼容] 额外增加系统分身数量,使系统最多支持9个分身(系统自带一个+模块提供八个位置:998/997/996/995/994/993/992/991) 本地定制9分身版(非上游正式版) Github:CHERWING/MiXspacePlusPlus (原项目 isxlan0/MiAppRepeatedlyPass)
 updateJson=https://raw.githubusercontent.com/CHERWING/MiXspacePlusPlus/main/update.json

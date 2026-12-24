@@ -3,34 +3,30 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Landroid/view/View$OnClickListener;
-
-
-# instance fields
-.field public final synthetic f$0:Landroid/app/AlertDialog;
+.implements Ljava/util/function/Function;
 
 
 # direct methods
-.method public synthetic constructor <init>(Landroid/app/AlertDialog;)V
+.method public synthetic constructor <init>()V
     .locals 0
 
     .line 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-
-    iput-object p1, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda13;->f$0:Landroid/app/AlertDialog;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final onClick(Landroid/view/View;)V
-    .locals 1
+.method public final apply(Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 0
 
     .line 0
-    iget-object v0, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda13;->f$0:Landroid/app/AlertDialog;
+    check-cast p1, Ljava/lang/Integer;
 
-    invoke-static {v0, p1}, Lio/github/cherwing/mixspacepp/ManagementActivity;->lambda$pickApp$12(Landroid/app/AlertDialog;Landroid/view/View;)V
+    invoke-static {p1}, Lio/github/cherwing/mixspacepp/ManagementActivity;->lambda$parseRefresh$3(Ljava/lang/Integer;)Ljava/util/Set;
 
-    return-void
+    move-result-object p1
+
+    return-object p1
 .end method

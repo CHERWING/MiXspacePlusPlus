@@ -34,10 +34,26 @@
 
 
 # direct methods
+.method public static synthetic $r8$lambda$5UoefVq7tvMx9_QepPJuR39iJ9Y(Lio/github/cherwing/mixspacepp/MainActivity;)V
+    .locals 0
+
+    invoke-direct {p0}, Lio/github/cherwing/mixspacepp/MainActivity;->lambda$checkStatus$8()V
+
+    return-void
+.end method
+
 .method public static synthetic $r8$lambda$6bAbnRiGT-z9cmt57EtLRm-2uIk(Lio/github/cherwing/mixspacepp/MainActivity;)V
     .locals 0
 
     invoke-direct {p0}, Lio/github/cherwing/mixspacepp/MainActivity;->lambda$homePage$0()V
+
+    return-void
+.end method
+
+.method public static synthetic $r8$lambda$HjqDDEWZ8r9O7eHBI2xCJZzmc-w(Lio/github/cherwing/mixspacepp/MainActivity;Lio/github/cherwing/mixspacepp/ActivationStatus;)V
+    .locals 0
+
+    invoke-direct {p0, p1}, Lio/github/cherwing/mixspacepp/MainActivity;->lambda$checkStatus$7(Lio/github/cherwing/mixspacepp/ActivationStatus;)V
 
     return-void
 .end method
@@ -86,14 +102,6 @@
     .locals 0
 
     invoke-direct {p0}, Lio/github/cherwing/mixspacepp/MainActivity;->lambda$homePage$1()V
-
-    return-void
-.end method
-
-.method public static synthetic $r8$lambda$yBEv2UB-FCX_tPJaBBZJ6crkmoQ(Lio/github/cherwing/mixspacepp/MainActivity;)V
-    .locals 0
-
-    invoke-direct {p0}, Lio/github/cherwing/mixspacepp/MainActivity;->lambda$checkStatus$7()V
 
     return-void
 .end method
@@ -381,7 +389,7 @@
 .method private body(Ljava/lang/String;)Landroid/widget/TextView;
     .locals 3
 
-    .line 280
+    .line 287
     iget v0, p0, Lio/github/cherwing/mixspacepp/MainActivity;->ink:I
 
     const/4 v1, 0x0
@@ -392,7 +400,7 @@
 
     move-result-object p1
 
-    .line 281
+    .line 288
     const/4 v0, 0x5
 
     invoke-direct {p0, v0}, Lio/github/cherwing/mixspacepp/MainActivity;->dp(I)I
@@ -405,24 +413,24 @@
 
     invoke-virtual {p1, v0, v1}, Landroid/widget/TextView;->setLineSpacing(FF)V
 
-    .line 282
+    .line 289
     return-object p1
 .end method
 
 .method private cardBox()Landroid/widget/LinearLayout;
     .locals 6
 
-    .line 292
+    .line 299
     new-instance v0, Landroid/widget/LinearLayout;
 
     invoke-direct {v0, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 293
+    .line 300
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 294
+    .line 301
     const/16 v1, 0x14
 
     invoke-direct {p0, v1}, Lio/github/cherwing/mixspacepp/MainActivity;->dp(I)I
@@ -445,17 +453,17 @@
 
     invoke-virtual {v0, v2, v4, v5, v3}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 295
+    .line 302
     new-instance v2, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v2}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 296
+    .line 303
     iget v3, p0, Lio/github/cherwing/mixspacepp/MainActivity;->card:I
 
     invoke-virtual {v2, v3}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 297
+    .line 304
     invoke-direct {p0, v1}, Lio/github/cherwing/mixspacepp/MainActivity;->dp(I)I
 
     move-result v1
@@ -464,37 +472,17 @@
 
     invoke-virtual {v2, v1}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    .line 298
+    .line 305
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 299
+    .line 306
     return-object v0
 .end method
 
 .method private checkStatus()V
     .locals 3
 
-    .line 204
-    const/4 v0, 0x0
-
-    :try_start_0
-    invoke-static {v0}, Lio/github/cherwing/mixspacepp/ActivationStatus;->evaluate(Z)Lio/github/cherwing/mixspacepp/ActivationStatus;
-
-    move-result-object v0
-
-    invoke-direct {p0, v0}, Lio/github/cherwing/mixspacepp/MainActivity;->showStatus(Lio/github/cherwing/mixspacepp/ActivationStatus;)V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
     .line 206
-    goto :goto_0
-
-    .line 205
-    :catchall_0
-    move-exception v0
-
-    .line 207
-    :goto_0
     new-instance v0, Ljava/lang/Thread;
 
     new-instance v1, Lio/github/cherwing/mixspacepp/MainActivity$$ExternalSyntheticLambda1;
@@ -505,30 +493,30 @@
 
     invoke-direct {v0, v1, v2}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
 
-    .line 213
+    .line 220
     invoke-virtual {v0}, Ljava/lang/Thread;->start()V
 
-    .line 214
+    .line 221
     return-void
 .end method
 
 .method private circle(I)Landroid/graphics/drawable/GradientDrawable;
     .locals 2
 
-    .line 338
+    .line 345
     new-instance v0, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 339
+    .line 346
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Landroid/graphics/drawable/GradientDrawable;->setShape(I)V
 
-    .line 340
+    .line 347
     invoke-virtual {v0, p1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 341
+    .line 348
     return-object v0
 .end method
 
@@ -555,20 +543,20 @@
 .method private dividerView()Landroid/view/View;
     .locals 4
 
-    .line 303
+    .line 310
     new-instance v0, Landroid/view/View;
 
     invoke-direct {v0, p0}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 304
+    .line 311
     iget v1, p0, Lio/github/cherwing/mixspacepp/MainActivity;->divider:I
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setBackgroundColor(I)V
 
-    .line 305
+    .line 312
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
-    .line 306
+    .line 313
     const/4 v2, 0x1
 
     invoke-direct {p0, v2}, Lio/github/cherwing/mixspacepp/MainActivity;->dp(I)I
@@ -585,7 +573,7 @@
 
     invoke-direct {v1, v3, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 307
+    .line 314
     const/16 v2, 0xe
 
     invoke-direct {p0, v2}, Lio/github/cherwing/mixspacepp/MainActivity;->dp(I)I
@@ -594,24 +582,24 @@
 
     iput v3, v1, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 308
+    .line 315
     invoke-direct {p0, v2}, Lio/github/cherwing/mixspacepp/MainActivity;->dp(I)I
 
     move-result v2
 
     iput v2, v1, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
 
-    .line 309
+    .line 316
     invoke-virtual {v0, v1}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 310
+    .line 317
     return-object v0
 .end method
 
 .method private dp(I)I
     .locals 1
 
-    .line 252
+    .line 259
     int-to-float p1, p1
 
     invoke-virtual {p0}, Lio/github/cherwing/mixspacepp/MainActivity;->getResources()Landroid/content/res/Resources;
@@ -659,7 +647,7 @@
     .line 66
     iget v1, p0, Lio/github/cherwing/mixspacepp/MainActivity;->muted:I
 
-    const-string v2, "\u591a\u5206\u8eab\u6a21\u5757 \u00b7 1.2.24 \u00b7 HyperOS 3 / 4"
+    const-string v2, "\u591a\u5206\u8eab\u6a21\u5757 \u00b7 1.2.39 \u00b7 HyperOS 3 / 4"
 
     const/16 v3, 0xe
 
@@ -848,9 +836,9 @@
     invoke-virtual {v1, v2, v5, v3, v4}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
     .line 89
-    new-instance v2, Lio/github/cherwing/mixspacepp/MainActivity$$ExternalSyntheticLambda6;
+    new-instance v2, Lio/github/cherwing/mixspacepp/MainActivity$$ExternalSyntheticLambda5;
 
-    invoke-direct {v2, p0}, Lio/github/cherwing/mixspacepp/MainActivity$$ExternalSyntheticLambda6;-><init>(Lio/github/cherwing/mixspacepp/MainActivity;)V
+    invoke-direct {v2, p0}, Lio/github/cherwing/mixspacepp/MainActivity$$ExternalSyntheticLambda5;-><init>(Lio/github/cherwing/mixspacepp/MainActivity;)V
 
     const-string v3, "\u5206\u8eab\u7ba1\u7406"
 
@@ -870,9 +858,9 @@
     invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     .line 91
-    new-instance v2, Lio/github/cherwing/mixspacepp/MainActivity$$ExternalSyntheticLambda7;
+    new-instance v2, Lio/github/cherwing/mixspacepp/MainActivity$$ExternalSyntheticLambda6;
 
-    invoke-direct {v2, p0}, Lio/github/cherwing/mixspacepp/MainActivity$$ExternalSyntheticLambda7;-><init>(Lio/github/cherwing/mixspacepp/MainActivity;)V
+    invoke-direct {v2, p0}, Lio/github/cherwing/mixspacepp/MainActivity$$ExternalSyntheticLambda6;-><init>(Lio/github/cherwing/mixspacepp/MainActivity;)V
 
     const-string v3, "\u53cc\u5f00\u8bbe\u7f6e"
 
@@ -920,7 +908,7 @@
     .line 99
     const-string v2, "\u7248\u672c"
 
-    const-string v3, "1.2.24\uff0810044\uff09"
+    const-string v3, "1.2.39\uff0810059\uff09"
 
     invoke-direct {p0, v2, v3}, Lio/github/cherwing/mixspacepp/MainActivity;->infoRow(Ljava/lang/String;Ljava/lang/String;)Landroid/view/View;
 
@@ -975,12 +963,12 @@
 .method private infoRow(Ljava/lang/String;Ljava/lang/String;)Landroid/view/View;
     .locals 6
 
-    .line 314
+    .line 321
     new-instance v0, Landroid/widget/LinearLayout;
 
     invoke-direct {v0, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 315
+    .line 322
     const/4 v1, 0x7
 
     invoke-direct {p0, v1}, Lio/github/cherwing/mixspacepp/MainActivity;->dp(I)I
@@ -995,7 +983,7 @@
 
     invoke-virtual {v0, v3, v2, v3, v1}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 316
+    .line 323
     iget v1, p0, Lio/github/cherwing/mixspacepp/MainActivity;->muted:I
 
     const/16 v2, 0xe
@@ -1018,7 +1006,7 @@
 
     invoke-virtual {v0, p1, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 317
+    .line 324
     iget p1, p0, Lio/github/cherwing/mixspacepp/MainActivity;->ink:I
 
     invoke-direct {p0, p2, v2, p1, v3}, Lio/github/cherwing/mixspacepp/MainActivity;->text(Ljava/lang/String;IIZ)Landroid/widget/TextView;
@@ -1033,7 +1021,7 @@
 
     invoke-virtual {v0, p1, p2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 318
+    .line 325
     return-object v0
 .end method
 
@@ -1073,47 +1061,108 @@
 .method private synthetic lambda$checkStatus$6(Lio/github/cherwing/mixspacepp/ActivationStatus;)V
     .locals 0
 
-    .line 210
+    .line 212
     invoke-direct {p0, p1}, Lio/github/cherwing/mixspacepp/MainActivity;->showStatus(Lio/github/cherwing/mixspacepp/ActivationStatus;)V
 
     return-void
 .end method
 
-.method private synthetic lambda$checkStatus$7()V
-    .locals 3
+.method private synthetic lambda$checkStatus$7(Lio/github/cherwing/mixspacepp/ActivationStatus;)V
+    .locals 0
 
-    .line 209
-    :try_start_0
-    invoke-static {}, Lio/github/cherwing/mixspacepp/ActivationStatus;->read()Lio/github/cherwing/mixspacepp/ActivationStatus;
+    .line 215
+    invoke-direct {p0, p1}, Lio/github/cherwing/mixspacepp/MainActivity;->showStatus(Lio/github/cherwing/mixspacepp/ActivationStatus;)V
 
-    move-result-object v0
+    return-void
+.end method
 
-    .line 210
-    new-instance v1, Landroid/os/Handler;
+.method private synthetic lambda$checkStatus$8()V
+    .locals 4
+
+    .line 207
+    new-instance v0, Landroid/os/Handler;
 
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
 
+    move-result-object v1
+
+    invoke-direct {v0, v1}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
+
+    .line 208
+    const/4 v1, 0x0
+
+    :goto_0
+    const/16 v2, 0x14
+
+    if-ge v1, v2, :cond_2
+
+    .line 210
+    :try_start_0
+    invoke-static {}, Lio/github/cherwing/mixspacepp/ActivationStatus;->read()Lio/github/cherwing/mixspacepp/ActivationStatus;
+
     move-result-object v2
 
-    invoke-direct {v1, v2}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
+    .line 211
+    if-eqz v2, :cond_0
 
-    new-instance v2, Lio/github/cherwing/mixspacepp/MainActivity$$ExternalSyntheticLambda5;
+    iget-boolean v3, v2, Lio/github/cherwing/mixspacepp/ActivationStatus;->problem:Z
 
-    invoke-direct {v2, p0, v0}, Lio/github/cherwing/mixspacepp/MainActivity$$ExternalSyntheticLambda5;-><init>(Lio/github/cherwing/mixspacepp/MainActivity;Lio/github/cherwing/mixspacepp/ActivationStatus;)V
+    if-nez v3, :cond_0
 
-    invoke-virtual {v1, v2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+    .line 212
+    new-instance v3, Lio/github/cherwing/mixspacepp/MainActivity$$ExternalSyntheticLambda7;
+
+    invoke-direct {v3, p0, v2}, Lio/github/cherwing/mixspacepp/MainActivity$$ExternalSyntheticLambda7;-><init>(Lio/github/cherwing/mixspacepp/MainActivity;Lio/github/cherwing/mixspacepp/ActivationStatus;)V
+
+    invoke-virtual {v0, v3}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+
+    .line 213
+    return-void
+
+    .line 215
+    :cond_0
+    const/16 v3, 0x13
+
+    if-ne v1, v3, :cond_1
+
+    new-instance v3, Lio/github/cherwing/mixspacepp/MainActivity$$ExternalSyntheticLambda8;
+
+    invoke-direct {v3, p0, v2}, Lio/github/cherwing/mixspacepp/MainActivity$$ExternalSyntheticLambda8;-><init>(Lio/github/cherwing/mixspacepp/MainActivity;Lio/github/cherwing/mixspacepp/ActivationStatus;)V
+
+    invoke-virtual {v0, v3}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 212
+    .line 217
+    :cond_1
+    goto :goto_1
+
+    .line 216
+    :catchall_0
+    move-exception v2
+
+    .line 218
+    :goto_1
+    const-wide/16 v2, 0x12c
+
+    :try_start_1
+    invoke-static {v2, v3}, Ljava/lang/Thread;->sleep(J)V
+    :try_end_1
+    .catch Ljava/lang/InterruptedException; {:try_start_1 .. :try_end_1} :catch_0
+
+    .line 208
+    add-int/lit8 v1, v1, 0x1
+
     goto :goto_0
 
-    .line 211
-    :catchall_0
+    .line 218
+    :catch_0
     move-exception v0
 
-    .line 213
-    :goto_0
+    return-void
+
+    .line 220
+    :cond_2
     return-void
 .end method
 
@@ -1137,10 +1186,10 @@
     return-void
 .end method
 
-.method static synthetic lambda$menuRow$8(Ljava/lang/Runnable;Landroid/view/View;)V
+.method static synthetic lambda$menuRow$9(Ljava/lang/Runnable;Landroid/view/View;)V
     .locals 0
 
-    .line 333
+    .line 340
     invoke-interface {p0}, Ljava/lang/Runnable;->run()V
 
     return-void
@@ -1158,17 +1207,17 @@
 .method private menuRow(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/view/View;
     .locals 5
 
-    .line 322
+    .line 329
     new-instance v0, Landroid/widget/LinearLayout;
 
     invoke-direct {v0, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 323
+    .line 330
     const/16 v1, 0x10
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 324
+    .line 331
     const/16 v2, 0xe
 
     invoke-direct {p0, v2}, Lio/github/cherwing/mixspacepp/MainActivity;->dp(I)I
@@ -1183,17 +1232,17 @@
 
     invoke-virtual {v0, v4, v3, v4, v2}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 325
+    .line 332
     new-instance v2, Landroid/widget/LinearLayout;
 
     invoke-direct {v2, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 326
+    .line 333
     const/4 v3, 0x1
 
     invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 327
+    .line 334
     iget v3, p0, Lio/github/cherwing/mixspacepp/MainActivity;->ink:I
 
     invoke-direct {p0, p1, v1, v3, v4}, Lio/github/cherwing/mixspacepp/MainActivity;->text(Ljava/lang/String;IIZ)Landroid/widget/TextView;
@@ -1202,7 +1251,7 @@
 
     invoke-virtual {v2, p1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 328
+    .line 335
     const/16 p1, 0xc
 
     iget v1, p0, Lio/github/cherwing/mixspacepp/MainActivity;->muted:I
@@ -1211,7 +1260,7 @@
 
     move-result-object p1
 
-    .line 329
+    .line 336
     const/4 p2, 0x3
 
     invoke-direct {p0, p2}, Lio/github/cherwing/mixspacepp/MainActivity;->dp(I)I
@@ -1220,10 +1269,10 @@
 
     invoke-virtual {p1, v4, p2, v4, v4}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 330
+    .line 337
     invoke-virtual {v2, p1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 331
+    .line 338
     new-instance p1, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 p2, -0x2
@@ -1234,7 +1283,7 @@
 
     invoke-virtual {v0, v2, p1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 332
+    .line 339
     const/16 p1, 0x16
 
     iget p2, p0, Lio/github/cherwing/mixspacepp/MainActivity;->muted:I
@@ -1247,21 +1296,21 @@
 
     invoke-virtual {v0, p1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 333
-    new-instance p1, Lio/github/cherwing/mixspacepp/MainActivity$$ExternalSyntheticLambda8;
+    .line 340
+    new-instance p1, Lio/github/cherwing/mixspacepp/MainActivity$$ExternalSyntheticLambda9;
 
-    invoke-direct {p1, p3}, Lio/github/cherwing/mixspacepp/MainActivity$$ExternalSyntheticLambda8;-><init>(Ljava/lang/Runnable;)V
+    invoke-direct {p1, p3}, Lio/github/cherwing/mixspacepp/MainActivity$$ExternalSyntheticLambda9;-><init>(Ljava/lang/Runnable;)V
 
     invoke-virtual {v0, p1}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 334
+    .line 341
     return-object v0
 .end method
 
 .method private open(Ljava/lang/String;)V
     .locals 2
 
-    .line 232
+    .line 239
     :try_start_0
     new-instance v0, Landroid/content/Intent;
 
@@ -1277,14 +1326,14 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 235
+    .line 242
     goto :goto_0
 
-    .line 233
+    .line 240
     :catchall_0
     move-exception p1
 
-    .line 234
+    .line 241
     const-string p1, "\u672a\u627e\u5230\u53ef\u6253\u5f00\u94fe\u63a5\u7684\u5e94\u7528"
 
     const/4 v0, 0x0
@@ -1295,7 +1344,7 @@
 
     invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 
-    .line 236
+    .line 243
     :goto_0
     return-void
 .end method
@@ -1303,32 +1352,32 @@
 .method private openSettings()V
     .locals 3
 
-    .line 240
+    .line 247
     :try_start_0
     new-instance v0, Landroid/content/Intent;
 
     invoke-direct {v0}, Landroid/content/Intent;-><init>()V
 
-    .line 241
+    .line 248
     const-string v1, "com.miui.securitycore"
 
     const-string v2, "com.miui.xspace.ui.activity.XSpaceSettingActivity"
 
     invoke-virtual {v0, v1, v2}, Landroid/content/Intent;->setClassName(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 243
+    .line 250
     invoke-virtual {p0, v0}, Lio/github/cherwing/mixspacepp/MainActivity;->startActivity(Landroid/content/Intent;)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 246
+    .line 253
     goto :goto_0
 
-    .line 244
+    .line 251
     :catchall_0
     move-exception v0
 
-    .line 245
+    .line 252
     const-string v0, "\u8bf7\u4ece\u7cfb\u7edf\u8bbe\u7f6e \u2192 \u5e94\u7528\u53cc\u5f00\u8fdb\u5165"
 
     const/4 v1, 0x0
@@ -1339,7 +1388,7 @@
 
     invoke-virtual {v0}, Landroid/widget/Toast;->show()V
 
-    .line 247
+    .line 254
     :goto_0
     return-void
 .end method
@@ -1347,17 +1396,17 @@
 .method private pageRoot()Landroid/widget/LinearLayout;
     .locals 5
 
-    .line 256
+    .line 263
     new-instance v0, Landroid/widget/LinearLayout;
 
     invoke-direct {v0, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 257
+    .line 264
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 258
+    .line 265
     const/16 v1, 0x10
 
     invoke-direct {p0, v1}, Lio/github/cherwing/mixspacepp/MainActivity;->dp(I)I
@@ -1382,39 +1431,39 @@
 
     invoke-virtual {v0, v2, v3, v1, v4}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 259
+    .line 266
     return-object v0
 .end method
 
 .method private scrollWrap(Landroid/widget/LinearLayout;)Landroid/view/View;
     .locals 2
 
-    .line 263
+    .line 270
     new-instance v0, Landroid/widget/ScrollView;
 
     invoke-direct {v0, p0}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
 
-    .line 264
+    .line 271
     iget v1, p0, Lio/github/cherwing/mixspacepp/MainActivity;->bg:I
 
     invoke-virtual {v0, v1}, Landroid/widget/ScrollView;->setBackgroundColor(I)V
 
-    .line 265
+    .line 272
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Landroid/widget/ScrollView;->setFillViewport(Z)V
 
-    .line 266
+    .line 273
     invoke-virtual {v0, p1}, Landroid/widget/ScrollView;->addView(Landroid/view/View;)V
 
-    .line 267
+    .line 274
     return-object v0
 .end method
 
 .method private sectionLabel(Ljava/lang/String;)Landroid/widget/TextView;
     .locals 4
 
-    .line 286
+    .line 293
     iget v0, p0, Lio/github/cherwing/mixspacepp/MainActivity;->muted:I
 
     const/16 v1, 0xd
@@ -1425,7 +1474,7 @@
 
     move-result-object p1
 
-    .line 287
+    .line 294
     const/4 v0, 0x6
 
     invoke-direct {p0, v0}, Lio/github/cherwing/mixspacepp/MainActivity;->dp(I)I
@@ -1446,7 +1495,7 @@
 
     invoke-virtual {p1, v0, v1, v2, v3}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 288
+    .line 295
     return-object p1
 .end method
 
@@ -1571,7 +1620,7 @@
 .method private showStatus(Lio/github/cherwing/mixspacepp/ActivationStatus;)V
     .locals 3
 
-    .line 217
+    .line 224
     if-eqz p1, :cond_7
 
     iget-object v0, p0, Lio/github/cherwing/mixspacepp/MainActivity;->statusTitle:Landroid/widget/TextView;
@@ -1580,7 +1629,7 @@
 
     goto :goto_3
 
-    .line 218
+    .line 225
     :cond_0
     iget-object v0, p0, Lio/github/cherwing/mixspacepp/MainActivity;->statusTitle:Landroid/widget/TextView;
 
@@ -1598,12 +1647,12 @@
     :goto_0
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 219
+    .line 226
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 220
+    .line 227
     iget-object v1, p1, Lio/github/cherwing/mixspacepp/ActivationStatus;->framework:Ljava/lang/String;
 
     if-eqz v1, :cond_2
@@ -1620,7 +1669,7 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 221
+    .line 228
     :cond_2
     iget-object v1, p1, Lio/github/cherwing/mixspacepp/ActivationStatus;->detail:Ljava/lang/String;
 
@@ -1634,7 +1683,7 @@
 
     if-nez v1, :cond_4
 
-    .line 222
+    .line 229
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->length()I
 
     move-result v1
@@ -1645,13 +1694,13 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 223
+    .line 230
     :cond_3
     iget-object v1, p1, Lio/github/cherwing/mixspacepp/ActivationStatus;->detail:Ljava/lang/String;
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 225
+    .line 232
     :cond_4
     iget-object v1, p0, Lio/github/cherwing/mixspacepp/MainActivity;->statusDetail:Landroid/widget/TextView;
 
@@ -1661,7 +1710,7 @@
 
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 226
+    .line 233
     iget-object v1, p0, Lio/github/cherwing/mixspacepp/MainActivity;->statusDetail:Landroid/widget/TextView;
 
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->length()I
@@ -1680,7 +1729,7 @@
     :goto_1
     invoke-virtual {v1, v0}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 227
+    .line 234
     iget-object v0, p0, Lio/github/cherwing/mixspacepp/MainActivity;->statusDot:Landroid/widget/TextView;
 
     iget-boolean p1, p1, Lio/github/cherwing/mixspacepp/ActivationStatus;->problem:Z
@@ -1701,10 +1750,10 @@
 
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 228
+    .line 235
     return-void
 
-    .line 217
+    .line 224
     :cond_7
     :goto_3
     return-void
@@ -1924,30 +1973,30 @@
 .method private text(Ljava/lang/String;IIZ)Landroid/widget/TextView;
     .locals 1
 
-    .line 271
+    .line 278
     new-instance v0, Landroid/widget/TextView;
 
     invoke-direct {v0, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 272
+    .line 279
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 273
+    .line 280
     int-to-float p1, p2
 
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 274
+    .line 281
     invoke-virtual {v0, p3}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 275
+    .line 282
     if-eqz p4, :cond_0
 
     sget-object p1, Landroid/graphics/Typeface;->DEFAULT_BOLD:Landroid/graphics/Typeface;
 
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 276
+    .line 283
     :cond_0
     return-object v0
 .end method

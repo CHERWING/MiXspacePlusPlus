@@ -1,9 +1,6 @@
 .class Lio/github/cherwing/mixspacepp/ManagementActivity$2;
-.super Ljava/lang/Object;
+.super Landroid/widget/BaseAdapter;
 .source "ManagementActivity.java"
-
-# interfaces
-.implements Landroid/text/TextWatcher;
 
 
 # annotations
@@ -20,153 +17,281 @@
 # instance fields
 .field final synthetic this$0:Lio/github/cherwing/mixspacepp/ManagementActivity;
 
-.field final synthetic val$adapter:Landroid/widget/BaseAdapter;
-
-.field final synthetic val$apps:Ljava/util/List;
+.field final synthetic val$pm:Landroid/content/pm/PackageManager;
 
 .field final synthetic val$shown:Ljava/util/List;
 
 
 # direct methods
-.method constructor <init>(Lio/github/cherwing/mixspacepp/ManagementActivity;Ljava/util/List;Ljava/util/List;Landroid/widget/BaseAdapter;)V
+.method constructor <init>(Lio/github/cherwing/mixspacepp/ManagementActivity;Ljava/util/List;Landroid/content/pm/PackageManager;)V
     .locals 0
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "()V"
-        }
-    .end annotation
 
-    .line 469
+    .line 494
     iput-object p1, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$2;->this$0:Lio/github/cherwing/mixspacepp/ManagementActivity;
 
     iput-object p2, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$2;->val$shown:Ljava/util/List;
 
-    iput-object p3, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$2;->val$apps:Ljava/util/List;
+    iput-object p3, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$2;->val$pm:Landroid/content/pm/PackageManager;
 
-    iput-object p4, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$2;->val$adapter:Landroid/widget/BaseAdapter;
-
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    invoke-direct {p0}, Landroid/widget/BaseAdapter;-><init>()V
 
     return-void
 .end method
 
 
 # virtual methods
-.method public afterTextChanged(Landroid/text/Editable;)V
-    .locals 0
-
-    .line 480
-    return-void
-.end method
-
-.method public beforeTextChanged(Ljava/lang/CharSequence;III)V
-    .locals 0
-
-    .line 470
-    return-void
-.end method
-
-.method public onTextChanged(Ljava/lang/CharSequence;III)V
+.method public getCount()I
     .locals 1
 
-    .line 472
-    invoke-interface {p1}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
+    .line 495
+    iget-object v0, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$2;->val$shown:Ljava/util/List;
+
+    invoke-interface {v0}, Ljava/util/List;->size()I
+
+    move-result v0
+
+    return v0
+.end method
+
+.method public getItem(I)Ljava/lang/Object;
+    .locals 1
+
+    .line 496
+    iget-object v0, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$2;->val$shown:Ljava/util/List;
+
+    invoke-interface {v0, p1}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object p1
 
-    invoke-virtual {p1}, Ljava/lang/String;->trim()Ljava/lang/String;
+    return-object p1
+.end method
 
-    move-result-object p1
+.method public getItemId(I)J
+    .locals 2
 
-    sget-object p2, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
+    .line 497
+    int-to-long v0, p1
 
-    invoke-virtual {p1, p2}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+    return-wide v0
+.end method
 
-    move-result-object p1
+.method public getView(ILandroid/view/View;Landroid/view/ViewGroup;)Landroid/view/View;
+    .locals 5
 
-    .line 473
+    .line 499
     iget-object p2, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$2;->val$shown:Ljava/util/List;
 
-    invoke-interface {p2}, Ljava/util/List;->clear()V
+    invoke-interface {p2, p1}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
-    .line 474
-    iget-object p2, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$2;->val$apps:Ljava/util/List;
+    move-result-object p1
 
-    invoke-interface {p2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+    check-cast p1, Landroid/content/pm/ApplicationInfo;
 
-    move-result-object p2
+    .line 500
+    new-instance p2, Landroid/widget/LinearLayout;
 
-    :goto_0
-    invoke-interface {p2}, Ljava/util/Iterator;->hasNext()Z
+    iget-object p3, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$2;->this$0:Lio/github/cherwing/mixspacepp/ManagementActivity;
 
-    move-result p3
+    invoke-direct {p2, p3}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    if-eqz p3, :cond_2
+    .line 501
+    const/4 p3, 0x0
 
-    invoke-interface {p2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    invoke-virtual {p2, p3}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    move-result-object p3
+    .line 502
+    const/16 v0, 0x10
 
-    check-cast p3, Landroid/content/pm/ApplicationInfo;
+    invoke-virtual {p2, v0}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 475
-    invoke-virtual {p1}, Ljava/lang/String;->isEmpty()Z
+    .line 503
+    iget-object v0, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$2;->this$0:Lio/github/cherwing/mixspacepp/ManagementActivity;
 
-    move-result p4
+    const/4 v1, 0x4
 
-    if-nez p4, :cond_0
+    invoke-static {v0, v1}, Lio/github/cherwing/mixspacepp/ManagementActivity;->-$$Nest$mdp(Lio/github/cherwing/mixspacepp/ManagementActivity;I)I
 
-    iget-object p4, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$2;->this$0:Lio/github/cherwing/mixspacepp/ManagementActivity;
+    move-result v0
 
-    iget-object v0, p3, Landroid/content/pm/ApplicationInfo;->packageName:Ljava/lang/String;
+    iget-object v2, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$2;->this$0:Lio/github/cherwing/mixspacepp/ManagementActivity;
 
-    invoke-static {p4, v0}, Lio/github/cherwing/mixspacepp/ManagementActivity;->-$$Nest$mlabel(Lio/github/cherwing/mixspacepp/ManagementActivity;Ljava/lang/String;)Ljava/lang/String;
+    const/16 v3, 0x8
 
-    move-result-object p4
+    invoke-static {v2, v3}, Lio/github/cherwing/mixspacepp/ManagementActivity;->-$$Nest$mdp(Lio/github/cherwing/mixspacepp/ManagementActivity;I)I
 
-    sget-object v0, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
+    move-result v2
 
-    invoke-virtual {p4, v0}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+    iget-object v4, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$2;->this$0:Lio/github/cherwing/mixspacepp/ManagementActivity;
 
-    move-result-object p4
+    invoke-static {v4, v1}, Lio/github/cherwing/mixspacepp/ManagementActivity;->-$$Nest$mdp(Lio/github/cherwing/mixspacepp/ManagementActivity;I)I
 
-    invoke-virtual {p4, p1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+    move-result v1
 
-    move-result p4
+    iget-object v4, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$2;->this$0:Lio/github/cherwing/mixspacepp/ManagementActivity;
 
-    if-nez p4, :cond_0
+    invoke-static {v4, v3}, Lio/github/cherwing/mixspacepp/ManagementActivity;->-$$Nest$mdp(Lio/github/cherwing/mixspacepp/ManagementActivity;I)I
 
-    iget-object p4, p3, Landroid/content/pm/ApplicationInfo;->packageName:Ljava/lang/String;
+    move-result v3
 
-    sget-object v0, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
+    invoke-virtual {p2, v0, v2, v1, v3}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 476
-    invoke-virtual {p4, v0}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+    .line 504
+    new-instance v0, Landroid/widget/ImageView;
 
-    move-result-object p4
+    iget-object v1, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$2;->this$0:Lio/github/cherwing/mixspacepp/ManagementActivity;
 
-    invoke-virtual {p4, p1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+    invoke-direct {v0, v1}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
 
-    move-result p4
+    .line 505
+    :try_start_0
+    iget-object v1, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$2;->val$pm:Landroid/content/pm/PackageManager;
 
-    if-eqz p4, :cond_1
+    invoke-virtual {p1, v1}, Landroid/content/pm/ApplicationInfo;->loadIcon(Landroid/content/pm/PackageManager;)Landroid/graphics/drawable/Drawable;
 
-    .line 477
-    :cond_0
-    iget-object p4, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$2;->val$shown:Ljava/util/List;
+    move-result-object v1
 
-    invoke-interface {p4, p3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 475
-    :cond_1
     goto :goto_0
 
-    .line 478
-    :cond_2
-    iget-object p1, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$2;->val$adapter:Landroid/widget/BaseAdapter;
+    :catchall_0
+    move-exception v1
 
-    invoke-virtual {p1}, Landroid/widget/BaseAdapter;->notifyDataSetChanged()V
+    .line 506
+    :goto_0
+    new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
-    .line 479
-    return-void
+    iget-object v2, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$2;->this$0:Lio/github/cherwing/mixspacepp/ManagementActivity;
+
+    const/16 v3, 0x28
+
+    invoke-static {v2, v3}, Lio/github/cherwing/mixspacepp/ManagementActivity;->-$$Nest$mdp(Lio/github/cherwing/mixspacepp/ManagementActivity;I)I
+
+    move-result v2
+
+    iget-object v4, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$2;->this$0:Lio/github/cherwing/mixspacepp/ManagementActivity;
+
+    invoke-static {v4, v3}, Lio/github/cherwing/mixspacepp/ManagementActivity;->-$$Nest$mdp(Lio/github/cherwing/mixspacepp/ManagementActivity;I)I
+
+    move-result v3
+
+    invoke-direct {v1, v2, v3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {p2, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 507
+    iget-object v0, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$2;->this$0:Lio/github/cherwing/mixspacepp/ManagementActivity;
+
+    invoke-static {v0}, Lio/github/cherwing/mixspacepp/ManagementActivity;->-$$Nest$mcolumn(Lio/github/cherwing/mixspacepp/ManagementActivity;)Landroid/widget/LinearLayout;
+
+    move-result-object v0
+
+    .line 508
+    iget-object v1, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$2;->this$0:Lio/github/cherwing/mixspacepp/ManagementActivity;
+
+    const/16 v2, 0xc
+
+    invoke-static {v1, v2}, Lio/github/cherwing/mixspacepp/ManagementActivity;->-$$Nest$mdp(Lio/github/cherwing/mixspacepp/ManagementActivity;I)I
+
+    move-result v1
+
+    invoke-virtual {v0, v1, p3, p3, p3}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+
+    .line 509
+    new-instance v1, Landroid/widget/TextView;
+
+    iget-object v2, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$2;->this$0:Lio/github/cherwing/mixspacepp/ManagementActivity;
+
+    invoke-direct {v1, v2}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    .line 510
+    iget-object v2, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$2;->this$0:Lio/github/cherwing/mixspacepp/ManagementActivity;
+
+    iget-object v3, p1, Landroid/content/pm/ApplicationInfo;->packageName:Ljava/lang/String;
+
+    invoke-static {v2, v3}, Lio/github/cherwing/mixspacepp/ManagementActivity;->-$$Nest$mlabel(Lio/github/cherwing/mixspacepp/ManagementActivity;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 511
+    const/high16 v2, 0x41800000    # 16.0f
+
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTextSize(F)V
+
+    .line 512
+    iget-object v2, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$2;->this$0:Lio/github/cherwing/mixspacepp/ManagementActivity;
+
+    invoke-static {v2}, Lio/github/cherwing/mixspacepp/ManagementActivity;->-$$Nest$fgetink(Lio/github/cherwing/mixspacepp/ManagementActivity;)I
+
+    move-result v2
+
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTextColor(I)V
+
+    .line 513
+    const/4 v2, 0x1
+
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setSingleLine(Z)V
+
+    .line 514
+    sget-object v3, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
+
+    invoke-virtual {v1, v3}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
+
+    .line 515
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    .line 516
+    new-instance v1, Landroid/widget/TextView;
+
+    iget-object v3, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$2;->this$0:Lio/github/cherwing/mixspacepp/ManagementActivity;
+
+    invoke-direct {v1, v3}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    .line 517
+    iget-object p1, p1, Landroid/content/pm/ApplicationInfo;->packageName:Ljava/lang/String;
+
+    invoke-virtual {v1, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 518
+    const/high16 p1, 0x41400000    # 12.0f
+
+    invoke-virtual {v1, p1}, Landroid/widget/TextView;->setTextSize(F)V
+
+    .line 519
+    iget-object p1, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$2;->this$0:Lio/github/cherwing/mixspacepp/ManagementActivity;
+
+    invoke-static {p1}, Lio/github/cherwing/mixspacepp/ManagementActivity;->-$$Nest$fgetmuted(Lio/github/cherwing/mixspacepp/ManagementActivity;)I
+
+    move-result p1
+
+    invoke-virtual {v1, p1}, Landroid/widget/TextView;->setTextColor(I)V
+
+    .line 520
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setSingleLine(Z)V
+
+    .line 521
+    sget-object p1, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
+
+    invoke-virtual {v1, p1}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
+
+    .line 522
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    .line 523
+    new-instance p1, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v1, -0x2
+
+    const/high16 v2, 0x3f800000    # 1.0f
+
+    invoke-direct {p1, p3, v1, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+
+    invoke-virtual {p2, v0, p1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 524
+    return-object p2
 .end method

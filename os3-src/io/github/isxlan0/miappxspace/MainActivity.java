@@ -63,7 +63,7 @@ public final class MainActivity extends Activity {
     private View homePage() {
         LinearLayout root = pageRoot();
         root.addView(text("MiXspace++", 34, ink, true));
-        TextView subtitle = text("多分身模块 · 1.2.24 · HyperOS 3 / 4", 14, muted, false);
+        TextView subtitle = text("多分身模块 · 1.2.39 · HyperOS 3 / 4", 14, muted, false);
         subtitle.setPadding(dp(2), dp(6), 0, dp(24));
         root.addView(subtitle);
 
@@ -96,7 +96,7 @@ public final class MainActivity extends Activity {
         LinearLayout about = cardBox();
         about.addView(body("模块额外增加系统分身数量，使系统最多支持 9 个分身（系统自带一个，模块提供八个位置：998 / 997 / 996 / 995 / 994 / 993 / 992 / 991）。支持 HyperOS 3 / HyperOS 4 双兼容。"));
         about.addView(dividerView());
-        about.addView(infoRow("版本", "1.2.24（10044）"));
+        about.addView(infoRow("版本", "1.2.39（10059）"));
         about.addView(infoRow("作者", "CHERWIN"));
         about.addView(infoRow("模块 ID", "mi_xspace_pp"));
         about.addView(infoRow("包名", "io.github.cherwing.mixspacepp"));
@@ -200,15 +200,22 @@ public final class MainActivity extends Activity {
     // ---------- status / actions ----------
 
     private void checkStatus() {
-        try {
-            showStatus(ActivationStatus.evaluate(false));
-        } catch (Throwable ignored) {
-        }
+        // XposedService binds asynchronously after process start; a single
+        // immediate read races it and falsely reports 未连接. Poll briefly
+        // and only show the disconnected state after the grace period.
         new Thread(() -> {
-            try {
-                ActivationStatus status = ActivationStatus.read();
-                new Handler(Looper.getMainLooper()).post(() -> showStatus(status));
-            } catch (Throwable ignored) {
+            Handler main = new Handler(Looper.getMainLooper());
+            for (int i = 0; i < 20; i++) {
+                try {
+                    ActivationStatus status = ActivationStatus.read();
+                    if (status != null && !status.problem) {
+                        main.post(() -> showStatus(status));
+                        return;
+                    }
+                    if (i == 19) main.post(() -> showStatus(status));
+                } catch (Throwable ignored) {
+                }
+                try { Thread.sleep(300); } catch (InterruptedException e) { return; }
             }
         }, "MiApp-status").start();
     }

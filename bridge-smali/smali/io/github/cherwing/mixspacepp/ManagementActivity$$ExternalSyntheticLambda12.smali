@@ -3,40 +3,28 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Ljava/util/Comparator;
-
-
-# instance fields
-.field public final synthetic f$0:Lio/github/cherwing/mixspacepp/ManagementActivity;
+.implements Landroid/view/View$OnApplyWindowInsetsListener;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lio/github/cherwing/mixspacepp/ManagementActivity;)V
+.method public synthetic constructor <init>()V
     .locals 0
 
     .line 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-
-    iput-object p1, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda12;->f$0:Lio/github/cherwing/mixspacepp/ManagementActivity;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final compare(Ljava/lang/Object;Ljava/lang/Object;)I
-    .locals 1
+.method public final onApplyWindowInsets(Landroid/view/View;Landroid/view/WindowInsets;)Landroid/view/WindowInsets;
+    .locals 0
 
     .line 0
-    iget-object v0, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda12;->f$0:Lio/github/cherwing/mixspacepp/ManagementActivity;
+    invoke-static {p1, p2}, Lio/github/cherwing/mixspacepp/ManagementActivity;->lambda$buildContent$0(Landroid/view/View;Landroid/view/WindowInsets;)Landroid/view/WindowInsets;
 
-    check-cast p1, Landroid/content/pm/ApplicationInfo;
+    move-result-object p1
 
-    check-cast p2, Landroid/content/pm/ApplicationInfo;
-
-    invoke-static {v0, p1, p2}, Lio/github/cherwing/mixspacepp/ManagementActivity;->$r8$lambda$EcuICSRJF3GN-vY_InND3JfDZ6M(Lio/github/cherwing/mixspacepp/ManagementActivity;Landroid/content/pm/ApplicationInfo;Landroid/content/pm/ApplicationInfo;)I
-
-    move-result p1
-
-    return p1
+    return-object p1
 .end method

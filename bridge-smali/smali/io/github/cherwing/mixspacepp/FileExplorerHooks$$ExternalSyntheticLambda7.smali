@@ -9,9 +9,13 @@
 # instance fields
 .field public final synthetic f$0:Landroid/app/AlertDialog;
 
+.field public final synthetic f$1:Lio/github/cherwing/mixspacepp/FileExplorerHooks$Opener;
+
+.field public final synthetic f$2:Ljava/lang/String;
+
 
 # direct methods
-.method public synthetic constructor <init>(Landroid/app/AlertDialog;)V
+.method public synthetic constructor <init>(Landroid/app/AlertDialog;Lio/github/cherwing/mixspacepp/FileExplorerHooks$Opener;Ljava/lang/String;)V
     .locals 0
 
     .line 0
@@ -19,18 +23,26 @@
 
     iput-object p1, p0, Lio/github/cherwing/mixspacepp/FileExplorerHooks$$ExternalSyntheticLambda7;->f$0:Landroid/app/AlertDialog;
 
+    iput-object p2, p0, Lio/github/cherwing/mixspacepp/FileExplorerHooks$$ExternalSyntheticLambda7;->f$1:Lio/github/cherwing/mixspacepp/FileExplorerHooks$Opener;
+
+    iput-object p3, p0, Lio/github/cherwing/mixspacepp/FileExplorerHooks$$ExternalSyntheticLambda7;->f$2:Ljava/lang/String;
+
     return-void
 .end method
 
 
 # virtual methods
 .method public final onClick(Landroid/view/View;)V
-    .locals 1
+    .locals 3
 
     .line 0
     iget-object v0, p0, Lio/github/cherwing/mixspacepp/FileExplorerHooks$$ExternalSyntheticLambda7;->f$0:Landroid/app/AlertDialog;
 
-    invoke-static {v0, p1}, Lio/github/cherwing/mixspacepp/FileExplorerHooks;->lambda$picker$7(Landroid/app/AlertDialog;Landroid/view/View;)V
+    iget-object v1, p0, Lio/github/cherwing/mixspacepp/FileExplorerHooks$$ExternalSyntheticLambda7;->f$1:Lio/github/cherwing/mixspacepp/FileExplorerHooks$Opener;
+
+    iget-object v2, p0, Lio/github/cherwing/mixspacepp/FileExplorerHooks$$ExternalSyntheticLambda7;->f$2:Ljava/lang/String;
+
+    invoke-static {v0, v1, v2, p1}, Lio/github/cherwing/mixspacepp/FileExplorerHooks;->lambda$picker$7(Landroid/app/AlertDialog;Lio/github/cherwing/mixspacepp/FileExplorerHooks$Opener;Ljava/lang/String;Landroid/view/View;)V
 
     return-void
 .end method

@@ -74,7 +74,7 @@
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v4, "MiAppXSpace: OS3 file-explorer category click index="
+    const-string v4, "MiXspace: OS3 file-explorer category click index="
 
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -124,7 +124,7 @@
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v5, "MiAppXSpace: OS3 file-explorer xspace tile click spaces="
+    const-string v5, "MiXspace: OS3 file-explorer xspace tile click spaces="
 
     invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -158,7 +158,7 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "MiAppXSpace: OS3 file-explorer tile click not intercepted, spaces="
+    const-string v1, "MiXspace: OS3 file-explorer tile click not intercepted, spaces="
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

@@ -55,7 +55,7 @@ final class FileExplorerHooks {
                         @SuppressWarnings("unchecked")
                         List<Object> volumes = (List<Object>) m.getResult();
                         for (int id : extraSpaces()) {
-                            File dir = storageDir(id, true);
+                            File dir = storageDir(id, false);
                             if (dir == null) continue;
                             String path = dir.getAbsolutePath();
                             boolean present = false;
@@ -81,7 +81,7 @@ final class FileExplorerHooks {
                     @Override protected void afterHookedMethod(Param m) throws Throwable {
                         if (Boolean.TRUE.equals(m.getResult())) return;
                         for (int id : extraSpaces())
-                            if (storageDir(id, true) != null) { m.setResult(true); return; }
+                            if (storageDir(id, false) != null) { m.setResult(true); return; }
                     }
                 }));
         // The actual category-tile tap route (see class doc).
@@ -114,6 +114,53 @@ final class FileExplorerHooks {
                         m.setResult(null);
                         picker((Activity) activity, ids, paths,
                                 path -> navigate(fragment, path));
+                    }
+                }));
+        // Category aggregation: append clone-space media files to the
+        // stock MediaStore category query (which only sees user 0).
+        stage("category-aggregate", () -> HookReflect.findAndHookMethod(
+                "com.android.fileexplorer.controller.BaseFileCategoryQuery", loader,
+                "query",
+                HookReflect.findClass(
+                        "com.android.fileexplorer.controller.FileCategoryHelper$FileCategory", loader),
+                HookReflect.findClass(
+                        "com.android.fileexplorer.model.FileSortHelper$SortMethod", loader),
+                Bundle.class, int.class, int.class, boolean.class,
+                new HookCallback() {
+                    @Override protected void afterHookedMethod(Param m) throws Throwable {
+                        if (m.hasThrowable() || m.getResult() == null) return;
+                        String category = String.valueOf(m.args[0]);
+                        java.util.Set<String> exts = categoryExts(category);
+                        if (exts == null) return;
+                        Object result = m.getResult();
+                        Object filesObj = HookReflect.getObjectField(result, "files");
+                        if (!(filesObj instanceof List)) return;
+                        @SuppressWarnings("unchecked")
+                        List<Object> files = (List<Object>) filesObj;
+                        java.util.Set<String> seen = new java.util.HashSet<>();
+                        for (Object f : files) {
+                            Object path = HookReflect.getObjectField(f, "filePath");
+                            if (path != null) seen.add(String.valueOf(path));
+                        }
+                        Class<?> fileInfoCls = HookReflect.findClass(
+                                "com.android.fileexplorer.model.FileInfo", loader);
+                        int added = 0;
+                        for (int id = 999; id >= 991 && added < 500; id--) {
+                            File root = storageDir(id, false);
+                            if (root == null) continue;
+                            for (String sub : new String[]{"DCIM", "Pictures", "Movies",
+                                    "Download", "Documents", "Music"}) {
+                                added += scanCategory(new File(root, sub), exts, seen,
+                                        files, fileInfoCls, 500 - added, 0);
+                                if (added >= 500) break;
+                            }
+                        }
+                        if (added > 0) {
+                            HookReflect.setObjectField(result, "count",
+                                    (long) files.size());
+                            Hooks.log(ProfileHook.TAG + ": OS3 file-explorer category "
+                                    + category + " aggregated +" + added + " clone files");
+                        }
                     }
                 }));
         // Secondary route (PageRouter.route case 12 / widgets).
@@ -390,4 +437,68 @@ final class FileExplorerHooks {
             Hooks.log(e);
         }
     }
+
+    private static java.util.Set<String> categoryExts(String category) {
+        switch (category) {
+            case "Picture": case "Image": case "Photo":
+                return extSet("jpg jpeg png gif webp bmp heic heif");
+            case "Video": case "Movie":
+                return extSet("mp4 mkv mov avi webm 3gp");
+            case "Music": case "Audio":
+                return extSet("mp3 flac wav aac ogg m4a");
+            case "Doc": case "Document":
+                return extSet("pdf doc docx xls xlsx ppt pptx txt md");
+            case "Apk":
+                return extSet("apk");
+            case "Zip":
+                return extSet("zip rar 7z tar gz");
+            default:
+                return null;
+        }
+    }
+
+    private static java.util.Set<String> extSet(String list) {
+        return new java.util.HashSet<>(java.util.Arrays.asList(list.split(" ")));
+    }
+
+    private static int scanCategory(File dir, java.util.Set<String> exts,
+            java.util.Set<String> seen, List<Object> files, Class<?> fileInfoCls,
+            int limit, int depth) {
+        if (limit <= 0 || depth > 4 || !dir.isDirectory()) return 0;
+        File[] children = dir.listFiles();
+        if (children == null) return 0;
+        int added = 0;
+        for (File f : children) {
+            if (added >= limit) break;
+            if (f.isDirectory()) {
+                if (!f.getName().startsWith("."))
+                    added += scanCategory(f, exts, seen, files, fileInfoCls,
+                            limit - added, depth + 1);
+                continue;
+            }
+            String name = f.getName();
+            int dot = name.lastIndexOf('.');
+            if (dot < 0) continue;
+            if (!exts.contains(name.substring(dot + 1).toLowerCase())) continue;
+            if (!seen.add(f.getAbsolutePath())) continue;
+            try {
+                Object info = fileInfoCls.getDeclaredConstructor().newInstance();
+                HookReflect.setObjectField(info, "fileName", name);
+                HookReflect.setObjectField(info, "filePath", f.getAbsolutePath());
+                HookReflect.setObjectField(info, "fileSize", f.length());
+                HookReflect.setObjectField(info, "modifiedDate", f.lastModified() / 1000);
+                HookReflect.setObjectField(info, "isDirectory", false);
+                HookReflect.setObjectField(info, "canRead", true);
+                HookReflect.setObjectField(info, "suffix",
+                        name.substring(dot + 1).toLowerCase());
+                files.add(info);
+                added++;
+            } catch (Throwable t) {
+                Hooks.log(ProfileHook.TAG + ": OS3 file-explorer aggregate skip " + t);
+                break;
+            }
+        }
+        return added;
+    }
+
 }

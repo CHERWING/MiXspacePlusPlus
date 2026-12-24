@@ -18,145 +18,134 @@
 .method constructor <init>()V
     .locals 0
 
-    .line 143
+    .line 169
     invoke-direct {p0}, Lio/github/cherwing/mixspacepp/HookCallback;-><init>()V
+
+    return-void
+.end method
+
+.method static synthetic lambda$beforeHookedMethod$0(Landroid/app/Activity;Ljava/lang/String;)V
+    .locals 0
+
+    .line 185
+    invoke-static {p0, p1}, Lio/github/cherwing/mixspacepp/FileExplorerHooks;->-$$Nest$smopen(Landroid/app/Activity;Ljava/lang/String;)V
 
     return-void
 .end method
 
 
 # virtual methods
-.method protected afterHookedMethod(Lio/github/cherwing/mixspacepp/HookCallback$Param;)V
-    .locals 7
+.method protected beforeHookedMethod(Lio/github/cherwing/mixspacepp/HookCallback$Param;)V
+    .locals 5
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Ljava/lang/Throwable;
         }
     .end annotation
 
-    .line 145
-    sget-object v0, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
+    .line 171
+    new-instance v0, Ljava/util/ArrayList;
 
-    invoke-virtual {p1}, Lio/github/cherwing/mixspacepp/HookCallback$Param;->getResult()Ljava/lang/Object;
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    move-result-object v1
+    .line 172
+    new-instance v1, Ljava/util/ArrayList;
 
-    invoke-virtual {v0, v1}, Ljava/lang/Boolean;->equals(Ljava/lang/Object;)Z
+    invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
 
-    move-result v0
+    .line 173
+    invoke-static {v0, v1}, Lio/github/cherwing/mixspacepp/FileExplorerHooks;->-$$Nest$smcollectSpaces(Ljava/util/List;Ljava/util/List;)V
 
-    if-nez v0, :cond_4
-
-    iget-object v0, p1, Lio/github/cherwing/mixspacepp/HookCallback$Param;->args:[Ljava/lang/Object;
-
-    const/4 v1, 0x0
-
-    aget-object v0, v0, v1
-
-    instance-of v0, v0, Ljava/lang/String;
-
-    if-nez v0, :cond_0
-
-    goto :goto_2
-
-    .line 147
-    :cond_0
-    iget-object v0, p1, Lio/github/cherwing/mixspacepp/HookCallback$Param;->args:[Ljava/lang/Object;
-
-    aget-object v0, v0, v1
-
-    check-cast v0, Ljava/lang/String;
-
-    .line 148
-    invoke-static {}, Lio/github/cherwing/mixspacepp/FileExplorerHooks;->-$$Nest$smextraSpaces()[I
+    .line 174
+    invoke-static {v0}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v2
 
-    array-length v3, v2
+    new-instance v3, Ljava/lang/StringBuilder;
 
-    :goto_0
-    if-ge v1, v3, :cond_3
+    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
 
-    aget v4, v2, v1
+    const-string v4, "MiXspace: OS3 file-explorer routeToXspace spaces="
 
-    .line 149
-    new-instance v5, Ljava/lang/StringBuilder;
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
+    move-result-object v3
 
-    const-string v6, "/storage/emulated/"
+    invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    move-result-object v2
 
-    move-result-object v5
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    invoke-virtual {v5, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    move-result-object v2
 
-    move-result-object v4
+    invoke-static {v2}, Lio/github/cherwing/mixspacepp/Hooks;->log(Ljava/lang/String;)V
 
-    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    .line 176
+    invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
 
-    move-result-object v4
+    move-result v2
 
-    .line 150
-    invoke-virtual {v0, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    const/4 v3, 0x0
 
-    move-result v5
+    if-eqz v2, :cond_0
 
-    if-nez v5, :cond_2
+    .line 178
+    invoke-virtual {p1, v3}, Lio/github/cherwing/mixspacepp/HookCallback$Param;->setResult(Ljava/lang/Object;)V
 
-    new-instance v5, Ljava/lang/StringBuilder;
+    .line 179
+    return-void
 
-    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
+    .line 181
+    :cond_0
+    iget-object v2, p1, Lio/github/cherwing/mixspacepp/HookCallback$Param;->args:[Ljava/lang/Object;
 
-    invoke-virtual {v5, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const/4 v4, 0x0
 
-    move-result-object v4
+    aget-object v2, v2, v4
 
-    const-string v5, "/"
+    check-cast v2, Landroid/content/Context;
 
-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-static {v2}, Lio/github/cherwing/mixspacepp/FileExplorerHooks;->-$$Nest$smactivityOf(Landroid/content/Context;)Landroid/app/Activity;
 
-    move-result-object v4
+    move-result-object v2
 
-    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    .line 182
+    if-nez v2, :cond_1
 
-    move-result-object v4
+    return-void
 
-    invoke-virtual {v0, v4}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
-
-    move-result v4
-
-    if-eqz v4, :cond_1
-
-    goto :goto_1
-
-    .line 148
+    .line 183
     :cond_1
-    add-int/lit8 v1, v1, 0x1
+    invoke-virtual {p1, v3}, Lio/github/cherwing/mixspacepp/HookCallback$Param;->setResult(Ljava/lang/Object;)V
 
-    goto :goto_0
+    .line 184
+    invoke-interface {v0}, Ljava/util/List;->size()I
 
-    .line 151
+    move-result p1
+
+    const/4 v3, 0x1
+
+    if-ne p1, v3, :cond_2
+
+    invoke-interface {v1, v4}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object p1
+
+    check-cast p1, Ljava/lang/String;
+
+    invoke-static {v2, p1}, Lio/github/cherwing/mixspacepp/FileExplorerHooks;->-$$Nest$smopen(Landroid/app/Activity;Ljava/lang/String;)V
+
+    return-void
+
+    .line 185
     :cond_2
-    :goto_1
-    const/4 v0, 0x1
+    new-instance p1, Lio/github/cherwing/mixspacepp/FileExplorerHooks$5$$ExternalSyntheticLambda0;
 
-    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+    invoke-direct {p1, v2}, Lio/github/cherwing/mixspacepp/FileExplorerHooks$5$$ExternalSyntheticLambda0;-><init>(Landroid/app/Activity;)V
 
-    move-result-object v0
+    invoke-static {v2, v0, v1, p1}, Lio/github/cherwing/mixspacepp/FileExplorerHooks;->-$$Nest$smpicker(Landroid/app/Activity;Ljava/util/List;Ljava/util/List;Lio/github/cherwing/mixspacepp/FileExplorerHooks$Opener;)V
 
-    invoke-virtual {p1, v0}, Lio/github/cherwing/mixspacepp/HookCallback$Param;->setResult(Ljava/lang/Object;)V
-
-    .line 152
-    return-void
-
-    .line 155
-    :cond_3
-    return-void
-
-    .line 146
-    :cond_4
-    :goto_2
+    .line 186
     return-void
 .end method

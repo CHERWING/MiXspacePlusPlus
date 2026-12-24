@@ -30,7 +30,7 @@
     .line 0
     iget-object v0, p0, Lio/github/cherwing/mixspacepp/MainActivity$$ExternalSyntheticLambda1;->f$0:Lio/github/cherwing/mixspacepp/MainActivity;
 
-    invoke-static {v0}, Lio/github/cherwing/mixspacepp/MainActivity;->$r8$lambda$yBEv2UB-FCX_tPJaBBZJ6crkmoQ(Lio/github/cherwing/mixspacepp/MainActivity;)V
+    invoke-static {v0}, Lio/github/cherwing/mixspacepp/MainActivity;->$r8$lambda$5UoefVq7tvMx9_QepPJuR39iJ9Y(Lio/github/cherwing/mixspacepp/MainActivity;)V
 
     return-void
 .end method

@@ -1530,6 +1530,27 @@
 
     .line 139
     :cond_f
+    const-string v6, "rename-space"
+
+    invoke-virtual {v8, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v6
+
+    if-eqz v6, :cond_f2
+
+    aget-object v6, v0, v1
+
+    invoke-static {v6}, Lio/github/cherwing/mixspacepp/ProfileControl;->id(Ljava/lang/String;)I
+
+    move-result v6
+
+    aget-object v0, v0, v3
+
+    invoke-static {v6, v0}, Lio/github/cherwing/mixspacepp/RenameSpace;->run(ILjava/lang/String;)V
+
+    goto/16 :goto_9
+
+    :cond_f2
     const-string v6, "create"
 
     invoke-virtual {v8, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -2309,17 +2330,15 @@
 
     move-result-object v0
 
-    invoke-static {p0}, Lio/github/cherwing/mixspacepp/CloneRegistry;->name(I)Ljava/lang/String;
-
-    move-result-object v2
-
     const-string v3, "name"
 
     invoke-static {v0, v3}, Lio/github/cherwing/mixspacepp/ProfileControl;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object v3
 
-    invoke-virtual {v2, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    check-cast v3, Ljava/lang/String;
+
+    invoke-static {p0, v3}, Lio/github/cherwing/mixspacepp/CloneRegistry;->matches(ILjava/lang/String;)Z
 
     move-result v2
 

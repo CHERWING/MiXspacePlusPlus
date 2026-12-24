@@ -1,0 +1,29 @@
+Manifest-Version: 1.0
+
+Name: AndroidManifest.xml
+SHA-256-Digest: cA2x+T8I9HWcp1TvJzO+zIeimspFOIZYKWpSRqYpLpE=
+
+Name: META-INF/xposed/java_init.list
+SHA-256-Digest: wubt60gN9YcIQXLjt+gVmOvjE39TiDgqQEq7gbkf+Bk=
+
+Name: META-INF/xposed/module.prop
+SHA-256-Digest: XgM4IprXaMxgsQ4es2zRy1Km/oV5wZmvPVl8ZlcsI8k=
+
+Name: META-INF/xposed/scope.list
+SHA-256-Digest: 9Ipk+6k3tYn+xCU3hDVO7ar/hg8U+tAsAIGFOjozC4U=
+
+Name: assets/java-patterns.properties
+SHA-256-Digest: EZO26WekqBPY5NRkDfPZK+9ExRamkbVEFcmUt+7NXUY=
+
+Name: assets/management-patterns.properties
+SHA-256-Digest: Y63ubgCF6qR6Ei/DjFICqYbWsxW8JCLecci0mrfspIw=
+
+Name: classes.dex
+SHA-256-Digest: IKFZ0KPuPmDCk0gADTiAaE415AsoP72sda8R2g4TifE=
+
+Name: res/drawable/ic_launcher.xml
+SHA-256-Digest: Yj5Pxu9XRQjuwNr+BAwFYWzlc3E50yqauGEJrt9jF24=
+
+Name: resources.arsc
+SHA-256-Digest: aAUZvPQJpNH66r+0TZvyEnws76sGWg4SEwbBN1DSPa0=
+

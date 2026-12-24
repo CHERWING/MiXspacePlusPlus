@@ -3,17 +3,17 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Landroid/content/DialogInterface$OnClickListener;
+.implements Lio/github/cherwing/mixspacepp/ManagementActivity$Done;
 
 
 # instance fields
 .field public final synthetic f$0:Lio/github/cherwing/mixspacepp/ManagementActivity;
 
-.field public final synthetic f$1:I
+.field public final synthetic f$1:Landroid/app/AlertDialog;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lio/github/cherwing/mixspacepp/ManagementActivity;I)V
+.method public synthetic constructor <init>(Lio/github/cherwing/mixspacepp/ManagementActivity;Landroid/app/AlertDialog;)V
     .locals 0
 
     .line 0
@@ -21,22 +21,22 @@
 
     iput-object p1, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda15;->f$0:Lio/github/cherwing/mixspacepp/ManagementActivity;
 
-    iput p2, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda15;->f$1:I
+    iput-object p2, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda15;->f$1:Landroid/app/AlertDialog;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final onClick(Landroid/content/DialogInterface;I)V
+.method public final run(Ljava/lang/String;I)V
     .locals 2
 
     .line 0
     iget-object v0, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda15;->f$0:Lio/github/cherwing/mixspacepp/ManagementActivity;
 
-    iget v1, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda15;->f$1:I
+    iget-object v1, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda15;->f$1:Landroid/app/AlertDialog;
 
-    invoke-static {v0, v1, p1, p2}, Lio/github/cherwing/mixspacepp/ManagementActivity;->$r8$lambda$ZjC-g50C0Wh2kFkSH-1NQYGYmw4(Lio/github/cherwing/mixspacepp/ManagementActivity;ILandroid/content/DialogInterface;I)V
+    invoke-static {v0, v1, p1, p2}, Lio/github/cherwing/mixspacepp/ManagementActivity;->$r8$lambda$TWJzgQ6I8Qfvmz1iMNNZdmR9gjk(Lio/github/cherwing/mixspacepp/ManagementActivity;Landroid/app/AlertDialog;Ljava/lang/String;I)V
 
     return-void
 .end method

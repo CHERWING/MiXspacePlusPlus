@@ -9,9 +9,11 @@
 # instance fields
 .field public final synthetic f$0:Lio/github/cherwing/mixspacepp/MainActivity;
 
+.field public final synthetic f$1:Lio/github/cherwing/mixspacepp/ActivationStatus;
+
 
 # direct methods
-.method public synthetic constructor <init>(Lio/github/cherwing/mixspacepp/MainActivity;)V
+.method public synthetic constructor <init>(Lio/github/cherwing/mixspacepp/MainActivity;Lio/github/cherwing/mixspacepp/ActivationStatus;)V
     .locals 0
 
     .line 0
@@ -19,18 +21,22 @@
 
     iput-object p1, p0, Lio/github/cherwing/mixspacepp/MainActivity$$ExternalSyntheticLambda7;->f$0:Lio/github/cherwing/mixspacepp/MainActivity;
 
+    iput-object p2, p0, Lio/github/cherwing/mixspacepp/MainActivity$$ExternalSyntheticLambda7;->f$1:Lio/github/cherwing/mixspacepp/ActivationStatus;
+
     return-void
 .end method
 
 
 # virtual methods
 .method public final run()V
-    .locals 1
+    .locals 2
 
     .line 0
     iget-object v0, p0, Lio/github/cherwing/mixspacepp/MainActivity$$ExternalSyntheticLambda7;->f$0:Lio/github/cherwing/mixspacepp/MainActivity;
 
-    invoke-static {v0}, Lio/github/cherwing/mixspacepp/MainActivity;->$r8$lambda$xof-3VeDjWODCetdmyHBM0QgBjg(Lio/github/cherwing/mixspacepp/MainActivity;)V
+    iget-object v1, p0, Lio/github/cherwing/mixspacepp/MainActivity$$ExternalSyntheticLambda7;->f$1:Lio/github/cherwing/mixspacepp/ActivationStatus;
+
+    invoke-static {v0, v1}, Lio/github/cherwing/mixspacepp/MainActivity;->$r8$lambda$NckLTdENG0ambvzLeP8FWrxws-8(Lio/github/cherwing/mixspacepp/MainActivity;Lio/github/cherwing/mixspacepp/ActivationStatus;)V
 
     return-void
 .end method

@@ -3,7 +3,7 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Landroid/content/DialogInterface$OnDismissListener;
+.implements Lio/github/cherwing/mixspacepp/FileExplorerHooks$Stage;
 
 
 # direct methods
@@ -18,11 +18,11 @@
 
 
 # virtual methods
-.method public final onDismiss(Landroid/content/DialogInterface;)V
+.method public final run()V
     .locals 0
 
     .line 0
-    invoke-static {p1}, Lio/github/cherwing/mixspacepp/FileExplorerHooks;->lambda$picker$5(Landroid/content/DialogInterface;)V
+    invoke-static {}, Lio/github/cherwing/mixspacepp/FileExplorerHooks;->lambda$install$5()V
 
     return-void
 .end method

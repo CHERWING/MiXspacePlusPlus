@@ -3,19 +3,15 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/content/DialogInterface$OnClickListener;
 
 
 # instance fields
 .field public final synthetic f$0:Lio/github/cherwing/mixspacepp/ManagementActivity;
 
-.field public final synthetic f$1:Ljava/lang/String;
-
-.field public final synthetic f$2:Lio/github/cherwing/mixspacepp/ManagementActivity$Done;
-
 
 # direct methods
-.method public synthetic constructor <init>(Lio/github/cherwing/mixspacepp/ManagementActivity;Ljava/lang/String;Lio/github/cherwing/mixspacepp/ManagementActivity$Done;)V
+.method public synthetic constructor <init>(Lio/github/cherwing/mixspacepp/ManagementActivity;)V
     .locals 0
 
     .line 0
@@ -23,26 +19,18 @@
 
     iput-object p1, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda18;->f$0:Lio/github/cherwing/mixspacepp/ManagementActivity;
 
-    iput-object p2, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda18;->f$1:Ljava/lang/String;
-
-    iput-object p3, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda18;->f$2:Lio/github/cherwing/mixspacepp/ManagementActivity$Done;
-
     return-void
 .end method
 
 
 # virtual methods
-.method public final run()V
-    .locals 3
+.method public final onClick(Landroid/content/DialogInterface;I)V
+    .locals 1
 
     .line 0
     iget-object v0, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda18;->f$0:Lio/github/cherwing/mixspacepp/ManagementActivity;
 
-    iget-object v1, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda18;->f$1:Ljava/lang/String;
-
-    iget-object v2, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda18;->f$2:Lio/github/cherwing/mixspacepp/ManagementActivity$Done;
-
-    invoke-static {v0, v1, v2}, Lio/github/cherwing/mixspacepp/ManagementActivity;->$r8$lambda$niwLkhOouspMd1ZoQTXaf3mBBXo(Lio/github/cherwing/mixspacepp/ManagementActivity;Ljava/lang/String;Lio/github/cherwing/mixspacepp/ManagementActivity$Done;)V
+    invoke-static {v0, p1, p2}, Lio/github/cherwing/mixspacepp/ManagementActivity;->$r8$lambda$AiXevhVATncwgdnvIXa-b61XoLE(Lio/github/cherwing/mixspacepp/ManagementActivity;Landroid/content/DialogInterface;I)V
 
     return-void
 .end method

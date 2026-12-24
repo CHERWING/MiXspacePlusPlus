@@ -17,6 +17,7 @@
             </intent-filter>
         </activity>
         <activity android:exported="false" android:label="分身管理" android:name=".ManagementActivity"/>
+        <activity android:exported="true" android:excludeFromRecents="true" android:name=".ShortcutActivity" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
         <provider android:authorities="io.github.cherwing.mixspacepp.XposedService" android:exported="true" android:name="io.github.libxposed.service.XposedProvider"/>
     </application>
 </manifest>
