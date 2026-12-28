@@ -129,6 +129,21 @@
 
     if-eqz v6, :cond_2
 
+    iget-object v6, v4, Landroid/content/pm/ActivityInfo;->packageName:Ljava/lang/String;
+
+    invoke-static {v6, v5}, Lio/github/cherwing/mixspacepp/HideIcons;->shouldHide(Ljava/lang/String;I)Z
+
+    move-result v6
+
+    if-eqz v6, :cond_patch
+
+    invoke-interface {v0}, Ljava/util/Iterator;->remove()V
+
+    add-int/lit8 v1, v1, 0x1
+
+    goto :cond_2
+
+    :cond_patch
     const-string v6, "mActivityInfo"
 
     invoke-static {v4, v5}, Lio/github/cherwing/mixspacepp/DisplayHooks;->activity(Landroid/content/pm/ActivityInfo;I)Landroid/content/pm/ActivityInfo;

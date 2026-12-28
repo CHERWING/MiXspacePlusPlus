@@ -27,7 +27,7 @@
 
 # virtual methods
 .method protected beforeHookedMethod(Lio/github/cherwing/mixspacepp/HookCallback$Param;)V
-    .locals 4
+    .locals 3
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Ljava/lang/Throwable;
@@ -45,9 +45,9 @@
 
     iget-object v0, p1, Lio/github/cherwing/mixspacepp/HookCallback$Param;->args:[Ljava/lang/Object;
 
-    const/4 v2, 0x0
+    const/4 v1, 0x0
 
-    aget-object v0, v0, v2
+    aget-object v0, v0, v1
 
     instance-of v0, v0, Landroid/os/UserManager;
 
@@ -56,17 +56,17 @@
     .line 43
     iget-object v0, p1, Lio/github/cherwing/mixspacepp/HookCallback$Param;->args:[Ljava/lang/Object;
 
-    aget-object v0, v0, v2
+    aget-object v0, v0, v1
 
-    const/16 v3, 0x3e7
+    const/16 v1, 0x3e7
 
-    invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
-    move-result-object v3
+    move-result-object v1
 
-    new-array v1, v1, [Ljava/lang/Object;
+    filled-new-array {v1}, [Ljava/lang/Object;
 
-    aput-object v3, v1, v2
+    move-result-object v1
 
     const-string v2, "getUserInfo"
 

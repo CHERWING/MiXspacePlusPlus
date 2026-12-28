@@ -24,7 +24,7 @@
     .line 0
     check-cast p1, Ljava/lang/Integer;
 
-    invoke-static {p1}, Lio/github/cherwing/mixspacepp/ManagementActivity;->lambda$parseRefresh$4(Ljava/lang/Integer;)Ljava/util/Set;
+    invoke-static {p1}, Lio/github/cherwing/mixspacepp/ManagementActivity;->lambda$parseRefresh$3(Ljava/lang/Integer;)Ljava/util/Set;
 
     move-result-object p1
 

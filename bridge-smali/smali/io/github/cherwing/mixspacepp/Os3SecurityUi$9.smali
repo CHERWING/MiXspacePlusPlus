@@ -27,7 +27,7 @@
 
 # virtual methods
 .method protected afterHookedMethod(Lio/github/cherwing/mixspacepp/HookCallback$Param;)V
-    .locals 5
+    .locals 3
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Ljava/lang/Throwable;
@@ -98,24 +98,20 @@
 
     .line 484
     :cond_2
-    const/4 v1, 0x1
+    const-string v1, "S"
 
-    new-array v2, v1, [Ljava/lang/Object;
+    filled-new-array {p1}, [Ljava/lang/Object;
 
-    const/4 v3, 0x0
+    move-result-object v2
 
-    aput-object p1, v2, v3
-
-    const-string v4, "S"
-
-    invoke-static {v0, v4, v2}, Lio/github/cherwing/mixspacepp/Reflect;->call(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-static {v0, v1, v2}, Lio/github/cherwing/mixspacepp/Reflect;->call(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
 
     .line 485
-    new-array v0, v1, [Ljava/lang/Object;
+    const-string v0, "\u5220\u9664\u7cfb\u7edf\u63d0\u4f9b\u5206\u8eab\u53ca\u5168\u90e8\u6a21\u5757\u6240\u65b0\u589e\u5206\u8eab\u3002"
 
-    const-string v1, "\u5220\u9664\u7cfb\u7edf\u63d0\u4f9b\u5206\u8eab\u53ca\u5168\u90e8\u6a21\u5757\u6240\u65b0\u589e\u5206\u8eab\u3002"
+    filled-new-array {v0}, [Ljava/lang/Object;
 
-    aput-object v1, v0, v3
+    move-result-object v0
 
     const-string v1, "L"
 

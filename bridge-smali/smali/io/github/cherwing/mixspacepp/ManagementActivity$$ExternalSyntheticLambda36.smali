@@ -3,7 +3,7 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Lio/github/cherwing/mixspacepp/ManagementActivity$Done;
+.implements Ljava/lang/Runnable;
 
 
 # instance fields
@@ -32,7 +32,7 @@
 
 
 # virtual methods
-.method public final run(Ljava/lang/String;I)V
+.method public final run()V
     .locals 3
 
     .line 0
@@ -42,7 +42,7 @@
 
     iget v2, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda36;->f$2:I
 
-    invoke-static {v0, v1, v2, p1, p2}, Lio/github/cherwing/mixspacepp/ManagementActivity;->$r8$lambda$yTWaA3ikJGPELLmo2PT3AyjFvJs(Lio/github/cherwing/mixspacepp/ManagementActivity;Ljava/lang/String;ILjava/lang/String;I)V
+    invoke-static {v0, v1, v2}, Lio/github/cherwing/mixspacepp/ManagementActivity;->$r8$lambda$7kXE08mV88d5iPQvqianboYCEX4(Lio/github/cherwing/mixspacepp/ManagementActivity;Ljava/lang/String;I)V
 
     return-void
 .end method

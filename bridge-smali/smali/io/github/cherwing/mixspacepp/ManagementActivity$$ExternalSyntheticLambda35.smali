@@ -3,15 +3,23 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Ljava/util/function/Predicate;
+.implements Landroid/content/DialogInterface$OnClickListener;
 
 
 # instance fields
 .field public final synthetic f$0:Lio/github/cherwing/mixspacepp/ManagementActivity;
 
+.field public final synthetic f$1:Ljava/lang/String;
+
+.field public final synthetic f$2:I
+
+.field public final synthetic f$3:Ljava/lang/String;
+
+.field public final synthetic f$4:Landroid/widget/EditText;
+
 
 # direct methods
-.method public synthetic constructor <init>(Lio/github/cherwing/mixspacepp/ManagementActivity;)V
+.method public synthetic constructor <init>(Lio/github/cherwing/mixspacepp/ManagementActivity;Ljava/lang/String;ILjava/lang/String;Landroid/widget/EditText;)V
     .locals 0
 
     .line 0
@@ -19,22 +27,38 @@
 
     iput-object p1, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda35;->f$0:Lio/github/cherwing/mixspacepp/ManagementActivity;
 
+    iput-object p2, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda35;->f$1:Ljava/lang/String;
+
+    iput p3, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda35;->f$2:I
+
+    iput-object p4, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda35;->f$3:Ljava/lang/String;
+
+    iput-object p5, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda35;->f$4:Landroid/widget/EditText;
+
     return-void
 .end method
 
 
 # virtual methods
-.method public final test(Ljava/lang/Object;)Z
-    .locals 1
+.method public final onClick(Landroid/content/DialogInterface;I)V
+    .locals 7
 
     .line 0
     iget-object v0, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda35;->f$0:Lio/github/cherwing/mixspacepp/ManagementActivity;
 
-    check-cast p1, Ljava/lang/String;
+    iget-object v1, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda35;->f$1:Ljava/lang/String;
 
-    invoke-static {v0, p1}, Lio/github/cherwing/mixspacepp/ManagementActivity;->$r8$lambda$cy2kEcCcEsJFjltT_ItJfsdRBzs(Lio/github/cherwing/mixspacepp/ManagementActivity;Ljava/lang/String;)Z
+    iget v2, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda35;->f$2:I
 
-    move-result p1
+    iget-object v3, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda35;->f$3:Ljava/lang/String;
 
-    return p1
+    iget-object v4, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda35;->f$4:Landroid/widget/EditText;
+
+    move-object v5, p1
+
+    move v6, p2
+
+    invoke-static/range {v0 .. v6}, Lio/github/cherwing/mixspacepp/ManagementActivity;->$r8$lambda$nQrAkEYV_Xc_umbyGmW7lOVFqYM(Lio/github/cherwing/mixspacepp/ManagementActivity;Ljava/lang/String;ILjava/lang/String;Landroid/widget/EditText;Landroid/content/DialogInterface;I)V
+
+    return-void
 .end method

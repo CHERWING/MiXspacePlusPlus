@@ -3,7 +3,7 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Landroid/view/View$OnLongClickListener;
+.implements Landroid/view/View$OnClickListener;
 
 
 # instance fields
@@ -28,7 +28,7 @@
 
 
 # virtual methods
-.method public final onLongClick(Landroid/view/View;)Z
+.method public final onClick(Landroid/view/View;)V
     .locals 2
 
     .line 0
@@ -36,9 +36,7 @@
 
     iget v1, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda2;->f$1:I
 
-    invoke-static {v0, v1, p1}, Lio/github/cherwing/mixspacepp/ManagementActivity;->$r8$lambda$C1TXO7JnD2DhycGeKLiDjIbw0RE(Lio/github/cherwing/mixspacepp/ManagementActivity;ILandroid/view/View;)Z
+    invoke-static {v0, v1, p1}, Lio/github/cherwing/mixspacepp/ManagementActivity;->$r8$lambda$utldQyqPasRP-Jj1Z8rO1B2QtQg(Lio/github/cherwing/mixspacepp/ManagementActivity;ILandroid/view/View;)V
 
-    move-result p1
-
-    return p1
+    return-void
 .end method

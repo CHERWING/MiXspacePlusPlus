@@ -42,12 +42,19 @@
 
     move-result v0
 
+    # 1.2.71: also force isXSpaceUserId(999)=true (stock flag may have
+    # been lost; extras already forced via extra()).
+    const/16 v1, 0x3e7
+
+    if-eq v0, v1, :cond_force
+
     invoke-static {v0}, Lio/github/cherwing/mixspacepp/ProfileRpc;->extra(I)Z
 
     move-result v0
 
     if-eqz v0, :cond_0
 
+    :cond_force
     const/4 v0, 0x1
 
     invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;

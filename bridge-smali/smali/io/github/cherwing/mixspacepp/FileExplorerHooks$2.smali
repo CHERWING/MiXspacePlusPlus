@@ -18,7 +18,7 @@
 .method constructor <init>()V
     .locals 0
 
-    .line 80
+    .line 81
     invoke-direct {p0}, Lio/github/cherwing/mixspacepp/HookCallback;-><init>()V
 
     return-void
@@ -34,7 +34,7 @@
         }
     .end annotation
 
-    .line 82
+    .line 83
     sget-object v0, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 
     invoke-virtual {p1}, Lio/github/cherwing/mixspacepp/HookCallback$Param;->getResult()Ljava/lang/Object;
@@ -49,7 +49,7 @@
 
     return-void
 
-    .line 83
+    .line 84
     :cond_0
     invoke-static {}, Lio/github/cherwing/mixspacepp/FileExplorerHooks;->-$$Nest$smextraSpaces()[I
 
@@ -59,14 +59,14 @@
 
     const/4 v2, 0x0
 
-    const/4 v3, 0x0
+    move v3, v2
 
     :goto_0
     if-ge v3, v1, :cond_2
 
     aget v4, v0, v3
 
-    .line 84
+    .line 85
     invoke-static {v4, v2}, Lio/github/cherwing/mixspacepp/FileExplorerHooks;->-$$Nest$smstorageDir(IZ)Ljava/io/File;
 
     move-result-object v4
@@ -83,13 +83,13 @@
 
     return-void
 
-    .line 83
+    .line 84
     :cond_1
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_0
 
-    .line 85
+    .line 86
     :cond_2
     return-void
 .end method

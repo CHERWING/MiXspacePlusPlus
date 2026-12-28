@@ -154,7 +154,7 @@
     invoke-direct {v2, p1, v0}, Lio/github/cherwing/mixspacepp/Os3SecurityUi$6$$ExternalSyntheticLambda0;-><init>(Landroid/app/Activity;Ljava/lang/String;)V
 
     .line 133
-    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-static {p1}, Ljava/util/Objects;->requireNonNull(Ljava/lang/Object;)Ljava/lang/Object;
 
     new-instance v0, Lio/github/cherwing/mixspacepp/Os3SecurityUi$$ExternalSyntheticLambda12;
 

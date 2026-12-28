@@ -3,19 +3,17 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Landroid/content/DialogInterface$OnClickListener;
+.implements Landroid/widget/CompoundButton$OnCheckedChangeListener;
 
 
 # instance fields
 .field public final synthetic f$0:Lio/github/cherwing/mixspacepp/ManagementActivity;
 
-.field public final synthetic f$1:Ljava/lang/String;
-
-.field public final synthetic f$2:I
+.field public final synthetic f$1:Landroid/content/SharedPreferences;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lio/github/cherwing/mixspacepp/ManagementActivity;Ljava/lang/String;I)V
+.method public synthetic constructor <init>(Lio/github/cherwing/mixspacepp/ManagementActivity;Landroid/content/SharedPreferences;)V
     .locals 0
 
     .line 0
@@ -23,26 +21,22 @@
 
     iput-object p1, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda38;->f$0:Lio/github/cherwing/mixspacepp/ManagementActivity;
 
-    iput-object p2, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda38;->f$1:Ljava/lang/String;
-
-    iput p3, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda38;->f$2:I
+    iput-object p2, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda38;->f$1:Landroid/content/SharedPreferences;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final onClick(Landroid/content/DialogInterface;I)V
-    .locals 3
+.method public final onCheckedChanged(Landroid/widget/CompoundButton;Z)V
+    .locals 2
 
     .line 0
     iget-object v0, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda38;->f$0:Lio/github/cherwing/mixspacepp/ManagementActivity;
 
-    iget-object v1, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda38;->f$1:Ljava/lang/String;
+    iget-object v1, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda38;->f$1:Landroid/content/SharedPreferences;
 
-    iget v2, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda38;->f$2:I
-
-    invoke-static {v0, v1, v2, p1, p2}, Lio/github/cherwing/mixspacepp/ManagementActivity;->$r8$lambda$Wfqr5FwciIhqWss2z54m_lDaaiA(Lio/github/cherwing/mixspacepp/ManagementActivity;Ljava/lang/String;ILandroid/content/DialogInterface;I)V
+    invoke-static {v0, v1, p1, p2}, Lio/github/cherwing/mixspacepp/ManagementActivity;->$r8$lambda$gORyZ8JJJNe1rLiQtfr3m-IiK4E(Lio/github/cherwing/mixspacepp/ManagementActivity;Landroid/content/SharedPreferences;Landroid/widget/CompoundButton;Z)V
 
     return-void
 .end method

@@ -3,34 +3,46 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Landroid/view/View$OnClickListener;
+.implements Landroid/content/DialogInterface$OnClickListener;
 
 
 # instance fields
-.field public final synthetic f$0:Landroid/app/AlertDialog;
+.field public final synthetic f$0:Lio/github/cherwing/mixspacepp/ManagementActivity;
+
+.field public final synthetic f$1:[Ljava/lang/String;
+
+.field public final synthetic f$2:[Ljava/lang/String;
 
 
 # direct methods
-.method public synthetic constructor <init>(Landroid/app/AlertDialog;)V
+.method public synthetic constructor <init>(Lio/github/cherwing/mixspacepp/ManagementActivity;[Ljava/lang/String;[Ljava/lang/String;)V
     .locals 0
 
     .line 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda32;->f$0:Landroid/app/AlertDialog;
+    iput-object p1, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda32;->f$0:Lio/github/cherwing/mixspacepp/ManagementActivity;
+
+    iput-object p2, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda32;->f$1:[Ljava/lang/String;
+
+    iput-object p3, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda32;->f$2:[Ljava/lang/String;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final onClick(Landroid/view/View;)V
-    .locals 1
+.method public final onClick(Landroid/content/DialogInterface;I)V
+    .locals 3
 
     .line 0
-    iget-object v0, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda32;->f$0:Landroid/app/AlertDialog;
+    iget-object v0, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda32;->f$0:Lio/github/cherwing/mixspacepp/ManagementActivity;
 
-    invoke-static {v0, p1}, Lio/github/cherwing/mixspacepp/ManagementActivity;->lambda$cloneActions$20(Landroid/app/AlertDialog;Landroid/view/View;)V
+    iget-object v1, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda32;->f$1:[Ljava/lang/String;
+
+    iget-object v2, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda32;->f$2:[Ljava/lang/String;
+
+    invoke-static {v0, v1, v2, p1, p2}, Lio/github/cherwing/mixspacepp/ManagementActivity;->$r8$lambda$np2yqmk-WnLd4K2eT14DSn3G2Eo(Lio/github/cherwing/mixspacepp/ManagementActivity;[Ljava/lang/String;[Ljava/lang/String;Landroid/content/DialogInterface;I)V
 
     return-void
 .end method

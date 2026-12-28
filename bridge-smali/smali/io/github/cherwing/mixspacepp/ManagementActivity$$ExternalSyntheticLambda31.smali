@@ -3,23 +3,17 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Landroid/view/View$OnClickListener;
+.implements Landroid/content/DialogInterface$OnClickListener;
 
 
 # instance fields
 .field public final synthetic f$0:Lio/github/cherwing/mixspacepp/ManagementActivity;
 
-.field public final synthetic f$1:Landroid/app/AlertDialog;
-
-.field public final synthetic f$2:I
-
-.field public final synthetic f$3:Ljava/lang/String;
-
-.field public final synthetic f$4:I
+.field public final synthetic f$1:I
 
 
 # direct methods
-.method public synthetic constructor <init>(Lio/github/cherwing/mixspacepp/ManagementActivity;Landroid/app/AlertDialog;ILjava/lang/String;I)V
+.method public synthetic constructor <init>(Lio/github/cherwing/mixspacepp/ManagementActivity;I)V
     .locals 0
 
     .line 0
@@ -27,36 +21,22 @@
 
     iput-object p1, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda31;->f$0:Lio/github/cherwing/mixspacepp/ManagementActivity;
 
-    iput-object p2, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda31;->f$1:Landroid/app/AlertDialog;
-
-    iput p3, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda31;->f$2:I
-
-    iput-object p4, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda31;->f$3:Ljava/lang/String;
-
-    iput p5, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda31;->f$4:I
+    iput p2, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda31;->f$1:I
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final onClick(Landroid/view/View;)V
-    .locals 6
+.method public final onClick(Landroid/content/DialogInterface;I)V
+    .locals 2
 
     .line 0
     iget-object v0, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda31;->f$0:Lio/github/cherwing/mixspacepp/ManagementActivity;
 
-    iget-object v1, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda31;->f$1:Landroid/app/AlertDialog;
+    iget v1, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda31;->f$1:I
 
-    iget v2, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda31;->f$2:I
-
-    iget-object v3, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda31;->f$3:Ljava/lang/String;
-
-    iget v4, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda31;->f$4:I
-
-    move-object v5, p1
-
-    invoke-static/range {v0 .. v5}, Lio/github/cherwing/mixspacepp/ManagementActivity;->$r8$lambda$wdkhBDFjCcGqYPbmzkmwmUIYjIw(Lio/github/cherwing/mixspacepp/ManagementActivity;Landroid/app/AlertDialog;ILjava/lang/String;ILandroid/view/View;)V
+    invoke-static {v0, v1, p1, p2}, Lio/github/cherwing/mixspacepp/ManagementActivity;->$r8$lambda$4DfbKP82hi3tqTvXZqmkj9fadtI(Lio/github/cherwing/mixspacepp/ManagementActivity;ILandroid/content/DialogInterface;I)V
 
     return-void
 .end method

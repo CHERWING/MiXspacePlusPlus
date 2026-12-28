@@ -137,6 +137,21 @@
 
     iget-object v3, v3, Landroid/content/pm/ActivityInfo;->packageName:Ljava/lang/String;
 
+    invoke-static {v3, v2}, Lio/github/cherwing/mixspacepp/HideIcons;->shouldHide(Ljava/lang/String;I)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_patch
+
+    invoke-interface {p1}, Ljava/util/Iterator;->remove()V
+
+    goto :cond_1
+
+    :cond_patch
+    iget-object v3, v0, Landroid/content/pm/ResolveInfo;->activityInfo:Landroid/content/pm/ActivityInfo;
+
+    iget-object v3, v3, Landroid/content/pm/ActivityInfo;->packageName:Ljava/lang/String;
+
     invoke-static {v3, v2}, Lio/github/cherwing/mixspacepp/DisplayHooks;->title(Ljava/lang/String;I)Ljava/lang/CharSequence;
 
     move-result-object v2

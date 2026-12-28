@@ -13,11 +13,11 @@
 
 .field public final synthetic f$2:I
 
-.field public final synthetic f$3:Landroid/widget/EditText;
+.field public final synthetic f$3:[Ljava/lang/String;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lio/github/cherwing/mixspacepp/ManagementActivity;Ljava/lang/String;ILandroid/widget/EditText;)V
+.method public synthetic constructor <init>(Lio/github/cherwing/mixspacepp/ManagementActivity;Ljava/lang/String;I[Ljava/lang/String;)V
     .locals 0
 
     .line 0
@@ -29,7 +29,7 @@
 
     iput p3, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda29;->f$2:I
 
-    iput-object p4, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda29;->f$3:Landroid/widget/EditText;
+    iput-object p4, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda29;->f$3:[Ljava/lang/String;
 
     return-void
 .end method
@@ -46,13 +46,13 @@
 
     iget v2, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda29;->f$2:I
 
-    iget-object v3, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda29;->f$3:Landroid/widget/EditText;
+    iget-object v3, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda29;->f$3:[Ljava/lang/String;
 
     move-object v4, p1
 
     move v5, p2
 
-    invoke-static/range {v0 .. v5}, Lio/github/cherwing/mixspacepp/ManagementActivity;->$r8$lambda$BhSdcctX7lYQ7PBqBUbaDrwH5nQ(Lio/github/cherwing/mixspacepp/ManagementActivity;Ljava/lang/String;ILandroid/widget/EditText;Landroid/content/DialogInterface;I)V
+    invoke-static/range {v0 .. v5}, Lio/github/cherwing/mixspacepp/ManagementActivity;->$r8$lambda$Kd8b0Wdgp8OArqm6ijGUAelqUv0(Lio/github/cherwing/mixspacepp/ManagementActivity;Ljava/lang/String;I[Ljava/lang/String;Landroid/content/DialogInterface;I)V
 
     return-void
 .end method

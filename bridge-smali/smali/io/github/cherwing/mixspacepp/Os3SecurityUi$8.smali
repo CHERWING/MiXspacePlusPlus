@@ -90,13 +90,11 @@
     :cond_0
     iget-object v0, p1, Lio/github/cherwing/mixspacepp/HookCallback$Param;->thisObject:Ljava/lang/Object;
 
-    const/4 v1, 0x1
+    const-string v1, "\u786e\u8ba4\u540e\u5c06\u5220\u9664\u7cfb\u7edf\u5206\u8eab\u3001\u5168\u90e8\u7cfb\u7edf\u4ee5\u53ca\u6a21\u5757\u63d0\u4f9b\u7684\u65b0\u589e\u5206\u8eab\u53ca\u5176\u6570\u636e\uff0c\u8bf7\u8c28\u614e\u5220\u9664\uff01\uff01\uff01"
 
-    new-array v1, v1, [Ljava/lang/Object;
+    filled-new-array {v1}, [Ljava/lang/Object;
 
-    const-string v3, "\u786e\u8ba4\u540e\u5c06\u5220\u9664\u7cfb\u7edf\u5206\u8eab\u3001\u5168\u90e8\u7cfb\u7edf\u4ee5\u53ca\u6a21\u5757\u63d0\u4f9b\u7684\u65b0\u589e\u5206\u8eab\u53ca\u5176\u6570\u636e\uff0c\u8bf7\u8c28\u614e\u5220\u9664\uff01\uff01\uff01"
-
-    aput-object v3, v1, v2
+    move-result-object v1
 
     const-string v2, "j"
 

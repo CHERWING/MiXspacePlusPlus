@@ -44,10 +44,23 @@ system_inputs() {
     "$MODPATH/bin/prepare-system" "$MODPATH/.native-templates/"*.so
 }
 scan_stage "check current ROM and module library content"
+# Boot-speed fast path: post-fs-data blocks the boot animation, and hashing
+# every system lib + template each boot is the main cost. Same build
+# fingerprint and staged outputs present -> skip hashing entirely.
+FP="$(/system/bin/getprop ro.build.fingerprint)"
+VER=$(grep '^versionCode=' "$MODPATH/module.prop" 2>/dev/null | cut -d= -f2)
+if [ -n "$FP" ] && [ "$(cat "$MODPATH/system-fingerprint.txt" 2>/dev/null | sed 's/:versionCode=[0-9]*$//')" = "$FP" ] && [ -f "$MODPATH/system-inputs.sha256" ] && [ -f "$MODPATH/system-outputs.sha256" ] && \
+   [ -f "$MODPATH/system/system_ext/lib64/libhyper_os_security_public.so" ] && \
+   [ -f "$MODPATH/system/system_ext/lib64/libhyper_os_bundle_public.so" ] && \
+   [ -f "$MODPATH/system/system_ext/lib64/libhyper_os_bundle_private.dylib.so" ]; then
+  echo "PASS: system library cache unchanged (fingerprint)"
+  exit 0
+fi
 inputs=$(system_inputs)
 if [ -f "$MODPATH/system-inputs.sha256" ] && [ "$inputs" = "$(cat "$MODPATH/system-inputs.sha256")" ]; then
   if outputs=$(fingerprint "$MODPATH/system/system_ext/lib64/"*.so) && \
      [ -f "$MODPATH/system-outputs.sha256" ] && [ "$outputs" = "$(cat "$MODPATH/system-outputs.sha256")" ]; then
+    printf '%s\n' "$FP" > "$MODPATH/system-fingerprint.txt"
     echo "PASS: system library cache unchanged"
     exit 0
   fi
@@ -73,6 +86,7 @@ scan_stage "publish verified system libraries before mounting"
 rm -rf "$MODPATH/.system-previous"
 if [ -d "$MODPATH/system" ]; then mv "$MODPATH/system" "$MODPATH/.system-previous"; fi
 mv "$MODPATH/.system-next" "$MODPATH/system"
+printf '%s\n' "$FP" > "$MODPATH/system-fingerprint.txt"
 printf '%s\n' "$inputs" > "$MODPATH/system-inputs.sha256"
 printf '%s\n' "$outputs" > "$MODPATH/system-outputs.sha256"
 rm -rf "$MODPATH/.system-previous"

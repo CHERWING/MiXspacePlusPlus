@@ -13,9 +13,15 @@
 
 .field public final synthetic f$2:I
 
+.field public final synthetic f$3:Ljava/lang/String;
+
+.field public final synthetic f$4:I
+
+.field public final synthetic f$5:Z
+
 
 # direct methods
-.method public synthetic constructor <init>(Lio/github/cherwing/mixspacepp/ManagementActivity;Landroid/app/AlertDialog;I)V
+.method public synthetic constructor <init>(Lio/github/cherwing/mixspacepp/ManagementActivity;Landroid/app/AlertDialog;ILjava/lang/String;IZ)V
     .locals 0
 
     .line 0
@@ -27,13 +33,19 @@
 
     iput p3, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda43;->f$2:I
 
+    iput-object p4, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda43;->f$3:Ljava/lang/String;
+
+    iput p5, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda43;->f$4:I
+
+    iput-boolean p6, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda43;->f$5:Z
+
     return-void
 .end method
 
 
 # virtual methods
 .method public final onClick(Landroid/view/View;)V
-    .locals 3
+    .locals 7
 
     .line 0
     iget-object v0, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda43;->f$0:Lio/github/cherwing/mixspacepp/ManagementActivity;
@@ -42,7 +54,15 @@
 
     iget v2, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda43;->f$2:I
 
-    invoke-static {v0, v1, v2, p1}, Lio/github/cherwing/mixspacepp/ManagementActivity;->$r8$lambda$ADxFeyro31sKmNjNh4exL1ZLmho(Lio/github/cherwing/mixspacepp/ManagementActivity;Landroid/app/AlertDialog;ILandroid/view/View;)V
+    iget-object v3, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda43;->f$3:Ljava/lang/String;
+
+    iget v4, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda43;->f$4:I
+
+    iget-boolean v5, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda43;->f$5:Z
+
+    move-object v6, p1
+
+    invoke-static/range {v0 .. v6}, Lio/github/cherwing/mixspacepp/ManagementActivity;->$r8$lambda$L0w2Tskj9QqczZgblk1BF-yJqx4(Lio/github/cherwing/mixspacepp/ManagementActivity;Landroid/app/AlertDialog;ILjava/lang/String;IZLandroid/view/View;)V
 
     return-void
 .end method

@@ -3,40 +3,46 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Landroid/view/View$OnClickListener;
+.implements Ljava/lang/Runnable;
 
 
 # instance fields
-.field public final synthetic f$0:Lio/github/cherwing/mixspacepp/ManagementActivity;
+.field public final synthetic f$0:Lio/github/cherwing/mixspacepp/ManagementActivity$Done;
 
-.field public final synthetic f$1:I
+.field public final synthetic f$1:Ljava/lang/String;
+
+.field public final synthetic f$2:I
 
 
 # direct methods
-.method public synthetic constructor <init>(Lio/github/cherwing/mixspacepp/ManagementActivity;I)V
+.method public synthetic constructor <init>(Lio/github/cherwing/mixspacepp/ManagementActivity$Done;Ljava/lang/String;I)V
     .locals 0
 
     .line 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda1;->f$0:Lio/github/cherwing/mixspacepp/ManagementActivity;
+    iput-object p1, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda1;->f$0:Lio/github/cherwing/mixspacepp/ManagementActivity$Done;
 
-    iput p2, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda1;->f$1:I
+    iput-object p2, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda1;->f$1:Ljava/lang/String;
+
+    iput p3, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda1;->f$2:I
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final onClick(Landroid/view/View;)V
-    .locals 2
+.method public final run()V
+    .locals 3
 
     .line 0
-    iget-object v0, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda1;->f$0:Lio/github/cherwing/mixspacepp/ManagementActivity;
+    iget-object v0, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda1;->f$0:Lio/github/cherwing/mixspacepp/ManagementActivity$Done;
 
-    iget v1, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda1;->f$1:I
+    iget-object v1, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda1;->f$1:Ljava/lang/String;
 
-    invoke-static {v0, v1, p1}, Lio/github/cherwing/mixspacepp/ManagementActivity;->$r8$lambda$utldQyqPasRP-Jj1Z8rO1B2QtQg(Lio/github/cherwing/mixspacepp/ManagementActivity;ILandroid/view/View;)V
+    iget v2, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda1;->f$2:I
+
+    invoke-static {v0, v1, v2}, Lio/github/cherwing/mixspacepp/ManagementActivity;->lambda$su$1(Lio/github/cherwing/mixspacepp/ManagementActivity$Done;Ljava/lang/String;I)V
 
     return-void
 .end method

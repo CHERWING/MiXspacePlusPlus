@@ -112,7 +112,7 @@
 .method static constructor <clinit>()V
     .locals 2
 
-    .line 43
+    .line 44
     new-instance v0, Ljava/util/concurrent/atomic/AtomicBoolean;
 
     const/4 v1, 0x0
@@ -127,7 +127,7 @@
 .method constructor <init>()V
     .locals 0
 
-    .line 39
+    .line 40
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -136,7 +136,7 @@
 .method private static activityOf(Landroid/content/Context;)Landroid/app/Activity;
     .locals 1
 
-    .line 424
+    .line 588
     nop
 
     :goto_0
@@ -144,7 +144,7 @@
 
     if-eqz v0, :cond_1
 
-    .line 425
+    .line 589
     instance-of v0, p0, Landroid/app/Activity;
 
     if-eqz v0, :cond_0
@@ -153,7 +153,7 @@
 
     return-object p0
 
-    .line 426
+    .line 590
     :cond_0
     check-cast p0, Landroid/content/ContextWrapper;
 
@@ -163,7 +163,7 @@
 
     goto :goto_0
 
-    .line 428
+    .line 592
     :cond_1
     const/4 p0, 0x0
 
@@ -183,7 +183,7 @@
         }
     .end annotation
 
-    .line 442
+    .line 606
     invoke-virtual {p0}, Ljava/lang/String;->hashCode()I
 
     move-result v0
@@ -342,12 +342,12 @@
     :goto_1
     packed-switch p0, :pswitch_data_0
 
-    .line 456
+    .line 620
     const/4 p0, 0x0
 
     return-object p0
 
-    .line 454
+    .line 618
     :pswitch_0
     const-string p0, "zip rar 7z tar gz"
 
@@ -357,7 +357,7 @@
 
     return-object p0
 
-    .line 452
+    .line 616
     :pswitch_1
     const-string p0, "apk"
 
@@ -367,7 +367,7 @@
 
     return-object p0
 
-    .line 450
+    .line 614
     :pswitch_2
     const-string p0, "pdf doc docx xls xlsx ppt pptx txt md"
 
@@ -377,7 +377,7 @@
 
     return-object p0
 
-    .line 448
+    .line 612
     :pswitch_3
     const-string p0, "mp3 flac wav aac ogg m4a"
 
@@ -387,7 +387,7 @@
 
     return-object p0
 
-    .line 446
+    .line 610
     :pswitch_4
     const-string p0, "mp4 mkv mov avi webm 3gp"
 
@@ -397,7 +397,7 @@
 
     return-object p0
 
-    .line 444
+    .line 608
     :pswitch_5
     const-string p0, "jpg jpeg png gif webp bmp heic heif"
 
@@ -454,27 +454,27 @@
         }
     .end annotation
 
-    .line 227
+    .line 359
     invoke-static {}, Lio/github/cherwing/mixspacepp/FileExplorerHooks;->extraSpaces()[I
 
     move-result-object v0
 
-    .line 228
+    .line 360
     const/16 v1, 0x3e7
 
-    .line 229
+    .line 361
     invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v2
 
-    .line 228
+    .line 360
     const/4 v3, 0x0
 
     invoke-static {v1, v3}, Lio/github/cherwing/mixspacepp/FileExplorerHooks;->storageDir(IZ)Ljava/io/File;
 
     move-result-object v1
 
-    .line 229
+    .line 361
     if-eqz v1, :cond_0
 
     invoke-interface {p0, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
@@ -487,49 +487,49 @@
 
     goto :goto_0
 
-    .line 230
+    .line 362
     :cond_0
     array-length v1, v0
 
     if-lez v1, :cond_1
 
-    .line 233
-    const-string v1, "MiXspace: OS3 file-explorer 999 dir not stat-able, including anyway"
+    .line 365
+    const-string v1, "MiAppXSpace: OS3 file-explorer 999 dir not stat-able, including anyway"
 
     invoke-static {v1}, Lio/github/cherwing/mixspacepp/Hooks;->log(Ljava/lang/String;)V
 
-    .line 235
+    .line 367
     invoke-interface {p0, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     const-string v1, "/storage/emulated/999"
 
     invoke-interface {p1, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 237
+    .line 369
     :cond_1
     :goto_0
     array-length v1, v0
 
-    const/4 v2, 0x0
+    move v2, v3
 
     :goto_1
     if-ge v2, v1, :cond_3
 
     aget v4, v0, v2
 
-    .line 238
+    .line 370
     invoke-static {v4, v3}, Lio/github/cherwing/mixspacepp/FileExplorerHooks;->storageDir(IZ)Ljava/io/File;
 
     move-result-object v5
 
-    .line 239
+    .line 371
     invoke-static {v4}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v6
 
     invoke-interface {p0, v6}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 240
+    .line 372
     if-eqz v5, :cond_2
 
     invoke-virtual {v5}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
@@ -560,12 +560,12 @@
     :goto_2
     invoke-interface {p1, v4}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 237
+    .line 369
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_1
 
-    .line 242
+    .line 374
     :cond_3
     invoke-static {p0}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
 
@@ -579,7 +579,7 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "MiXspace: OS3 file-explorer collectSpaces ids="
+    const-string v1, "MiAppXSpace: OS3 file-explorer collectSpaces ids="
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -605,7 +605,7 @@
 
     invoke-static {p0}, Lio/github/cherwing/mixspacepp/Hooks;->log(Ljava/lang/String;)V
 
-    .line 244
+    .line 376
     return-void
 .end method
 
@@ -622,7 +622,7 @@
         }
     .end annotation
 
-    .line 461
+    .line 625
     new-instance v0, Ljava/util/HashSet;
 
     const-string v1, " "
@@ -643,7 +643,7 @@
 .method private static extraSpaces()[I
     .locals 6
 
-    .line 372
+    .line 536
     :try_start_0
     const-string v0, "spaces"
 
@@ -661,10 +661,10 @@
 
     move-result-object v0
 
-    .line 373
+    .line 537
     nop
 
-    .line 374
+    .line 538
     invoke-static {v0}, Ljava/util/Arrays;->toString([I)Ljava/lang/String;
 
     move-result-object v1
@@ -673,7 +673,7 @@
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "MiXspace: OS3 file-explorer spaces RPC ids="
+    const-string v3, "MiAppXSpace: OS3 file-explorer spaces RPC ids="
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -687,10 +687,10 @@
 
     move-result-object v1
 
-    .line 373
+    .line 537
     invoke-static {v1}, Lio/github/cherwing/mixspacepp/Hooks;->log(Ljava/lang/String;)V
 
-    .line 375
+    .line 539
     if-eqz v0, :cond_0
 
     array-length v1, v0
@@ -701,15 +701,15 @@
 
     return-object v0
 
-    .line 379
+    .line 543
     :cond_0
     goto :goto_0
 
-    .line 376
+    .line 540
     :catchall_0
     move-exception v0
 
-    .line 377
+    .line 541
     invoke-static {v0}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v1
@@ -718,7 +718,7 @@
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "MiXspace: file explorer spaces RPC failed: "
+    const-string v3, "MiAppXSpace: file explorer spaces RPC failed: "
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -734,16 +734,16 @@
 
     invoke-static {v1}, Lio/github/cherwing/mixspacepp/Hooks;->log(Ljava/lang/String;)V
 
-    .line 378
+    .line 542
     invoke-static {v0}, Lio/github/cherwing/mixspacepp/Hooks;->log(Ljava/lang/Throwable;)V
 
-    .line 380
+    .line 544
     :goto_0
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 381
+    .line 545
     const/16 v1, 0x3e6
 
     :goto_1
@@ -751,7 +751,7 @@
 
     if-lt v1, v2, :cond_2
 
-    .line 382
+    .line 546
     new-instance v2, Ljava/io/File;
 
     new-instance v3, Ljava/lang/StringBuilder;
@@ -774,15 +774,15 @@
 
     invoke-direct {v2, v3}, Ljava/io/File;-><init>(Ljava/lang/String;)V
 
-    .line 383
+    .line 547
     invoke-virtual {v2}, Ljava/io/File;->exists()Z
 
     move-result v3
 
-    .line 384
+    .line 548
     nop
 
-    .line 385
+    .line 549
     invoke-virtual {v2}, Ljava/io/File;->canRead()Z
 
     move-result v2
@@ -791,7 +791,7 @@
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v5, "MiXspace: OS3 file-explorer probe user="
+    const-string v5, "MiAppXSpace: OS3 file-explorer probe user="
 
     invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -825,10 +825,10 @@
 
     move-result-object v2
 
-    .line 384
+    .line 548
     invoke-static {v2}, Lio/github/cherwing/mixspacepp/Hooks;->log(Ljava/lang/String;)V
 
-    .line 386
+    .line 550
     if-eqz v3, :cond_1
 
     invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
@@ -837,13 +837,13 @@
 
     invoke-interface {v0, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 381
+    .line 545
     :cond_1
     add-int/lit8 v1, v1, -0x1
 
     goto :goto_1
 
-    .line 388
+    .line 552
     :cond_2
     invoke-interface {v0}, Ljava/util/List;->size()I
 
@@ -851,7 +851,7 @@
 
     new-array v2, v1, [I
 
-    .line 389
+    .line 553
     const/4 v3, 0x0
 
     :goto_2
@@ -873,11 +873,11 @@
 
     goto :goto_2
 
-    .line 390
+    .line 554
     :cond_3
     nop
 
-    .line 391
+    .line 555
     invoke-static {v2}, Ljava/util/Arrays;->toString([I)Ljava/lang/String;
 
     move-result-object v0
@@ -886,7 +886,7 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "MiXspace: OS3 file-explorer spaces fallback ids="
+    const-string v3, "MiAppXSpace: OS3 file-explorer spaces fallback ids="
 
     invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -900,20 +900,55 @@
 
     move-result-object v0
 
-    .line 390
+    .line 554
     invoke-static {v0}, Lio/github/cherwing/mixspacepp/Hooks;->log(Ljava/lang/String;)V
 
-    .line 392
+    .line 556
     return-object v2
+.end method
+
+.method private static hookCategoryClick(Ljava/lang/String;)V
+    .locals 3
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/lang/Throwable;
+        }
+    .end annotation
+
+    .line 214
+    sget-object v0, Lio/github/cherwing/mixspacepp/FileExplorerHooks;->loader:Ljava/lang/ClassLoader;
+
+    .line 217
+    const-string v1, "com.android.fileexplorer.model.category.FileCategoryEntity"
+
+    invoke-static {v1, v0}, Lio/github/cherwing/mixspacepp/HookReflect;->findClass(Ljava/lang/String;Ljava/lang/ClassLoader;)Ljava/lang/Class;
+
+    move-result-object v1
+
+    new-instance v2, Lio/github/cherwing/mixspacepp/FileExplorerHooks$6;
+
+    invoke-direct {v2}, Lio/github/cherwing/mixspacepp/FileExplorerHooks$6;-><init>()V
+
+    filled-new-array {v1, v2}, [Ljava/lang/Object;
+
+    move-result-object v1
+
+    .line 214
+    const-string v2, "onClickEntry"
+
+    invoke-static {p0, v0, v2, v1}, Lio/github/cherwing/mixspacepp/HookReflect;->findAndHookMethod(Ljava/lang/String;Ljava/lang/ClassLoader;Ljava/lang/String;[Ljava/lang/Object;)V
+
+    .line 248
+    return-void
 .end method
 
 .method static install(Ljava/lang/ClassLoader;)V
     .locals 2
 
-    .line 48
+    .line 49
     sput-object p0, Lio/github/cherwing/mixspacepp/FileExplorerHooks;->loader:Ljava/lang/ClassLoader;
 
-    .line 49
+    .line 50
     invoke-static {p0}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object p0
@@ -922,7 +957,7 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "MiXspace: OS3 file-explorer install start loader="
+    const-string v1, "MiAppXSpace: OS3 file-explorer install start loader="
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -938,66 +973,103 @@
 
     invoke-static {p0}, Lio/github/cherwing/mixspacepp/Hooks;->log(Ljava/lang/String;)V
 
-    .line 50
-    new-instance p0, Lio/github/cherwing/mixspacepp/FileExplorerHooks$$ExternalSyntheticLambda0;
+    .line 51
+    new-instance p0, Lio/github/cherwing/mixspacepp/FileExplorerHooks$$ExternalSyntheticLambda3;
 
-    invoke-direct {p0}, Lio/github/cherwing/mixspacepp/FileExplorerHooks$$ExternalSyntheticLambda0;-><init>()V
+    invoke-direct {p0}, Lio/github/cherwing/mixspacepp/FileExplorerHooks$$ExternalSyntheticLambda3;-><init>()V
 
     const-string v0, "volumes"
 
     invoke-static {v0, p0}, Lio/github/cherwing/mixspacepp/FileExplorerHooks;->stage(Ljava/lang/String;Lio/github/cherwing/mixspacepp/FileExplorerHooks$Stage;)V
 
-    .line 78
-    new-instance p0, Lio/github/cherwing/mixspacepp/FileExplorerHooks$$ExternalSyntheticLambda1;
+    .line 79
+    new-instance p0, Lio/github/cherwing/mixspacepp/FileExplorerHooks$$ExternalSyntheticLambda4;
 
-    invoke-direct {p0}, Lio/github/cherwing/mixspacepp/FileExplorerHooks$$ExternalSyntheticLambda1;-><init>()V
+    invoke-direct {p0}, Lio/github/cherwing/mixspacepp/FileExplorerHooks$$ExternalSyntheticLambda4;-><init>()V
 
     const-string v0, "entry-gate"
 
     invoke-static {v0, p0}, Lio/github/cherwing/mixspacepp/FileExplorerHooks;->stage(Ljava/lang/String;Lio/github/cherwing/mixspacepp/FileExplorerHooks$Stage;)V
 
-    .line 88
-    new-instance p0, Lio/github/cherwing/mixspacepp/FileExplorerHooks$$ExternalSyntheticLambda2;
+    .line 89
+    new-instance p0, Lio/github/cherwing/mixspacepp/FileExplorerHooks$$ExternalSyntheticLambda5;
 
-    invoke-direct {p0}, Lio/github/cherwing/mixspacepp/FileExplorerHooks$$ExternalSyntheticLambda2;-><init>()V
+    invoke-direct {p0}, Lio/github/cherwing/mixspacepp/FileExplorerHooks$$ExternalSyntheticLambda5;-><init>()V
 
     const-string v0, "category-click"
 
     invoke-static {v0, p0}, Lio/github/cherwing/mixspacepp/FileExplorerHooks;->stage(Ljava/lang/String;Lio/github/cherwing/mixspacepp/FileExplorerHooks$Stage;)V
 
-    .line 121
-    new-instance p0, Lio/github/cherwing/mixspacepp/FileExplorerHooks$$ExternalSyntheticLambda3;
+    .line 107
+    new-instance p0, Lio/github/cherwing/mixspacepp/FileExplorerHooks$$ExternalSyntheticLambda6;
 
-    invoke-direct {p0}, Lio/github/cherwing/mixspacepp/FileExplorerHooks$$ExternalSyntheticLambda3;-><init>()V
+    invoke-direct {p0}, Lio/github/cherwing/mixspacepp/FileExplorerHooks$$ExternalSyntheticLambda6;-><init>()V
 
-    const-string v0, "category-aggregate"
-
-    invoke-static {v0, p0}, Lio/github/cherwing/mixspacepp/FileExplorerHooks;->stage(Ljava/lang/String;Lio/github/cherwing/mixspacepp/FileExplorerHooks$Stage;)V
-
-    .line 167
-    new-instance p0, Lio/github/cherwing/mixspacepp/FileExplorerHooks$$ExternalSyntheticLambda4;
-
-    invoke-direct {p0}, Lio/github/cherwing/mixspacepp/FileExplorerHooks$$ExternalSyntheticLambda4;-><init>()V
-
-    const-string v0, "route"
+    const-string v0, "category-click-generic"
 
     invoke-static {v0, p0}, Lio/github/cherwing/mixspacepp/FileExplorerHooks;->stage(Ljava/lang/String;Lio/github/cherwing/mixspacepp/FileExplorerHooks$Stage;)V
 
-    .line 188
-    new-instance p0, Lio/github/cherwing/mixspacepp/FileExplorerHooks$$ExternalSyntheticLambda5;
+    .line 137
+    new-instance p0, Lio/github/cherwing/mixspacepp/FileExplorerHooks$$ExternalSyntheticLambda7;
 
-    invoke-direct {p0}, Lio/github/cherwing/mixspacepp/FileExplorerHooks$$ExternalSyntheticLambda5;-><init>()V
+    invoke-direct {p0}, Lio/github/cherwing/mixspacepp/FileExplorerHooks$$ExternalSyntheticLambda7;-><init>()V
 
-    const-string v0, "path-check"
+    const-string v0, "source-click"
 
     invoke-static {v0, p0}, Lio/github/cherwing/mixspacepp/FileExplorerHooks;->stage(Ljava/lang/String;Lio/github/cherwing/mixspacepp/FileExplorerHooks$Stage;)V
 
-    .line 204
-    const-string p0, "MiXspace: OS3 file explorer hooks ready"
+    .line 161
+    new-instance p0, Lio/github/cherwing/mixspacepp/FileExplorerHooks$$ExternalSyntheticLambda8;
 
-    invoke-static {p0}, Lio/github/cherwing/mixspacepp/Hooks;->log(Ljava/lang/String;)V
+    invoke-direct {p0}, Lio/github/cherwing/mixspacepp/FileExplorerHooks$$ExternalSyntheticLambda8;-><init>()V
 
-    .line 205
+    const-string v0, "volume-click"
+
+    invoke-static {v0, p0}, Lio/github/cherwing/mixspacepp/FileExplorerHooks;->stage(Ljava/lang/String;Lio/github/cherwing/mixspacepp/FileExplorerHooks$Stage;)V
+
+    .line 210
+    invoke-static {}, Lio/github/cherwing/mixspacepp/FileExplorerHooks;->installAggregate()V
+
+    .line 211
+    return-void
+.end method
+
+.method private static installAggregate()V
+    .locals 2
+
+    .line 253
+    new-instance v0, Lio/github/cherwing/mixspacepp/FileExplorerHooks$$ExternalSyntheticLambda0;
+
+    invoke-direct {v0}, Lio/github/cherwing/mixspacepp/FileExplorerHooks$$ExternalSyntheticLambda0;-><init>()V
+
+    const-string v1, "category-aggregate"
+
+    invoke-static {v1, v0}, Lio/github/cherwing/mixspacepp/FileExplorerHooks;->stage(Ljava/lang/String;Lio/github/cherwing/mixspacepp/FileExplorerHooks$Stage;)V
+
+    .line 299
+    new-instance v0, Lio/github/cherwing/mixspacepp/FileExplorerHooks$$ExternalSyntheticLambda1;
+
+    invoke-direct {v0}, Lio/github/cherwing/mixspacepp/FileExplorerHooks$$ExternalSyntheticLambda1;-><init>()V
+
+    const-string v1, "route"
+
+    invoke-static {v1, v0}, Lio/github/cherwing/mixspacepp/FileExplorerHooks;->stage(Ljava/lang/String;Lio/github/cherwing/mixspacepp/FileExplorerHooks$Stage;)V
+
+    .line 320
+    new-instance v0, Lio/github/cherwing/mixspacepp/FileExplorerHooks$$ExternalSyntheticLambda2;
+
+    invoke-direct {v0}, Lio/github/cherwing/mixspacepp/FileExplorerHooks$$ExternalSyntheticLambda2;-><init>()V
+
+    const-string v1, "path-check"
+
+    invoke-static {v1, v0}, Lio/github/cherwing/mixspacepp/FileExplorerHooks;->stage(Ljava/lang/String;Lio/github/cherwing/mixspacepp/FileExplorerHooks$Stage;)V
+
+    .line 336
+    const-string v0, "MiAppXSpace: OS3 file explorer hooks ready"
+
+    invoke-static {v0}, Lio/github/cherwing/mixspacepp/Hooks;->log(Ljava/lang/String;)V
+
+    .line 337
     return-void
 .end method
 
@@ -1009,26 +1081,22 @@
         }
     .end annotation
 
-    .line 50
+    .line 51
     sget-object v0, Lio/github/cherwing/mixspacepp/FileExplorerHooks;->loader:Ljava/lang/ClassLoader;
 
     new-instance v1, Lio/github/cherwing/mixspacepp/FileExplorerHooks$1;
 
     invoke-direct {v1}, Lio/github/cherwing/mixspacepp/FileExplorerHooks$1;-><init>()V
 
-    const/4 v2, 0x1
+    filled-new-array {v1}, [Ljava/lang/Object;
 
-    new-array v2, v2, [Ljava/lang/Object;
+    move-result-object v1
 
-    const/4 v3, 0x0
-
-    aput-object v1, v2, v3
-
-    const-string v1, "com.android.fileexplorer.model.StorageUtil"
+    const-string v2, "com.android.fileexplorer.model.StorageUtil"
 
     const-string v3, "listAvailableStorage"
 
-    invoke-static {v1, v0, v3, v2}, Lio/github/cherwing/mixspacepp/HookReflect;->findAndHookMethod(Ljava/lang/String;Ljava/lang/ClassLoader;Ljava/lang/String;[Ljava/lang/Object;)V
+    invoke-static {v2, v0, v3, v1}, Lio/github/cherwing/mixspacepp/HookReflect;->findAndHookMethod(Ljava/lang/String;Ljava/lang/ClassLoader;Ljava/lang/String;[Ljava/lang/Object;)V
 
     return-void
 .end method
@@ -1041,237 +1109,323 @@
         }
     .end annotation
 
-    .line 78
+    .line 79
     sget-object v0, Lio/github/cherwing/mixspacepp/FileExplorerHooks;->loader:Ljava/lang/ClassLoader;
 
     new-instance v1, Lio/github/cherwing/mixspacepp/FileExplorerHooks$2;
 
     invoke-direct {v1}, Lio/github/cherwing/mixspacepp/FileExplorerHooks$2;-><init>()V
 
-    const/4 v2, 0x1
+    filled-new-array {v1}, [Ljava/lang/Object;
 
-    new-array v2, v2, [Ljava/lang/Object;
+    move-result-object v1
 
-    const/4 v3, 0x0
-
-    aput-object v1, v2, v3
-
-    const-string v1, "com.android.fileexplorer.model.StorageHelper"
+    const-string v2, "com.android.fileexplorer.model.StorageHelper"
 
     const-string v3, "isXSpaceEnable"
 
-    invoke-static {v1, v0, v3, v2}, Lio/github/cherwing/mixspacepp/HookReflect;->findAndHookMethod(Ljava/lang/String;Ljava/lang/ClassLoader;Ljava/lang/String;[Ljava/lang/Object;)V
+    invoke-static {v2, v0, v3, v1}, Lio/github/cherwing/mixspacepp/HookReflect;->findAndHookMethod(Ljava/lang/String;Ljava/lang/ClassLoader;Ljava/lang/String;[Ljava/lang/Object;)V
 
     return-void
 .end method
 
 .method static synthetic lambda$install$2()V
-    .locals 5
+    .locals 3
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Ljava/lang/Throwable;
         }
     .end annotation
 
-    .line 88
-    sget-object v0, Lio/github/cherwing/mixspacepp/FileExplorerHooks;->loader:Ljava/lang/ClassLoader;
+    .line 94
+    :try_start_0
+    const-string v0, "com.android.fileexplorer.fragment.file.home.HomeFileFragment$4"
 
-    sget-object v1, Lio/github/cherwing/mixspacepp/FileExplorerHooks;->loader:Ljava/lang/ClassLoader;
+    invoke-static {v0}, Lio/github/cherwing/mixspacepp/FileExplorerHooks;->hookCategoryClick(Ljava/lang/String;)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 91
-    const-string v2, "com.android.fileexplorer.model.category.FileCategoryEntity"
+    .line 101
+    goto :goto_0
 
-    invoke-static {v2, v1}, Lio/github/cherwing/mixspacepp/HookReflect;->findClass(Ljava/lang/String;Ljava/lang/ClassLoader;)Ljava/lang/Class;
+    .line 96
+    :catchall_0
+    move-exception v0
+
+    .line 97
+    invoke-static {v0}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v0
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v2, "MiAppXSpace: OS3 file-explorer $4 click hook failed ("
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v1
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v1, "), trying $3"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lio/github/cherwing/mixspacepp/Hooks;->log(Ljava/lang/String;)V
+
+    .line 99
+    const-string v0, "com.android.fileexplorer.fragment.file.home.HomeFileFragment$3"
+
+    invoke-static {v0}, Lio/github/cherwing/mixspacepp/FileExplorerHooks;->hookCategoryClick(Ljava/lang/String;)V
+
+    .line 102
+    :goto_0
+    return-void
+.end method
+
+.method static synthetic lambda$install$3()V
+    .locals 4
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/lang/Throwable;
+        }
+    .end annotation
+
+    .line 107
+    sget-object v0, Lio/github/cherwing/mixspacepp/FileExplorerHooks;->loader:Ljava/lang/ClassLoader;
+
+    const-class v1, Landroid/view/View;
 
     new-instance v2, Lio/github/cherwing/mixspacepp/FileExplorerHooks$3;
 
     invoke-direct {v2}, Lio/github/cherwing/mixspacepp/FileExplorerHooks$3;-><init>()V
 
-    const/4 v3, 0x2
-
-    new-array v3, v3, [Ljava/lang/Object;
-
-    const/4 v4, 0x0
-
-    aput-object v1, v3, v4
-
-    const/4 v1, 0x1
-
-    aput-object v2, v3, v1
-
-    .line 88
-    const-string v1, "com.android.fileexplorer.fragment.file.home.HomeFileFragment$4"
-
-    const-string v2, "onClickEntry"
-
-    invoke-static {v1, v0, v2, v3}, Lio/github/cherwing/mixspacepp/HookReflect;->findAndHookMethod(Ljava/lang/String;Ljava/lang/ClassLoader;Ljava/lang/String;[Ljava/lang/Object;)V
-
-    return-void
-.end method
-
-.method static synthetic lambda$install$3()V
-    .locals 6
-    .annotation system Ldalvik/annotation/Throws;
-        value = {
-            Ljava/lang/Throwable;
-        }
-    .end annotation
-
-    .line 121
-    sget-object v0, Lio/github/cherwing/mixspacepp/FileExplorerHooks;->loader:Ljava/lang/ClassLoader;
-
-    sget-object v1, Lio/github/cherwing/mixspacepp/FileExplorerHooks;->loader:Ljava/lang/ClassLoader;
-
-    .line 124
-    const-string v2, "com.android.fileexplorer.controller.FileCategoryHelper$FileCategory"
-
-    invoke-static {v2, v1}, Lio/github/cherwing/mixspacepp/HookReflect;->findClass(Ljava/lang/String;Ljava/lang/ClassLoader;)Ljava/lang/Class;
+    filled-new-array {v1, v2}, [Ljava/lang/Object;
 
     move-result-object v1
 
-    sget-object v2, Lio/github/cherwing/mixspacepp/FileExplorerHooks;->loader:Ljava/lang/ClassLoader;
+    const-string v2, "com.android.fileexplorer.model.category.CategoryEntryClickListener"
 
-    .line 126
-    const-string v3, "com.android.fileexplorer.model.FileSortHelper$SortMethod"
+    const-string v3, "onClick"
 
-    invoke-static {v3, v2}, Lio/github/cherwing/mixspacepp/HookReflect;->findClass(Ljava/lang/String;Ljava/lang/ClassLoader;)Ljava/lang/Class;
-
-    move-result-object v2
-
-    new-instance v3, Lio/github/cherwing/mixspacepp/FileExplorerHooks$4;
-
-    invoke-direct {v3}, Lio/github/cherwing/mixspacepp/FileExplorerHooks$4;-><init>()V
-
-    const/4 v4, 0x7
-
-    new-array v4, v4, [Ljava/lang/Object;
-
-    const/4 v5, 0x0
-
-    aput-object v1, v4, v5
-
-    const/4 v1, 0x1
-
-    aput-object v2, v4, v1
-
-    const-class v1, Landroid/os/Bundle;
-
-    const/4 v2, 0x2
-
-    aput-object v1, v4, v2
-
-    sget-object v1, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
-
-    const/4 v2, 0x3
-
-    aput-object v1, v4, v2
-
-    const/4 v2, 0x4
-
-    aput-object v1, v4, v2
-
-    sget-object v1, Ljava/lang/Boolean;->TYPE:Ljava/lang/Class;
-
-    const/4 v2, 0x5
-
-    aput-object v1, v4, v2
-
-    const/4 v1, 0x6
-
-    aput-object v3, v4, v1
-
-    .line 121
-    const-string v1, "com.android.fileexplorer.controller.BaseFileCategoryQuery"
-
-    const-string v2, "query"
-
-    invoke-static {v1, v0, v2, v4}, Lio/github/cherwing/mixspacepp/HookReflect;->findAndHookMethod(Ljava/lang/String;Ljava/lang/ClassLoader;Ljava/lang/String;[Ljava/lang/Object;)V
+    invoke-static {v2, v0, v3, v1}, Lio/github/cherwing/mixspacepp/HookReflect;->findAndHookMethod(Ljava/lang/String;Ljava/lang/ClassLoader;Ljava/lang/String;[Ljava/lang/Object;)V
 
     return-void
 .end method
 
 .method static synthetic lambda$install$4()V
-    .locals 5
+    .locals 4
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Ljava/lang/Throwable;
         }
     .end annotation
 
-    .line 167
+    .line 137
     sget-object v0, Lio/github/cherwing/mixspacepp/FileExplorerHooks;->loader:Ljava/lang/ClassLoader;
 
-    new-instance v1, Lio/github/cherwing/mixspacepp/FileExplorerHooks$5;
+    .line 140
+    const-string v1, "com.android.fileexplorer.model.category.FileCategoryEntity"
 
-    invoke-direct {v1}, Lio/github/cherwing/mixspacepp/FileExplorerHooks$5;-><init>()V
+    invoke-static {v1, v0}, Lio/github/cherwing/mixspacepp/HookReflect;->findClass(Ljava/lang/String;Ljava/lang/ClassLoader;)Ljava/lang/Class;
 
-    const/4 v2, 0x2
+    move-result-object v1
 
-    new-array v2, v2, [Ljava/lang/Object;
+    new-instance v2, Lio/github/cherwing/mixspacepp/FileExplorerHooks$4;
 
-    const-class v3, Landroid/content/Context;
+    invoke-direct {v2}, Lio/github/cherwing/mixspacepp/FileExplorerHooks$4;-><init>()V
 
-    const/4 v4, 0x0
+    filled-new-array {v1, v2}, [Ljava/lang/Object;
 
-    aput-object v3, v2, v4
+    move-result-object v1
 
-    const/4 v3, 0x1
+    .line 137
+    const-string v2, "com.android.fileexplorer.fragment.file.home.HomeFileFragment"
 
-    aput-object v1, v2, v3
+    const-string v3, "lambda$initSourceListView$4"
 
-    const-string v1, "com.android.fileexplorer.util.PageRouter"
-
-    const-string v3, "routeToXspace"
-
-    invoke-static {v1, v0, v3, v2}, Lio/github/cherwing/mixspacepp/HookReflect;->findAndHookMethod(Ljava/lang/String;Ljava/lang/ClassLoader;Ljava/lang/String;[Ljava/lang/Object;)V
+    invoke-static {v2, v0, v3, v1}, Lio/github/cherwing/mixspacepp/HookReflect;->findAndHookMethod(Ljava/lang/String;Ljava/lang/ClassLoader;Ljava/lang/String;[Ljava/lang/Object;)V
 
     return-void
 .end method
 
 .method static synthetic lambda$install$5()V
-    .locals 5
+    .locals 4
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Ljava/lang/Throwable;
         }
     .end annotation
 
-    .line 188
+    .line 161
     sget-object v0, Lio/github/cherwing/mixspacepp/FileExplorerHooks;->loader:Ljava/lang/ClassLoader;
 
-    new-instance v1, Lio/github/cherwing/mixspacepp/FileExplorerHooks$6;
+    const-class v1, Landroid/view/View;
 
-    invoke-direct {v1}, Lio/github/cherwing/mixspacepp/FileExplorerHooks$6;-><init>()V
+    new-instance v2, Lio/github/cherwing/mixspacepp/FileExplorerHooks$5;
 
-    const/4 v2, 0x2
+    invoke-direct {v2}, Lio/github/cherwing/mixspacepp/FileExplorerHooks$5;-><init>()V
 
-    new-array v2, v2, [Ljava/lang/Object;
+    filled-new-array {v1, v2}, [Ljava/lang/Object;
 
-    const-class v3, Ljava/lang/String;
+    move-result-object v1
 
-    const/4 v4, 0x0
+    const-string v2, "com.android.fileexplorer.adapter.recycle.viewholder.VHStorageVolumeView$1"
 
-    aput-object v3, v2, v4
+    const-string v3, "onClick"
 
-    const/4 v3, 0x1
-
-    aput-object v1, v2, v3
-
-    const-string v1, "com.android.fileexplorer.util.ScopeStorageUtils"
-
-    const-string v3, "isXSpacePath"
-
-    invoke-static {v1, v0, v3, v2}, Lio/github/cherwing/mixspacepp/HookReflect;->findAndHookMethod(Ljava/lang/String;Ljava/lang/ClassLoader;Ljava/lang/String;[Ljava/lang/Object;)V
+    invoke-static {v2, v0, v3, v1}, Lio/github/cherwing/mixspacepp/HookReflect;->findAndHookMethod(Ljava/lang/String;Ljava/lang/ClassLoader;Ljava/lang/String;[Ljava/lang/Object;)V
 
     return-void
 .end method
 
-.method static synthetic lambda$picker$6(Landroid/content/DialogInterface;)V
+.method static synthetic lambda$installAggregate$6()V
+    .locals 9
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/lang/Throwable;
+        }
+    .end annotation
+
+    .line 253
+    sget-object v0, Lio/github/cherwing/mixspacepp/FileExplorerHooks;->loader:Ljava/lang/ClassLoader;
+
+    .line 256
+    const-string v1, "com.android.fileexplorer.controller.FileCategoryHelper$FileCategory"
+
+    invoke-static {v1, v0}, Lio/github/cherwing/mixspacepp/HookReflect;->findClass(Ljava/lang/String;Ljava/lang/ClassLoader;)Ljava/lang/Class;
+
+    move-result-object v2
+
+    sget-object v1, Lio/github/cherwing/mixspacepp/FileExplorerHooks;->loader:Ljava/lang/ClassLoader;
+
+    .line 258
+    const-string v3, "com.android.fileexplorer.model.FileSortHelper$SortMethod"
+
+    invoke-static {v3, v1}, Lio/github/cherwing/mixspacepp/HookReflect;->findClass(Ljava/lang/String;Ljava/lang/ClassLoader;)Ljava/lang/Class;
+
+    move-result-object v3
+
+    const-class v4, Landroid/os/Bundle;
+
+    sget-object v5, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
+
+    sget-object v6, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
+
+    sget-object v7, Ljava/lang/Boolean;->TYPE:Ljava/lang/Class;
+
+    new-instance v8, Lio/github/cherwing/mixspacepp/FileExplorerHooks$7;
+
+    invoke-direct {v8}, Lio/github/cherwing/mixspacepp/FileExplorerHooks$7;-><init>()V
+
+    filled-new-array/range {v2 .. v8}, [Ljava/lang/Object;
+
+    move-result-object v1
+
+    .line 253
+    const-string v2, "com.android.fileexplorer.controller.BaseFileCategoryQuery"
+
+    const-string v3, "query"
+
+    invoke-static {v2, v0, v3, v1}, Lio/github/cherwing/mixspacepp/HookReflect;->findAndHookMethod(Ljava/lang/String;Ljava/lang/ClassLoader;Ljava/lang/String;[Ljava/lang/Object;)V
+
+    return-void
+.end method
+
+.method static synthetic lambda$installAggregate$7()V
+    .locals 4
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/lang/Throwable;
+        }
+    .end annotation
+
+    .line 299
+    sget-object v0, Lio/github/cherwing/mixspacepp/FileExplorerHooks;->loader:Ljava/lang/ClassLoader;
+
+    const-class v1, Landroid/content/Context;
+
+    new-instance v2, Lio/github/cherwing/mixspacepp/FileExplorerHooks$8;
+
+    invoke-direct {v2}, Lio/github/cherwing/mixspacepp/FileExplorerHooks$8;-><init>()V
+
+    filled-new-array {v1, v2}, [Ljava/lang/Object;
+
+    move-result-object v1
+
+    const-string v2, "com.android.fileexplorer.util.PageRouter"
+
+    const-string v3, "routeToXspace"
+
+    invoke-static {v2, v0, v3, v1}, Lio/github/cherwing/mixspacepp/HookReflect;->findAndHookMethod(Ljava/lang/String;Ljava/lang/ClassLoader;Ljava/lang/String;[Ljava/lang/Object;)V
+
+    return-void
+.end method
+
+.method static synthetic lambda$installAggregate$8()V
+    .locals 4
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/lang/Throwable;
+        }
+    .end annotation
+
+    .line 320
+    sget-object v0, Lio/github/cherwing/mixspacepp/FileExplorerHooks;->loader:Ljava/lang/ClassLoader;
+
+    const-class v1, Ljava/lang/String;
+
+    new-instance v2, Lio/github/cherwing/mixspacepp/FileExplorerHooks$9;
+
+    invoke-direct {v2}, Lio/github/cherwing/mixspacepp/FileExplorerHooks$9;-><init>()V
+
+    filled-new-array {v1, v2}, [Ljava/lang/Object;
+
+    move-result-object v1
+
+    const-string v2, "com.android.fileexplorer.util.ScopeStorageUtils"
+
+    const-string v3, "isXSpacePath"
+
+    invoke-static {v2, v0, v3, v1}, Lio/github/cherwing/mixspacepp/HookReflect;->findAndHookMethod(Ljava/lang/String;Ljava/lang/ClassLoader;Ljava/lang/String;[Ljava/lang/Object;)V
+
+    return-void
+.end method
+
+.method static synthetic lambda$picker$10(Landroid/app/AlertDialog;Lio/github/cherwing/mixspacepp/FileExplorerHooks$Opener;Ljava/lang/String;Landroid/view/View;)V
+    .locals 0
+
+    .line 461
+    invoke-virtual {p0}, Landroid/app/AlertDialog;->dismiss()V
+
+    invoke-interface {p1, p2}, Lio/github/cherwing/mixspacepp/FileExplorerHooks$Opener;->open(Ljava/lang/String;)V
+
+    return-void
+.end method
+
+.method static synthetic lambda$picker$11(Landroid/app/AlertDialog;Landroid/view/View;)V
+    .locals 0
+
+    .line 481
+    invoke-virtual {p0}, Landroid/app/AlertDialog;->dismiss()V
+
+    return-void
+.end method
+
+.method static synthetic lambda$picker$9(Landroid/content/DialogInterface;)V
     .locals 1
 
-    .line 295
+    .line 433
     sget-object p0, Lio/github/cherwing/mixspacepp/FileExplorerHooks;->PICKER_SHOWING:Ljava/util/concurrent/atomic/AtomicBoolean;
 
     const/4 v0, 0x0
@@ -1281,127 +1435,171 @@
     return-void
 .end method
 
-.method static synthetic lambda$picker$7(Landroid/app/AlertDialog;Lio/github/cherwing/mixspacepp/FileExplorerHooks$Opener;Ljava/lang/String;Landroid/view/View;)V
-    .locals 0
-
-    .line 314
-    invoke-virtual {p0}, Landroid/app/AlertDialog;->dismiss()V
-
-    invoke-interface {p1, p2}, Lio/github/cherwing/mixspacepp/FileExplorerHooks$Opener;->open(Ljava/lang/String;)V
-
-    return-void
-.end method
-
-.method static synthetic lambda$picker$8(Landroid/app/AlertDialog;Landroid/view/View;)V
-    .locals 0
-
-    .line 330
-    invoke-virtual {p0}, Landroid/app/AlertDialog;->dismiss()V
-
-    return-void
-.end method
-
 .method private static navigate(Ljava/lang/Object;Ljava/lang/String;)V
-    .locals 7
+    .locals 11
 
-    .line 344
+    .line 495
+    const-string v0, "current_directory"
+
     :try_start_0
-    new-instance v0, Landroid/os/Bundle;
+    new-instance v1, Landroid/os/Bundle;
 
-    invoke-direct {v0}, Landroid/os/Bundle;-><init>()V
+    invoke-direct {v1}, Landroid/os/Bundle;-><init>()V
 
-    .line 345
-    const-string v1, "bundle_key_istobackstack"
+    .line 496
+    const-string v2, "bundle_key_istobackstack"
 
-    const/4 v2, 0x1
+    const/4 v3, 0x1
 
-    invoke-virtual {v0, v1, v2}, Landroid/os/Bundle;->putBoolean(Ljava/lang/String;Z)V
+    invoke-virtual {v1, v2, v3}, Landroid/os/Bundle;->putBoolean(Ljava/lang/String;Z)V
 
-    .line 346
-    const-string v1, "current_directory"
+    .line 497
+    invoke-virtual {v1, v0, p1}, Landroid/os/Bundle;->putString(Ljava/lang/String;Ljava/lang/String;)V
 
-    invoke-virtual {v0, v1, p1}, Landroid/os/Bundle;->putString(Ljava/lang/String;Ljava/lang/String;)V
-
-    .line 347
-    const-string v1, "com.android.fileexplorer.pad.fragment.PadFileDetailFragment"
-
-    sget-object v3, Lio/github/cherwing/mixspacepp/FileExplorerHooks;->loader:Ljava/lang/ClassLoader;
-
-    invoke-static {v1, v3}, Lio/github/cherwing/mixspacepp/HookReflect;->findClass(Ljava/lang/String;Ljava/lang/ClassLoader;)Ljava/lang/Class;
-
-    move-result-object v1
-
-    .line 349
-    const-string v3, "com.android.fileexplorer.fragment.NavInfo.FragmentMethodAddNavInfo"
+    .line 498
+    const-string v2, "com.android.fileexplorer.pad.fragment.PadFileDetailFragment"
 
     sget-object v4, Lio/github/cherwing/mixspacepp/FileExplorerHooks;->loader:Ljava/lang/ClassLoader;
 
-    .line 350
-    invoke-static {v3, v4}, Lio/github/cherwing/mixspacepp/HookReflect;->findClass(Ljava/lang/String;Ljava/lang/ClassLoader;)Ljava/lang/Class;
+    invoke-static {v2, v4}, Lio/github/cherwing/mixspacepp/HookReflect;->findClass(Ljava/lang/String;Ljava/lang/ClassLoader;)Ljava/lang/Class;
 
-    move-result-object v3
+    move-result-object v2
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_1
 
-    .line 353
-    const/16 v4, 0x5200
+    .line 502
+    const/4 v4, 0x2
 
-    invoke-static {v4}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    const/4 v5, 0x0
 
-    move-result-object v4
+    const/4 v6, 0x3
 
-    const/4 v5, 0x3
+    const/16 v7, 0x5200
 
-    new-array v5, v5, [Ljava/lang/Object;
+    :try_start_1
+    const-string v8, "com.android.fileexplorer.fragment.NavInfo.FragmentMethodAddNavInfo"
 
-    const/4 v6, 0x0
+    sget-object v9, Lio/github/cherwing/mixspacepp/FileExplorerHooks;->loader:Ljava/lang/ClassLoader;
 
-    aput-object v4, v5, v6
+    .line 503
+    invoke-static {v8, v9}, Lio/github/cherwing/mixspacepp/HookReflect;->findClass(Ljava/lang/String;Ljava/lang/ClassLoader;)Ljava/lang/Class;
 
-    aput-object v1, v5, v2
+    move-result-object v8
 
-    const/4 v1, 0x2
+    new-array v9, v6, [Ljava/lang/Object;
 
-    aput-object v0, v5, v1
+    .line 506
+    invoke-static {v7}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
-    .line 349
-    invoke-static {v3, v5}, Lio/github/cherwing/mixspacepp/HookReflect;->newInstance(Ljava/lang/Class;[Ljava/lang/Object;)Ljava/lang/Object;
+    move-result-object v10
+
+    aput-object v10, v9, v5
+
+    aput-object v2, v9, v3
+
+    aput-object v1, v9, v4
+
+    .line 502
+    invoke-static {v8, v9}, Lio/github/cherwing/mixspacepp/HookReflect;->newInstance(Ljava/lang/Class;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v0
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+
+    .line 517
+    goto :goto_0
+
+    .line 507
+    :catchall_0
+    move-exception v1
+
+    .line 508
+    :try_start_2
+    new-instance v1, Landroid/os/Bundle;
+
+    invoke-direct {v1}, Landroid/os/Bundle;-><init>()V
+
+    .line 509
+    const-string v8, "bundle_key_page_is_navigator"
+
+    invoke-virtual {v1, v8, v3}, Landroid/os/Bundle;->putBoolean(Ljava/lang/String;Z)V
+
+    .line 510
+    const-string v8, "bundle_key_page_navigator_id"
+
+    invoke-virtual {v1, v8, v7}, Landroid/os/Bundle;->putInt(Ljava/lang/String;I)V
+
+    .line 511
+    invoke-virtual {v1, v0, p1}, Landroid/os/Bundle;->putString(Ljava/lang/String;Ljava/lang/String;)V
+
+    .line 512
+    const-string v0, "com.android.fileexplorer.fragment.NavInfo.HomeCategoryFragmentNavInfo"
+
+    sget-object v8, Lio/github/cherwing/mixspacepp/FileExplorerHooks;->loader:Ljava/lang/ClassLoader;
+
+    .line 513
+    invoke-static {v0, v8}, Lio/github/cherwing/mixspacepp/HookReflect;->findClass(Ljava/lang/String;Ljava/lang/ClassLoader;)Ljava/lang/Class;
 
     move-result-object v0
 
-    .line 354
+    const/4 v8, 0x4
+
+    new-array v8, v8, [Ljava/lang/Object;
+
+    .line 516
+    invoke-static {v7}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v7
+
+    aput-object v7, v8, v5
+
+    aput-object p0, v8, v3
+
+    aput-object v2, v8, v4
+
+    aput-object v1, v8, v6
+
+    .line 512
+    invoke-static {v0, v8}, Lio/github/cherwing/mixspacepp/HookReflect;->newInstance(Ljava/lang/Class;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    .line 518
+    :goto_0
     const-string v1, "miuix.navigator.Navigator"
 
-    sget-object v3, Lio/github/cherwing/mixspacepp/FileExplorerHooks;->loader:Ljava/lang/ClassLoader;
+    sget-object v2, Lio/github/cherwing/mixspacepp/FileExplorerHooks;->loader:Ljava/lang/ClassLoader;
 
-    invoke-static {v1, v3}, Lio/github/cherwing/mixspacepp/HookReflect;->findClass(Ljava/lang/String;Ljava/lang/ClassLoader;)Ljava/lang/Class;
+    invoke-static {v1, v2}, Lio/github/cherwing/mixspacepp/HookReflect;->findClass(Ljava/lang/String;Ljava/lang/ClassLoader;)Ljava/lang/Class;
 
     move-result-object v1
 
-    .line 355
-    const-string v3, "get"
+    .line 519
+    const-string v2, "get"
 
-    new-array v4, v2, [Ljava/lang/Object;
-
-    aput-object p0, v4, v6
-
-    invoke-static {v1, v3, v4}, Lio/github/cherwing/mixspacepp/HookReflect;->callStaticMethod(Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
+    filled-new-array {p0}, [Ljava/lang/Object;
 
     move-result-object p0
 
-    .line 356
+    invoke-static {v1, v2, p0}, Lio/github/cherwing/mixspacepp/HookReflect;->callStaticMethod(Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    .line 520
     const-string v1, "navigate"
 
-    new-array v2, v2, [Ljava/lang/Object;
+    filled-new-array {v0}, [Ljava/lang/Object;
 
-    aput-object v0, v2, v6
+    move-result-object v0
 
-    invoke-static {p0, v1, v2}, Lio/github/cherwing/mixspacepp/Reflect;->call(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-static {p0, v1, v0}, Lio/github/cherwing/mixspacepp/Reflect;->call(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 357
+    .line 521
     new-instance p0, Ljava/lang/StringBuilder;
 
     invoke-direct {p0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v0, "MiXspace: OS3 file-explorer navigated path="
+    const-string v0, "MiAppXSpace: OS3 file-explorer navigated path="
 
     invoke-virtual {p0, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1416,17 +1614,17 @@
     move-result-object p0
 
     invoke-static {p0}, Lio/github/cherwing/mixspacepp/Hooks;->log(Ljava/lang/String;)V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_2
+    .catchall {:try_start_2 .. :try_end_2} :catchall_1
 
-    .line 362
-    goto :goto_0
+    .line 526
+    goto :goto_1
 
-    .line 358
-    :catchall_0
+    .line 522
+    :catchall_1
     move-exception p0
 
-    .line 359
+    .line 523
     invoke-static {p0}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v0
@@ -1435,7 +1633,7 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "MiXspace: file explorer navigate failed path="
+    const-string v2, "MiAppXSpace: file explorer navigate failed path="
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1461,18 +1659,18 @@
 
     invoke-static {p1}, Lio/github/cherwing/mixspacepp/Hooks;->log(Ljava/lang/String;)V
 
-    .line 361
+    .line 525
     invoke-static {p0}, Lio/github/cherwing/mixspacepp/Hooks;->log(Ljava/lang/Throwable;)V
 
-    .line 363
-    :goto_0
+    .line 527
+    :goto_1
     return-void
 .end method
 
 .method private static open(Landroid/app/Activity;Ljava/lang/String;)V
-    .locals 4
+    .locals 3
 
-    .line 433
+    .line 597
     :try_start_0
     const-string v0, "com.android.fileexplorer.model.Util"
 
@@ -1482,33 +1680,25 @@
 
     move-result-object v0
 
-    .line 434
+    .line 598
     const-string v1, "scrollToSdcardTab"
 
-    const/4 v2, 0x2
+    filled-new-array {p0, p1}, [Ljava/lang/Object;
 
-    new-array v2, v2, [Ljava/lang/Object;
+    move-result-object p0
 
-    const/4 v3, 0x0
-
-    aput-object p0, v2, v3
-
-    const/4 p0, 0x1
-
-    aput-object p1, v2, p0
-
-    invoke-static {v0, v1, v2}, Lio/github/cherwing/mixspacepp/HookReflect;->callStaticMethod(Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-static {v0, v1, p0}, Lio/github/cherwing/mixspacepp/HookReflect;->callStaticMethod(Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 438
+    .line 602
     goto :goto_0
 
-    .line 435
+    .line 599
     :catchall_0
     move-exception p0
 
-    .line 436
+    .line 600
     invoke-static {p0}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v0
@@ -1517,7 +1707,7 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "MiXspace: file explorer open failed path="
+    const-string v2, "MiAppXSpace: file explorer open failed path="
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1543,16 +1733,16 @@
 
     invoke-static {p1}, Lio/github/cherwing/mixspacepp/Hooks;->log(Ljava/lang/String;)V
 
-    .line 437
+    .line 601
     invoke-static {p0}, Lio/github/cherwing/mixspacepp/Hooks;->log(Ljava/lang/Throwable;)V
 
-    .line 439
+    .line 603
     :goto_0
     return-void
 .end method
 
 .method private static picker(Landroid/app/Activity;Ljava/util/List;Ljava/util/List;Lio/github/cherwing/mixspacepp/FileExplorerHooks$Opener;)V
-    .locals 24
+    .locals 22
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
@@ -1568,7 +1758,7 @@
         }
     .end annotation
 
-    .line 248
+    .line 380
     move-object/from16 v0, p0
 
     sget-object v1, Lio/github/cherwing/mixspacepp/FileExplorerHooks;->PICKER_SHOWING:Ljava/util/concurrent/atomic/AtomicBoolean;
@@ -1583,7 +1773,7 @@
 
     if-nez v1, :cond_0
 
-    .line 249
+    .line 381
     invoke-static/range {p1 .. p1}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v0
@@ -1592,7 +1782,7 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "MiXspace: OS3 file-explorer space picker suppressed (already showing) spaces="
+    const-string v2, "MiAppXSpace: OS3 file-explorer space picker suppressed (already showing) spaces="
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1608,10 +1798,10 @@
 
     invoke-static {v0}, Lio/github/cherwing/mixspacepp/Hooks;->log(Ljava/lang/String;)V
 
-    .line 251
+    .line 383
     return-void
 
-    .line 253
+    .line 385
     :cond_0
     invoke-static/range {p1 .. p1}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
 
@@ -1621,7 +1811,7 @@
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v5, "MiXspace: OS3 file-explorer space picker shown spaces="
+    const-string v5, "MiAppXSpace: OS3 file-explorer space picker shown spaces="
 
     invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1637,8 +1827,8 @@
 
     invoke-static {v1}, Lio/github/cherwing/mixspacepp/Hooks;->log(Ljava/lang/String;)V
 
-    .line 254
-    invoke-virtual {v0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
+    .line 386
+    invoke-virtual/range {p0 .. p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
 
     move-result-object v1
 
@@ -1648,8 +1838,8 @@
 
     iget v1, v1, Landroid/util/DisplayMetrics;->density:F
 
-    .line 255
-    invoke-virtual {v0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
+    .line 387
+    invoke-virtual/range {p0 .. p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
 
     move-result-object v4
 
@@ -1665,14 +1855,14 @@
 
     if-ne v4, v5, :cond_1
 
-    const/4 v4, 0x1
+    move v4, v3
 
     goto :goto_0
 
     :cond_1
-    const/4 v4, 0x0
+    move v4, v2
 
-    .line 258
+    .line 390
     :goto_0
     if-eqz v4, :cond_2
 
@@ -1688,7 +1878,7 @@
 
     move-result v5
 
-    .line 259
+    .line 391
     if-eqz v4, :cond_3
 
     const-string v6, "#F5F5F5"
@@ -1703,7 +1893,7 @@
 
     move-result v6
 
-    .line 260
+    .line 392
     if-eqz v4, :cond_4
 
     const-string v7, "#B8BDC7"
@@ -1718,7 +1908,7 @@
 
     move-result v7
 
-    .line 261
+    .line 393
     if-eqz v4, :cond_5
 
     const-string v4, "#404040"
@@ -1733,54 +1923,54 @@
 
     move-result v4
 
-    .line 262
+    .line 394
     new-instance v8, Landroid/widget/LinearLayout;
 
     invoke-direct {v8, v0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 263
+    .line 395
     invoke-virtual {v8, v3}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 264
+    .line 396
     const/high16 v9, 0x41a00000    # 20.0f
 
-    mul-float v9, v9, v1
+    mul-float/2addr v9, v1
 
     invoke-static {v9}, Ljava/lang/Math;->round(F)I
 
-    move-result v9
+    move-result v10
 
-    .line 265
-    const/high16 v10, 0x41800000    # 16.0f
+    .line 397
+    const/high16 v11, 0x41800000    # 16.0f
 
-    mul-float v11, v1, v10
+    mul-float v12, v1, v11
 
-    invoke-static {v11}, Ljava/lang/Math;->round(F)I
+    invoke-static {v12}, Ljava/lang/Math;->round(F)I
 
     move-result v12
 
     const/high16 v13, 0x41000000    # 8.0f
 
-    mul-float v13, v13, v1
+    mul-float/2addr v13, v1
 
     invoke-static {v13}, Ljava/lang/Math;->round(F)I
 
-    move-result v14
+    move-result v13
 
-    invoke-virtual {v8, v9, v12, v9, v14}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+    invoke-virtual {v8, v10, v12, v10, v13}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 266
-    new-instance v9, Landroid/graphics/drawable/GradientDrawable;
+    .line 398
+    new-instance v10, Landroid/graphics/drawable/GradientDrawable;
 
-    invoke-direct {v9}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
+    invoke-direct {v10}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 267
-    invoke-virtual {v9, v5}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+    .line 399
+    invoke-virtual {v10, v5}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 268
-    invoke-virtual {v9, v11}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
+    .line 400
+    invoke-virtual {v10, v9}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    .line 269
+    .line 401
     invoke-static {v1}, Ljava/lang/Math;->round(F)I
 
     move-result v5
@@ -1789,74 +1979,132 @@
 
     move-result v5
 
-    invoke-virtual {v9, v5, v4}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
+    invoke-virtual {v10, v5, v4}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
 
-    .line 270
-    invoke-virtual {v8, v9}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    .line 402
+    invoke-virtual {v8, v10}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 271
+    .line 403
     new-instance v5, Landroid/widget/TextView;
 
     invoke-direct {v5, v0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 272
+    .line 404
     const-string v9, "\u9009\u62e9\u8981\u8fdb\u5165\u7684\u53cc\u5f00\u7a7a\u95f4"
 
     invoke-virtual {v5, v9}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 273
+    .line 405
     const/high16 v9, 0x41900000    # 18.0f
 
     invoke-virtual {v5, v9}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 274
+    .line 406
     invoke-virtual {v5, v6}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 275
+    .line 407
     sget-object v9, Landroid/graphics/Typeface;->DEFAULT:Landroid/graphics/Typeface;
 
     invoke-virtual {v5, v9, v3}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;I)V
 
-    .line 276
-    const/high16 v9, 0x41400000    # 12.0f
+    .line 408
+    const/high16 v9, 0x40800000    # 4.0f
 
-    mul-float v11, v1, v9
+    mul-float/2addr v9, v1
 
-    invoke-static {v11}, Ljava/lang/Math;->round(F)I
+    invoke-static {v9}, Ljava/lang/Math;->round(F)I
 
-    move-result v12
+    move-result v10
 
-    invoke-virtual {v5, v2, v2, v2, v12}, Landroid/widget/TextView;->setPadding(IIII)V
+    invoke-virtual {v5, v2, v2, v2, v10}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 277
+    .line 409
     invoke-virtual {v8, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 278
+    .line 410
+    new-instance v5, Landroid/widget/TextView;
+
+    invoke-direct {v5, v0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    .line 411
+    invoke-interface/range {p1 .. p1}, Ljava/util/List;->size()I
+
+    move-result v10
+
+    new-instance v12, Ljava/lang/StringBuilder;
+
+    invoke-direct {v12}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v13, "\u5171 "
+
+    invoke-virtual {v12, v13}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v12
+
+    invoke-virtual {v12, v10}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v10
+
+    const-string v12, " \u4e2a\u53cc\u5f00\u7a7a\u95f4\uff0c\u70b9\u6309\u8fdb\u5165\u5bf9\u5e94\u7a7a\u95f4\u7684\u6587\u4ef6"
+
+    invoke-virtual {v10, v12}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v10
+
+    invoke-virtual {v10}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v10
+
+    invoke-virtual {v5, v10}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 412
+    const/high16 v10, 0x41500000    # 13.0f
+
+    invoke-virtual {v5, v10}, Landroid/widget/TextView;->setTextSize(F)V
+
+    .line 413
+    invoke-virtual {v5, v7}, Landroid/widget/TextView;->setTextColor(I)V
+
+    .line 414
+    const/high16 v12, 0x41200000    # 10.0f
+
+    mul-float/2addr v12, v1
+
+    invoke-static {v12}, Ljava/lang/Math;->round(F)I
+
+    move-result v13
+
+    invoke-virtual {v5, v2, v2, v2, v13}, Landroid/widget/TextView;->setPadding(IIII)V
+
+    .line 415
+    invoke-virtual {v8, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    .line 416
     new-instance v5, Landroid/widget/ScrollView;
 
     invoke-direct {v5, v0}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
 
-    .line 279
-    new-instance v12, Landroid/widget/LinearLayout;
+    .line 417
+    new-instance v13, Landroid/widget/LinearLayout;
 
-    invoke-direct {v12, v0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+    invoke-direct {v13, v0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 280
-    invoke-virtual {v12, v3}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    .line 418
+    invoke-virtual {v13, v3}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 281
-    invoke-virtual {v5, v12}, Landroid/widget/ScrollView;->addView(Landroid/view/View;)V
+    .line 419
+    invoke-virtual {v5, v13}, Landroid/widget/ScrollView;->addView(Landroid/view/View;)V
 
-    .line 282
+    .line 420
     const/high16 v14, 0x43d20000    # 420.0f
 
-    mul-float v14, v14, v1
+    mul-float/2addr v14, v1
 
     invoke-static {v14}, Ljava/lang/Math;->round(F)I
 
     move-result v14
 
-    .line 283
+    .line 421
     invoke-interface/range {p1 .. p1}, Ljava/util/List;->size()I
 
     move-result v15
@@ -1865,7 +2113,7 @@
 
     move-result v15
 
-    const/high16 v16, 0x42800000    # 64.0f
+    const/high16 v16, 0x42840000    # 66.0f
 
     mul-float v16, v16, v1
 
@@ -1875,43 +2123,43 @@
 
     mul-int v15, v15, v16
 
-    .line 282
+    .line 420
     invoke-static {v14, v15}, Ljava/lang/Math;->min(II)I
 
     move-result v14
 
-    .line 284
+    .line 422
     new-instance v15, Landroid/widget/LinearLayout$LayoutParams;
 
-    const/4 v9, -0x1
+    const/4 v10, -0x1
 
-    invoke-direct {v15, v9, v14}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v15, v10, v14}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     invoke-virtual {v8, v5, v15}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 289
+    .line 427
     new-instance v5, Landroid/app/AlertDialog$Builder;
 
     invoke-direct {v5, v0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    .line 290
+    .line 428
     invoke-virtual {v5, v8}, Landroid/app/AlertDialog$Builder;->setView(Landroid/view/View;)Landroid/app/AlertDialog$Builder;
 
     move-result-object v5
 
-    .line 291
+    .line 429
     invoke-virtual {v5}, Landroid/app/AlertDialog$Builder;->create()Landroid/app/AlertDialog;
 
     move-result-object v5
 
-    .line 292
+    .line 430
     invoke-virtual {v5}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
 
     move-result-object v14
 
     if-eqz v14, :cond_6
 
-    .line 293
+    .line 431
     invoke-virtual {v5}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
 
     move-result-object v14
@@ -1922,404 +2170,484 @@
 
     invoke-virtual {v14, v15}, Landroid/view/Window;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    .line 295
+    .line 433
     :cond_6
-    new-instance v14, Lio/github/cherwing/mixspacepp/FileExplorerHooks$$ExternalSyntheticLambda6;
+    new-instance v14, Lio/github/cherwing/mixspacepp/FileExplorerHooks$$ExternalSyntheticLambda9;
 
-    invoke-direct {v14}, Lio/github/cherwing/mixspacepp/FileExplorerHooks$$ExternalSyntheticLambda6;-><init>()V
+    invoke-direct {v14}, Lio/github/cherwing/mixspacepp/FileExplorerHooks$$ExternalSyntheticLambda9;-><init>()V
 
     invoke-virtual {v5, v14}, Landroid/app/AlertDialog;->setOnDismissListener(Landroid/content/DialogInterface$OnDismissListener;)V
 
-    .line 296
-    const/4 v14, 0x0
+    .line 434
+    move v14, v2
 
     :goto_5
     invoke-interface/range {p1 .. p1}, Ljava/util/List;->size()I
 
     move-result v15
 
-    const/high16 v17, 0x40800000    # 4.0f
-
     if-ge v14, v15, :cond_9
 
-    .line 297
+    .line 435
     move-object/from16 v15, p1
 
     invoke-interface {v15, v14}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
+    move-result-object v17
+
+    check-cast v17, Ljava/lang/Integer;
+
+    invoke-virtual/range {v17 .. v17}, Ljava/lang/Integer;->intValue()I
+
+    move-result v10
+
+    .line 436
+    move-object/from16 v11, p2
+
+    invoke-interface {v11, v14}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
     move-result-object v18
 
-    check-cast v18, Ljava/lang/Integer;
+    move-object/from16 v3, v18
 
-    invoke-virtual/range {v18 .. v18}, Ljava/lang/Integer;->intValue()I
+    check-cast v3, Ljava/lang/String;
 
-    move-result v2
+    .line 437
+    new-instance v2, Landroid/widget/LinearLayout;
 
-    .line 298
-    move-object/from16 v9, p2
+    invoke-direct {v2, v0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    invoke-interface {v9, v14}, Ljava/util/List;->get(I)Ljava/lang/Object;
+    .line 438
+    const/4 v11, 0x0
 
-    move-result-object v19
+    invoke-virtual {v2, v11}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    move-object/from16 v10, v19
+    .line 439
+    const/16 v11, 0x10
 
-    check-cast v10, Ljava/lang/String;
+    invoke-virtual {v2, v11}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 299
-    new-instance v3, Landroid/widget/LinearLayout;
-
-    invoke-direct {v3, v0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
-
-    .line 300
-    move/from16 v20, v1
-
-    const/4 v1, 0x1
-
-    invoke-virtual {v3, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
-
-    .line 301
-    const/16 v1, 0x10
-
-    invoke-virtual {v3, v1}, Landroid/widget/LinearLayout;->setGravity(I)V
-
-    .line 302
-    mul-float v1, v20, v17
-
-    move/from16 v17, v1
-
-    invoke-static/range {v17 .. v17}, Ljava/lang/Math;->round(F)I
-
-    move-result v1
-
-    const/high16 v21, 0x41200000    # 10.0f
-
-    mul-float v21, v21, v20
-
-    invoke-static/range {v21 .. v21}, Ljava/lang/Math;->round(F)I
-
-    move-result v9
-
-    .line 303
-    move/from16 v22, v11
-
-    invoke-static/range {v17 .. v17}, Ljava/lang/Math;->round(F)I
+    .line 440
+    invoke-static {v9}, Ljava/lang/Math;->round(F)I
 
     move-result v11
 
-    move/from16 v23, v13
+    const/high16 v19, 0x41300000    # 11.0f
 
-    invoke-static/range {v21 .. v21}, Ljava/lang/Math;->round(F)I
+    mul-float v19, v19, v1
 
-    move-result v13
+    invoke-static/range {v19 .. v19}, Ljava/lang/Math;->round(F)I
 
-    .line 302
-    invoke-virtual {v3, v1, v9, v11, v13}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+    move-result v15
 
-    .line 304
-    new-instance v1, Landroid/widget/TextView;
+    .line 441
+    move/from16 v20, v12
 
-    invoke-direct {v1, v0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    invoke-static {v9}, Ljava/lang/Math;->round(F)I
 
-    .line 305
-    const/16 v9, 0x3e7
+    move-result v12
 
-    if-ne v2, v9, :cond_7
+    move/from16 v21, v9
 
-    const-string v9, "\u7cfb\u7edf\u53cc\u5f00"
+    invoke-static/range {v19 .. v19}, Ljava/lang/Math;->round(F)I
+
+    move-result v9
+
+    .line 440
+    invoke-virtual {v2, v11, v15, v12, v9}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+
+    .line 442
+    new-instance v9, Landroid/widget/LinearLayout;
+
+    invoke-direct {v9, v0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    .line 443
+    const/4 v11, 0x1
+
+    invoke-virtual {v9, v11}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    .line 444
+    new-instance v11, Landroid/widget/TextView;
+
+    invoke-direct {v11, v0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    .line 445
+    const/16 v12, 0x3e7
+
+    if-ne v10, v12, :cond_7
+
+    const-string v12, "\u7cfb\u7edf\u53cc\u5f00"
+
+    move-object/from16 v19, v8
 
     goto :goto_6
 
     :cond_7
-    rsub-int v9, v2, 0x3e9
+    rsub-int v12, v10, 0x3e9
 
-    new-instance v11, Ljava/lang/StringBuilder;
+    new-instance v15, Ljava/lang/StringBuilder;
 
-    invoke-direct {v11}, Ljava/lang/StringBuilder;-><init>()V
+    invoke-direct {v15}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v13, "\u5206\u8eab "
+    move-object/from16 v19, v8
 
-    invoke-virtual {v11, v13}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string v8, "\u5206\u8eab "
 
-    move-result-object v11
+    invoke-virtual {v15, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v11, v9}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    move-result-object v8
 
-    move-result-object v9
+    invoke-virtual {v8, v12}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v9}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    move-result-object v8
 
-    move-result-object v9
+    invoke-virtual {v8}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v12
 
     :goto_6
-    invoke-virtual {v1, v9}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {v11, v12}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 306
-    const/high16 v9, 0x41800000    # 16.0f
+    .line 446
+    const/high16 v8, 0x41800000    # 16.0f
 
-    invoke-virtual {v1, v9}, Landroid/widget/TextView;->setTextSize(F)V
+    invoke-virtual {v11, v8}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 307
-    invoke-virtual {v1, v6}, Landroid/widget/TextView;->setTextColor(I)V
+    .line 447
+    invoke-virtual {v11, v6}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 308
-    invoke-virtual {v3, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    .line 448
+    invoke-virtual {v9, v11}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 309
-    new-instance v1, Landroid/widget/TextView;
+    .line 449
+    new-instance v11, Landroid/widget/TextView;
 
-    invoke-direct {v1, v0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    invoke-direct {v11, v0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 310
-    new-instance v11, Ljava/lang/StringBuilder;
+    .line 450
+    new-instance v12, Ljava/lang/StringBuilder;
 
-    invoke-direct {v11}, Ljava/lang/StringBuilder;-><init>()V
+    invoke-direct {v12}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v13, "\u7528\u6237ID "
+    const-string v15, "\u7528\u6237ID "
 
-    invoke-virtual {v11, v13}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v12, v15}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v11
+    move-result-object v12
 
-    invoke-virtual {v11, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    invoke-virtual {v12, v10}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    move-result-object v2
+    move-result-object v10
 
-    const-string v11, " \u00b7 "
+    const-string v12, " \u00b7 "
 
-    invoke-virtual {v2, v11}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v10, v12}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v2
+    move-result-object v10
 
-    invoke-virtual {v2, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v10, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v2
+    move-result-object v10
 
-    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-virtual {v10}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    move-result-object v2
+    move-result-object v10
 
-    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {v11, v10}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 311
-    const/high16 v2, 0x41400000    # 12.0f
+    .line 451
+    const/high16 v10, 0x41400000    # 12.0f
 
-    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTextSize(F)V
+    invoke-virtual {v11, v10}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 312
-    invoke-virtual {v1, v7}, Landroid/widget/TextView;->setTextColor(I)V
+    .line 452
+    invoke-virtual {v11, v7}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 313
-    invoke-virtual {v3, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    .line 453
+    const/high16 v10, 0x40000000    # 2.0f
 
-    .line 314
-    new-instance v1, Lio/github/cherwing/mixspacepp/FileExplorerHooks$$ExternalSyntheticLambda7;
+    mul-float/2addr v10, v1
 
-    move-object/from16 v11, p3
+    invoke-static {v10}, Ljava/lang/Math;->round(F)I
 
-    invoke-direct {v1, v5, v11, v10}, Lio/github/cherwing/mixspacepp/FileExplorerHooks$$ExternalSyntheticLambda7;-><init>(Landroid/app/AlertDialog;Lio/github/cherwing/mixspacepp/FileExplorerHooks$Opener;Ljava/lang/String;)V
+    move-result v10
 
-    invoke-virtual {v3, v1}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    const/4 v12, 0x0
 
-    .line 315
-    new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
+    invoke-virtual {v11, v12, v10, v12, v12}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    const/4 v10, -0x2
+    .line 454
+    invoke-virtual {v9, v11}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    const/4 v13, -0x1
+    .line 455
+    new-instance v10, Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-direct {v1, v13, v10}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    const/high16 v11, 0x3f800000    # 1.0f
 
-    invoke-virtual {v12, v3, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    const/4 v15, -0x2
 
-    .line 316
-    add-int/lit8 v14, v14, 0x1
+    invoke-direct {v10, v12, v15, v11}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    invoke-interface {v15}, Ljava/util/List;->size()I
+    invoke-virtual {v2, v9, v10}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    move-result v1
+    .line 456
+    new-instance v9, Landroid/widget/TextView;
 
-    if-ge v14, v1, :cond_8
+    invoke-direct {v9, v0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 317
-    new-instance v1, Landroid/view/View;
+    .line 457
+    const-string v10, "\u203a"
 
-    invoke-direct {v1, v0}, Landroid/view/View;-><init>(Landroid/content/Context;)V
+    invoke-virtual {v9, v10}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 318
-    invoke-virtual {v1, v4}, Landroid/view/View;->setBackgroundColor(I)V
+    .line 458
+    const/high16 v10, 0x41b00000    # 22.0f
 
-    .line 319
+    invoke-virtual {v9, v10}, Landroid/widget/TextView;->setTextSize(F)V
+
+    .line 459
+    invoke-virtual {v9, v7}, Landroid/widget/TextView;->setTextColor(I)V
+
+    .line 460
+    invoke-virtual {v2, v9}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    .line 461
+    new-instance v9, Lio/github/cherwing/mixspacepp/FileExplorerHooks$$ExternalSyntheticLambda10;
+
+    move-object/from16 v10, p3
+
+    invoke-direct {v9, v5, v10, v3}, Lio/github/cherwing/mixspacepp/FileExplorerHooks$$ExternalSyntheticLambda10;-><init>(Landroid/app/AlertDialog;Lio/github/cherwing/mixspacepp/FileExplorerHooks$Opener;Ljava/lang/String;)V
+
+    invoke-virtual {v2, v9}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 462
     new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
 
-    .line 320
-    invoke-static/range {v20 .. v20}, Ljava/lang/Math;->round(F)I
+    const/4 v9, -0x2
 
-    move-result v10
+    const/4 v11, -0x1
 
-    const/4 v13, 0x1
+    invoke-direct {v3, v11, v9}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    invoke-static {v13, v10}, Ljava/lang/Math;->max(II)I
+    invoke-virtual {v13, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    move-result v10
+    .line 463
+    add-int/lit8 v14, v14, 0x1
 
-    const/4 v2, -0x1
+    invoke-interface/range {p1 .. p1}, Ljava/util/List;->size()I
 
-    invoke-direct {v3, v2, v10}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    move-result v2
 
-    .line 319
-    invoke-virtual {v12, v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    if-ge v14, v2, :cond_8
 
-    goto :goto_7
+    .line 464
+    new-instance v2, Landroid/view/View;
 
-    .line 316
+    invoke-direct {v2, v0}, Landroid/view/View;-><init>(Landroid/content/Context;)V
+
+    .line 465
+    invoke-virtual {v2, v4}, Landroid/view/View;->setBackgroundColor(I)V
+
+    .line 466
+    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
+
+    .line 467
+    invoke-static {v1}, Ljava/lang/Math;->round(F)I
+
+    move-result v9
+
+    const/4 v11, 0x1
+
+    invoke-static {v11, v9}, Ljava/lang/Math;->max(II)I
+
+    move-result v9
+
+    const/4 v11, -0x1
+
+    invoke-direct {v3, v11, v9}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    .line 466
+    invoke-virtual {v13, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 434
     :cond_8
-    const/4 v13, 0x1
+    move v11, v8
 
-    .line 296
-    :goto_7
-    move/from16 v1, v20
+    move-object/from16 v8, v19
 
-    move/from16 v11, v22
+    move/from16 v12, v20
 
-    move/from16 v13, v23
+    move/from16 v9, v21
 
     const/4 v2, 0x0
 
     const/4 v3, 0x1
 
-    const/4 v9, -0x1
-
-    const/high16 v10, 0x41800000    # 16.0f
+    const/4 v10, -0x1
 
     goto/16 :goto_5
 
-    .line 323
+    .line 470
     :cond_9
-    move/from16 v20, v1
+    move-object/from16 v19, v8
 
-    move/from16 v22, v11
+    move/from16 v21, v9
 
-    move/from16 v23, v13
+    move/from16 v20, v12
 
-    new-instance v1, Landroid/widget/TextView;
+    new-instance v2, Landroid/view/View;
 
-    invoke-direct {v1, v0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    invoke-direct {v2, v0}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 324
-    const-string v0, "\u53d6\u6d88"
+    .line 471
+    invoke-virtual {v2, v4}, Landroid/view/View;->setBackgroundColor(I)V
 
-    invoke-virtual {v1, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    .line 472
+    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
 
-    .line 325
-    const/high16 v0, 0x41700000    # 15.0f
-
-    invoke-virtual {v1, v0}, Landroid/widget/TextView;->setTextSize(F)V
-
-    .line 326
-    invoke-virtual {v1, v7}, Landroid/widget/TextView;->setTextColor(I)V
-
-    .line 327
-    const v0, 0x800005
-
-    invoke-virtual {v1, v0}, Landroid/widget/TextView;->setGravity(I)V
-
-    .line 328
-    mul-float v0, v20, v17
-
-    invoke-static {v0}, Ljava/lang/Math;->round(F)I
-
-    move-result v2
-
-    invoke-static/range {v22 .. v22}, Ljava/lang/Math;->round(F)I
-
-    move-result v3
-
-    .line 329
-    invoke-static {v0}, Ljava/lang/Math;->round(F)I
-
-    move-result v0
-
-    invoke-static/range {v23 .. v23}, Ljava/lang/Math;->round(F)I
+    .line 473
+    invoke-static {v1}, Ljava/lang/Math;->round(F)I
 
     move-result v4
 
-    .line 328
-    invoke-virtual {v1, v2, v3, v0, v4}, Landroid/widget/TextView;->setPadding(IIII)V
+    const/4 v6, 0x1
 
-    .line 330
-    new-instance v0, Lio/github/cherwing/mixspacepp/FileExplorerHooks$$ExternalSyntheticLambda8;
+    invoke-static {v6, v4}, Ljava/lang/Math;->max(II)I
 
-    invoke-direct {v0, v5}, Lio/github/cherwing/mixspacepp/FileExplorerHooks$$ExternalSyntheticLambda8;-><init>(Landroid/app/AlertDialog;)V
+    move-result v4
 
-    invoke-virtual {v1, v0}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    const/4 v6, -0x1
 
-    .line 331
+    invoke-direct {v3, v6, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    .line 472
+    move-object/from16 v4, v19
+
+    invoke-virtual {v4, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 474
+    new-instance v2, Landroid/widget/TextView;
+
+    invoke-direct {v2, v0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    .line 475
+    const-string v0, "\u53d6\u6d88"
+
+    invoke-virtual {v2, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 476
+    const/high16 v0, 0x41700000    # 15.0f
+
+    invoke-virtual {v2, v0}, Landroid/widget/TextView;->setTextSize(F)V
+
+    .line 477
+    invoke-virtual {v2, v7}, Landroid/widget/TextView;->setTextColor(I)V
+
+    .line 478
+    const/16 v0, 0x11
+
+    invoke-virtual {v2, v0}, Landroid/widget/TextView;->setGravity(I)V
+
+    .line 479
+    invoke-static/range {v21 .. v21}, Ljava/lang/Math;->round(F)I
+
+    move-result v0
+
+    const/high16 v3, 0x41500000    # 13.0f
+
+    mul-float/2addr v1, v3
+
+    invoke-static {v1}, Ljava/lang/Math;->round(F)I
+
+    move-result v1
+
+    .line 480
+    invoke-static/range {v21 .. v21}, Ljava/lang/Math;->round(F)I
+
+    move-result v3
+
+    invoke-static/range {v20 .. v20}, Ljava/lang/Math;->round(F)I
+
+    move-result v6
+
+    .line 479
+    invoke-virtual {v2, v0, v1, v3, v6}, Landroid/widget/TextView;->setPadding(IIII)V
+
+    .line 481
+    new-instance v0, Lio/github/cherwing/mixspacepp/FileExplorerHooks$$ExternalSyntheticLambda11;
+
+    invoke-direct {v0, v5}, Lio/github/cherwing/mixspacepp/FileExplorerHooks$$ExternalSyntheticLambda11;-><init>(Landroid/app/AlertDialog;)V
+
+    invoke-virtual {v2, v0}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 482
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
-    const/4 v10, -0x2
+    const/4 v1, -0x2
 
-    const/4 v13, -0x1
+    const/4 v3, -0x1
 
-    invoke-direct {v0, v13, v10}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v0, v3, v1}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    invoke-virtual {v8, v1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v4, v2, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 333
+    .line 484
     :try_start_0
     invoke-virtual {v5}, Landroid/app/AlertDialog;->show()V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 338
-    goto :goto_8
+    .line 489
+    goto :goto_7
 
-    .line 334
+    .line 485
     :catchall_0
     move-exception v0
 
-    .line 335
-    sget-object v1, Lio/github/cherwing/mixspacepp/FileExplorerHooks;->PICKER_SHOWING:Ljava/util/concurrent/atomic/AtomicBoolean;
+    move-object v1, v0
+
+    .line 486
+    sget-object v0, Lio/github/cherwing/mixspacepp/FileExplorerHooks;->PICKER_SHOWING:Ljava/util/concurrent/atomic/AtomicBoolean;
 
     const/4 v2, 0x0
 
-    invoke-virtual {v1, v2}, Ljava/util/concurrent/atomic/AtomicBoolean;->set(Z)V
+    invoke-virtual {v0, v2}, Ljava/util/concurrent/atomic/AtomicBoolean;->set(Z)V
 
-    .line 336
-    invoke-static {v0}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
+    .line 487
+    invoke-static {v1}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
 
-    move-result-object v1
+    move-result-object v0
 
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "MiXspace: OS3 file-explorer picker show failed: "
+    const-string v3, "MiAppXSpace: OS3 file-explorer picker show failed: "
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v2
 
-    invoke-virtual {v2, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v1
+    move-result-object v0
 
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    move-result-object v1
+    move-result-object v0
 
-    invoke-static {v1}, Lio/github/cherwing/mixspacepp/Hooks;->log(Ljava/lang/String;)V
+    invoke-static {v0}, Lio/github/cherwing/mixspacepp/Hooks;->log(Ljava/lang/String;)V
 
-    .line 337
-    invoke-static {v0}, Lio/github/cherwing/mixspacepp/Hooks;->log(Ljava/lang/Throwable;)V
+    .line 488
+    invoke-static {v1}, Lio/github/cherwing/mixspacepp/Hooks;->log(Ljava/lang/Throwable;)V
 
-    .line 339
-    :goto_8
+    .line 490
+    :goto_7
     return-void
 .end method
 
 .method private static scanCategory(Ljava/io/File;Ljava/util/Set;Ljava/util/Set;Ljava/util/List;Ljava/lang/Class;II)I
-    .locals 21
+    .locals 19
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
@@ -2338,7 +2666,7 @@
         }
     .end annotation
 
-    .line 467
+    .line 631
     move/from16 v0, p5
 
     move/from16 v1, p6
@@ -2357,43 +2685,41 @@
 
     if-nez v3, :cond_0
 
-    const/16 v16, 0x0
-
     goto/16 :goto_4
 
-    .line 468
+    .line 632
     :cond_0
     invoke-virtual/range {p0 .. p0}, Ljava/io/File;->listFiles()[Ljava/io/File;
 
     move-result-object v3
 
-    .line 469
+    .line 633
     if-nez v3, :cond_1
 
     return v2
 
-    .line 470
+    .line 634
     :cond_1
     nop
 
-    .line 471
+    .line 635
     array-length v4, v3
 
-    const/4 v5, 0x0
+    move v5, v2
 
-    const/4 v6, 0x0
+    move v6, v5
 
     :goto_0
     if-ge v5, v4, :cond_8
 
     aget-object v7, v3, v5
 
-    .line 472
+    .line 636
     if-lt v6, v0, :cond_2
 
     goto/16 :goto_3
 
-    .line 473
+    .line 637
     :cond_2
     invoke-virtual {v7}, Ljava/io/File;->isDirectory()Z
 
@@ -2403,7 +2729,7 @@
 
     if-eqz v8, :cond_4
 
-    .line 474
+    .line 638
     invoke-virtual {v7}, Ljava/io/File;->getName()Ljava/lang/String;
 
     move-result-object v8
@@ -2416,7 +2742,7 @@
 
     if-nez v8, :cond_3
 
-    .line 475
+    .line 639
     sub-int v12, v0, v6
 
     add-int/lit8 v13, v1, 0x1
@@ -2439,13 +2765,13 @@
 
     move-object/from16 v13, p2
 
-    move-object/from16 v14, p4
+    move-object/from16 v7, p3
 
-    const/16 v16, 0x0
+    move-object/from16 v14, p4
 
     goto/16 :goto_2
 
-    .line 474
+    .line 638
     :cond_3
     move-object/from16 v12, p1
 
@@ -2453,20 +2779,20 @@
 
     goto :goto_1
 
-    .line 479
+    .line 643
     :cond_4
     invoke-virtual {v7}, Ljava/io/File;->getName()Ljava/lang/String;
 
     move-result-object v8
 
-    .line 480
+    .line 644
     const/16 v10, 0x2e
 
     invoke-virtual {v8, v10}, Ljava/lang/String;->lastIndexOf(I)I
 
     move-result v10
 
-    .line 481
+    .line 645
     if-gez v10, :cond_5
 
     move-object/from16 v12, p1
@@ -2475,7 +2801,7 @@
 
     goto :goto_1
 
-    .line 482
+    .line 646
     :cond_5
     add-int/lit8 v10, v10, 0x1
 
@@ -2499,7 +2825,7 @@
 
     goto :goto_1
 
-    .line 483
+    .line 647
     :cond_6
     invoke-virtual {v7}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
 
@@ -2513,17 +2839,15 @@
 
     if-nez v11, :cond_7
 
-    .line 471
+    .line 635
     :goto_1
-    move-object/from16 v10, p3
+    move-object/from16 v7, p3
 
     move-object/from16 v14, p4
 
-    const/16 v16, 0x0
-
     goto :goto_2
 
-    .line 485
+    .line 649
     :cond_7
     :try_start_0
     new-array v11, v2, [Ljava/lang/Class;
@@ -2540,111 +2864,109 @@
 
     move-result-object v11
 
-    .line 486
+    .line 650
     const-string v15, "fileName"
 
     invoke-static {v11, v15, v8}, Lio/github/cherwing/mixspacepp/HookReflect;->setObjectField(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)V
 
-    .line 487
+    .line 651
     const-string v15, "filePath"
-
-    const/16 v16, 0x0
 
     invoke-virtual {v7}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
 
-    move-result-object v2
+    move-result-object v9
 
-    invoke-static {v11, v15, v2}, Lio/github/cherwing/mixspacepp/HookReflect;->setObjectField(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)V
+    invoke-static {v11, v15, v9}, Lio/github/cherwing/mixspacepp/HookReflect;->setObjectField(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)V
 
-    .line 488
-    const-string v2, "fileSize"
+    .line 652
+    const-string v9, "fileSize"
 
     invoke-virtual {v7}, Ljava/io/File;->length()J
 
-    move-result-wide v17
+    move-result-wide v15
 
-    invoke-static/range {v17 .. v18}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+    invoke-static/range {v15 .. v16}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
 
     move-result-object v15
 
-    invoke-static {v11, v2, v15}, Lio/github/cherwing/mixspacepp/HookReflect;->setObjectField(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)V
+    invoke-static {v11, v9, v15}, Lio/github/cherwing/mixspacepp/HookReflect;->setObjectField(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)V
 
-    .line 489
-    const-string v2, "modifiedDate"
+    .line 653
+    const-string v9, "modifiedDate"
 
     invoke-virtual {v7}, Ljava/io/File;->lastModified()J
 
-    move-result-wide v17
+    move-result-wide v15
 
-    const-wide/16 v19, 0x3e8
+    const-wide/16 v17, 0x3e8
 
-    div-long v17, v17, v19
+    div-long v15, v15, v17
 
-    invoke-static/range {v17 .. v18}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
-
-    move-result-object v7
-
-    invoke-static {v11, v2, v7}, Lio/github/cherwing/mixspacepp/HookReflect;->setObjectField(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)V
-
-    .line 490
-    const-string v2, "isDirectory"
-
-    invoke-static/range {v16 .. v16}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+    invoke-static/range {v15 .. v16}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
 
     move-result-object v7
 
-    invoke-static {v11, v2, v7}, Lio/github/cherwing/mixspacepp/HookReflect;->setObjectField(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)V
+    invoke-static {v11, v9, v7}, Lio/github/cherwing/mixspacepp/HookReflect;->setObjectField(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)V
 
-    .line 491
-    const-string v2, "canRead"
+    .line 654
+    const-string v7, "isDirectory"
+
+    invoke-static {v2}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object v9
+
+    invoke-static {v11, v7, v9}, Lio/github/cherwing/mixspacepp/HookReflect;->setObjectField(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)V
+
+    .line 655
+    const-string v7, "canRead"
+
+    const/4 v9, 0x1
 
     invoke-static {v9}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
 
-    move-result-object v7
+    move-result-object v9
 
-    invoke-static {v11, v2, v7}, Lio/github/cherwing/mixspacepp/HookReflect;->setObjectField(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)V
+    invoke-static {v11, v7, v9}, Lio/github/cherwing/mixspacepp/HookReflect;->setObjectField(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)V
 
-    .line 492
-    const-string v2, "suffix"
+    .line 656
+    const-string v7, "suffix"
 
-    .line 493
+    .line 657
     invoke-virtual {v8, v10}, Ljava/lang/String;->substring(I)Ljava/lang/String;
 
-    move-result-object v7
+    move-result-object v8
 
-    invoke-virtual {v7}, Ljava/lang/String;->toLowerCase()Ljava/lang/String;
+    invoke-virtual {v8}, Ljava/lang/String;->toLowerCase()Ljava/lang/String;
 
-    move-result-object v7
+    move-result-object v8
 
-    .line 492
-    invoke-static {v11, v2, v7}, Lio/github/cherwing/mixspacepp/HookReflect;->setObjectField(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)V
+    .line 656
+    invoke-static {v11, v7, v8}, Lio/github/cherwing/mixspacepp/HookReflect;->setObjectField(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)V
 
-    .line 494
-    move-object/from16 v10, p3
+    .line 658
+    move-object/from16 v7, p3
 
-    invoke-interface {v10, v11}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    invoke-interface {v7, v11}, Ljava/util/List;->add(Ljava/lang/Object;)Z
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 495
+    .line 659
     add-int/lit8 v6, v6, 0x1
 
-    .line 499
+    .line 663
     nop
 
-    .line 471
+    .line 635
     :goto_2
     add-int/lit8 v5, v5, 0x1
 
-    const/4 v2, 0x0
-
     goto/16 :goto_0
 
-    .line 496
+    .line 660
     :catchall_0
     move-exception v0
 
-    .line 497
+    .line 661
     invoke-static {v0}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v0
@@ -2653,7 +2975,7 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "MiXspace: OS3 file-explorer aggregate skip "
+    const-string v2, "MiAppXSpace: OS3 file-explorer aggregate skip "
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2669,32 +2991,30 @@
 
     invoke-static {v0}, Lio/github/cherwing/mixspacepp/Hooks;->log(Ljava/lang/String;)V
 
-    .line 498
+    .line 662
     nop
 
-    .line 501
+    .line 665
     :cond_8
     :goto_3
     return v6
 
-    .line 467
+    .line 631
     :cond_9
-    const/16 v16, 0x0
-
     :goto_4
-    return v16
+    return v2
 .end method
 
 .method private static stage(Ljava/lang/String;Lio/github/cherwing/mixspacepp/FileExplorerHooks$Stage;)V
     .locals 3
 
-    .line 211
-    const-string v0, "MiXspace: OS3 file-explorer stage="
+    .line 343
+    const-string v0, "MiAppXSpace: OS3 file-explorer stage="
 
     :try_start_0
     invoke-interface {p1}, Lio/github/cherwing/mixspacepp/FileExplorerHooks$Stage;->run()V
 
-    .line 212
+    .line 344
     new-instance p1, Ljava/lang/StringBuilder;
 
     invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
@@ -2721,14 +3041,14 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 216
+    .line 348
     goto :goto_0
 
-    .line 213
+    .line 345
     :catchall_0
     move-exception p1
 
-    .line 214
+    .line 346
     invoke-static {p1}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v1
@@ -2761,10 +3081,10 @@
 
     invoke-static {p0}, Lio/github/cherwing/mixspacepp/Hooks;->log(Ljava/lang/String;)V
 
-    .line 215
+    .line 347
     invoke-static {p1}, Lio/github/cherwing/mixspacepp/Hooks;->log(Ljava/lang/Throwable;)V
 
-    .line 217
+    .line 349
     :goto_0
     return-void
 .end method
@@ -2772,10 +3092,10 @@
 .method private static storageDir(IZ)Ljava/io/File;
     .locals 6
 
-    .line 402
+    .line 566
     nop
 
-    .line 404
+    .line 568
     const/4 v0, 0x0
 
     :try_start_0
@@ -2787,26 +3107,26 @@
 
     move-result-object v1
 
-    .line 406
+    .line 570
     const-string v2, "getExternalStorageDirectory"
+
+    const/4 v3, 0x1
+
+    new-array v3, v3, [Ljava/lang/Object;
 
     invoke-static {p0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
-    move-result-object v3
-
-    const/4 v4, 0x1
-
-    new-array v4, v4, [Ljava/lang/Object;
+    move-result-object v4
 
     const/4 v5, 0x0
 
-    aput-object v3, v4, v5
+    aput-object v4, v3, v5
 
-    invoke-static {v1, v2, v4}, Lio/github/cherwing/mixspacepp/HookReflect;->callStaticMethod(Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-static {v1, v2, v3}, Lio/github/cherwing/mixspacepp/HookReflect;->callStaticMethod(Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v1
 
-    .line 407
+    .line 571
     instance-of v2, v1, Ljava/io/File;
 
     if-eqz v2, :cond_0
@@ -2820,7 +3140,7 @@
     :cond_0
     move-object v1, v0
 
-    .line 408
+    .line 572
     :goto_0
     goto :goto_1
 
@@ -2829,7 +3149,7 @@
 
     move-object v1, v0
 
-    .line 409
+    .line 573
     :goto_1
     if-eqz v1, :cond_1
 
@@ -2862,20 +3182,20 @@
 
     invoke-direct {v1, v2}, Ljava/io/File;-><init>(Ljava/lang/String;)V
 
-    .line 410
+    .line 574
     :cond_2
     invoke-virtual {v1}, Ljava/io/File;->exists()Z
 
     move-result v2
 
-    const-string v3, "MiXspace: OS3 file-explorer space user="
+    const-string v3, "MiAppXSpace: OS3 file-explorer space user="
 
     if-nez v2, :cond_3
 
-    .line 411
+    .line 575
     nop
 
-    .line 412
+    .line 576
     invoke-virtual {v1}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
 
     move-result-object p1
@@ -2906,13 +3226,13 @@
 
     move-result-object p0
 
-    .line 411
+    .line 575
     invoke-static {p0}, Lio/github/cherwing/mixspacepp/Hooks;->log(Ljava/lang/String;)V
 
-    .line 413
+    .line 577
     return-object v0
 
-    .line 415
+    .line 579
     :cond_3
     invoke-virtual {v1}, Ljava/io/File;->canRead()Z
 
@@ -2920,10 +3240,10 @@
 
     if-nez v2, :cond_4
 
-    .line 416
+    .line 580
     nop
 
-    .line 417
+    .line 581
     invoke-virtual {v1}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
 
     move-result-object v2
@@ -2954,15 +3274,15 @@
 
     move-result-object p0
 
-    .line 416
+    .line 580
     invoke-static {p0}, Lio/github/cherwing/mixspacepp/Hooks;->log(Ljava/lang/String;)V
 
-    .line 418
+    .line 582
     if-eqz p1, :cond_4
 
     return-object v0
 
-    .line 420
+    .line 584
     :cond_4
     return-object v1
 .end method

@@ -7,7 +7,7 @@
 
 
 # instance fields
-.field public final synthetic f$0:Landroid/app/Activity;
+.field public final synthetic f$0:Z
 
 .field public final synthetic f$1:Landroid/content/Context;
 
@@ -21,13 +21,12 @@
 
 
 # direct methods
-.method public synthetic constructor <init>(Landroid/app/Activity;Landroid/content/Context;Ljava/lang/String;ILjava/lang/CharSequence;Ljava/lang/Object;)V
+.method public synthetic constructor <init>(ZLandroid/content/Context;Ljava/lang/String;ILjava/lang/CharSequence;Ljava/lang/Object;)V
     .locals 0
 
-    .line 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, Lio/github/cherwing/mixspacepp/Os3SecurityUi$$ExternalSyntheticLambda3;->f$0:Landroid/app/Activity;
+    iput-boolean p1, p0, Lio/github/cherwing/mixspacepp/Os3SecurityUi$$ExternalSyntheticLambda3;->f$0:Z
 
     iput-object p2, p0, Lio/github/cherwing/mixspacepp/Os3SecurityUi$$ExternalSyntheticLambda3;->f$1:Landroid/content/Context;
 
@@ -47,8 +46,7 @@
 .method public final run(Ljava/lang/Object;)Z
     .locals 7
 
-    .line 0
-    iget-object v0, p0, Lio/github/cherwing/mixspacepp/Os3SecurityUi$$ExternalSyntheticLambda3;->f$0:Landroid/app/Activity;
+    iget-boolean v0, p0, Lio/github/cherwing/mixspacepp/Os3SecurityUi$$ExternalSyntheticLambda3;->f$0:Z
 
     iget-object v1, p0, Lio/github/cherwing/mixspacepp/Os3SecurityUi$$ExternalSyntheticLambda3;->f$1:Landroid/content/Context;
 
@@ -62,7 +60,7 @@
 
     move-object v6, p1
 
-    invoke-static/range {v0 .. v6}, Lio/github/cherwing/mixspacepp/Os3SecurityUi;->lambda$refresh$3(Landroid/app/Activity;Landroid/content/Context;Ljava/lang/String;ILjava/lang/CharSequence;Ljava/lang/Object;Ljava/lang/Object;)Z
+    invoke-static/range {v0 .. v6}, Lio/github/cherwing/mixspacepp/Os3SecurityUi;->lambda$refresh$9(ZLandroid/content/Context;Ljava/lang/String;ILjava/lang/CharSequence;Ljava/lang/Object;Ljava/lang/Object;)Z
 
     move-result p1
 

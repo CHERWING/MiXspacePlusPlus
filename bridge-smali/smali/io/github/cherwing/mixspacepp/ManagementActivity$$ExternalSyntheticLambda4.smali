@@ -42,7 +42,7 @@
 
     iget v2, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda4;->f$2:I
 
-    invoke-static {v0, v1, v2, p1}, Lio/github/cherwing/mixspacepp/ManagementActivity;->$r8$lambda$xweYa3TF23755bR9CcHOa2Mpm48(Lio/github/cherwing/mixspacepp/ManagementActivity;Ljava/lang/String;ILandroid/view/View;)V
+    invoke-static {v0, v1, v2, p1}, Lio/github/cherwing/mixspacepp/ManagementActivity;->$r8$lambda$w0n_MAlEMlhVxTPGwIiy7cF4iVU(Lio/github/cherwing/mixspacepp/ManagementActivity;Ljava/lang/String;ILandroid/view/View;)V
 
     return-void
 .end method

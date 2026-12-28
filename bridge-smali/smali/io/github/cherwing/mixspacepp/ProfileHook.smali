@@ -362,7 +362,7 @@
 
     const/16 v2, 0x25
 
-    if-lt v7, v2, :skip_prepare_os3
+    goto :skip_prepare_os3
 
     invoke-static {v0, v1}, Lio/github/cherwing/mixspacepp/JavaBindings;->prepare(Landroid/content/pm/ApplicationInfo;Ljava/lang/ClassLoader;)V
 
@@ -396,6 +396,10 @@
     if-nez v0, :cond_fileexplorer
 
     invoke-static {p1}, Lio/github/cherwing/mixspacepp/ClientHook;->install(Lio/github/cherwing/mixspacepp/PackageContext;)V
+
+    iget-object v0, p1, Lio/github/cherwing/mixspacepp/PackageContext;->packageName:Ljava/lang/String;
+
+    invoke-static {v0}, Lio/github/cherwing/mixspacepp/BadgePatch;->install(Ljava/lang/String;)V
 
     goto :goto_client_done
 
@@ -482,7 +486,7 @@
 
     if-lt v7, v2, :os3_security_ui
 
-    invoke-static {v0}, Lio/github/cherwing/mixspacepp/SecurityUi;->install(Ljava/lang/ClassLoader;)V
+    invoke-static {v0}, Lio/github/cherwing/mixspacepp/Os4SecurityUi;->install(Ljava/lang/ClassLoader;)V
 
     goto :security_ui_done
 

@@ -24,6 +24,7 @@ import android.widget.ListView;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
+import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
 import java.io.ByteArrayOutputStream;
@@ -365,7 +366,7 @@ public final class ManagementActivity extends Activity {
             }
         }
         LinearLayout clonesCard = card("已有分身");
-        EditText cloneSearch = new EditText(this);
+        EditText cloneSearch = new EditText(ctx());
         cloneSearch.setHint("搜索分身");
         cloneSearch.setSingleLine(true);
         cloneSearch.setText(cloneQuery);
@@ -450,8 +451,434 @@ public final class ManagementActivity extends Activity {
         actionButton(clonesCard, "备份保存路径：" + backupDir())
                 .setOnClickListener(v -> backupDirDialog());
         actionButton(clonesCard, "刷新").setOnClickListener(v -> refresh());
+        badgeCard();
         text(content, "MiXspace++ · 开源项目", 12, muted, false).setGravity(Gravity.CENTER);
     }
+
+    /**
+     * Badge settings card. The launcher's native badge is drawn by
+     * MiuiHome's Dart layer and only recognises the stock 999 space, so
+     * the module cannot restyle it; these settings drive the icon the
+     * module synthesizes for "添加到桌面" shortcuts instead.
+     */
+    private void badgeCard() {
+        android.content.SharedPreferences prefs =
+                getSharedPreferences(ShortcutActivity.PREFS, 0);
+        LinearLayout badge = card("角标设置");
+        text(badge, "桌面原生角标由桌面（Dart 层）绘制，模块改不了它的样式；"
+                + "这里自定义的是「添加到桌面」合成的快捷方式图标角标，改完重新添加快捷方式生效。",
+                13, muted, false);
+        // Live preview
+        LinearLayout previewRow = new LinearLayout(this);
+        previewRow.setOrientation(LinearLayout.HORIZONTAL);
+        previewRow.setGravity(Gravity.CENTER_VERTICAL);
+        previewRow.setPadding(dp(4), dp(10), dp(4), dp(10));
+        ImageView preview = new ImageView(this);
+        try {
+            preview.setImageBitmap(ShortcutActivity.composeIcon(ctx(),
+                    getPackageManager().getApplicationIcon(getPackageName()), 998));
+        } catch (Exception ignored) { }
+        previewRow.addView(preview, new LinearLayout.LayoutParams(dp(64), dp(64)));
+        TextView previewText = new TextView(this);
+        previewText.setText("实时预览（分身 3 示例）");
+        previewText.setTextSize(13);
+        previewText.setTextColor(muted);
+        LinearLayout.LayoutParams ptParams = new LinearLayout.LayoutParams(0, -2, 1f);
+        ptParams.leftMargin = dp(14);
+        previewRow.addView(previewText, ptParams);
+        badge.addView(previewRow);
+        // Enable switch
+        LinearLayout switchRow = new LinearLayout(this);
+        switchRow.setOrientation(LinearLayout.HORIZONTAL);
+        switchRow.setGravity(Gravity.CENTER_VERTICAL);
+        switchRow.setPadding(dp(4), dp(6), dp(4), dp(6));
+        TextView switchTitle = new TextView(this);
+        switchTitle.setText("显示角标");
+        switchTitle.setTextSize(16);
+        switchTitle.setTextColor(ink);
+        switchRow.addView(switchTitle, new LinearLayout.LayoutParams(0, -2, 1f));
+        Switch toggle = new Switch(this);
+        toggle.setChecked(ShortcutActivity.badgeEnabled(this));
+        toggle.setOnCheckedChangeListener((button, checked) -> {
+            prefs.edit().putBoolean(ShortcutActivity.KEY_BADGE_ENABLED, checked).apply();
+            render();
+        });
+        switchRow.addView(toggle);
+        badge.addView(switchRow);
+        badgeOptionRow(badge, "颜色", ShortcutActivity.COLORS,
+                ShortcutActivity.badgeColor(this), ShortcutActivity.KEY_BADGE_COLOR, true);
+        badgeOptionRow(badge, "形状", ShortcutActivity.SHAPES,
+                ShortcutActivity.badgeShape(this), ShortcutActivity.KEY_BADGE_SHAPE, false);
+        badgeOptionRow(badge, "内容", ShortcutActivity.CONTENTS,
+                ShortcutActivity.badgeContent(this), ShortcutActivity.KEY_BADGE_CONTENT, false);
+        String badgeContent = ShortcutActivity.badgeContent(this);
+        if ("custom".equals(badgeContent) || "template".equals(badgeContent)) {
+            boolean template = "template".equals(badgeContent);
+            LinearLayout textRow = new LinearLayout(this);
+            textRow.setOrientation(LinearLayout.HORIZONTAL);
+            textRow.setGravity(Gravity.CENTER_VERTICAL);
+            textRow.setPadding(dp(4), dp(6), dp(4), dp(6));
+            // EditText must use the real host activity: in embedded mode
+            // `this` was never created, its window token is invalid and
+            // tapping the field (IME/selection popup) crashes the app.
+            EditText input = new EditText(ctx());
+            input.setHint(template ? "模板，如 m{n}（{n}=序号）" : "自定义文字（1-2 字）");
+            String saved = ShortcutActivity.badgeText(this);
+            input.setText(template && saved.isEmpty() ? "m{n}" : saved);
+            input.setSingleLine(true);
+            input.setTextColor(ink);
+            input.setHintTextColor(muted);
+            textRow.addView(input, new LinearLayout.LayoutParams(0, -2, 1f));
+            Button save = new Button(ctx());
+            save.setText("保存");
+            save.setOnClickListener(v -> {
+                String v2 = input.getText().toString().trim();
+                int max = template ? 6 : 2;
+                if (v2.length() > max) v2 = v2.substring(0, max);
+                prefs.edit().putString(ShortcutActivity.KEY_BADGE_TEXT, v2).apply();
+                input.setText(v2);
+                input.setSelection(v2.length());
+                // Refresh preview in place; a full render() here tears
+                // down the focused EditText/IME and crashes on next tap.
+                try {
+                    preview.setImageBitmap(ShortcutActivity.composeIcon(ctx(),
+                            getPackageManager().getApplicationIcon(getPackageName()), 998));
+                } catch (Exception ignored) { }
+                Toast.makeText(ctx(), "角标文字已保存，重新添加快捷方式生效",
+                        Toast.LENGTH_SHORT).show();
+            });
+            textRow.addView(save);
+            badge.addView(textRow);
+            if (template) text(badge, "{n} 会替换成该分身序号，如 m{n} 显示 m3 / m4",
+                    12, muted, false);
+        }
+        badgeOptionRow(badge, "位置", ShortcutActivity.POSITIONS,
+                ShortcutActivity.badgePos(this), ShortcutActivity.KEY_BADGE_POS, false);
+        // Hide original clone icons on the desktop; clones stay launchable
+        // through the badge shortcuts. State is mirrored to
+        // /data/system/miapp_xspace/ui.properties for system_server.
+        LinearLayout hideRow = new LinearLayout(this);
+        hideRow.setOrientation(LinearLayout.HORIZONTAL);
+        hideRow.setGravity(Gravity.CENTER_VERTICAL);
+        hideRow.setPadding(dp(4), dp(6), dp(4), dp(6));
+        LinearLayout hideTexts = new LinearLayout(this);
+        hideTexts.setOrientation(LinearLayout.VERTICAL);
+        TextView hideTitle = new TextView(this);
+        hideTitle.setText("隐藏桌面原分身图标");
+        hideTitle.setTextSize(16);
+        hideTitle.setTextColor(ink);
+        hideTexts.addView(hideTitle);
+        TextView hideSub = new TextView(this);
+        hideSub.setText("原图标从桌面消失（分身保留），只留带角标快捷方式；关掉恢复");
+        hideSub.setTextSize(12);
+        hideSub.setTextColor(muted);
+        hideTexts.addView(hideSub);
+        hideRow.addView(hideTexts, new LinearLayout.LayoutParams(0, -2, 1f));
+        Switch hideToggle = new Switch(this);
+        hideToggle.setChecked(prefs.getBoolean(KEY_HIDE_ORIGINAL, false));
+        hideToggle.setOnCheckedChangeListener((button, checked) -> {
+            setHideOriginal(checked);
+            Toast.makeText(ctx(), checked
+                    ? "已隐藏桌面原分身图标，桌面刷新中"
+                    : "已恢复桌面原分身图标，桌面刷新中", Toast.LENGTH_SHORT).show();
+        });
+        hideRow.addView(hideToggle);
+        badge.addView(hideRow);
+        text(badge, "把全部已有分身按当前角标设置批量生成带角标图标，"
+                + "生成后自动隐藏桌面原分身图标完成替换（不用删，删原图标会卸载分身）。",
+                13, muted, false);
+        actionButton(badge, "批量替换现有图标").setOnClickListener(v -> batchReplaceIcons());
+    }
+
+    private static final String KEY_HIDE_ORIGINAL = "hide_original_icons";
+
+    /** Persist hide state (global + per-clone list) where system_server reads it. */
+    private void writeUiProps() {
+        android.content.SharedPreferences prefs =
+                getSharedPreferences(ShortcutActivity.PREFS, 0);
+        boolean hide = prefs.getBoolean(KEY_HIDE_ORIGINAL, false);
+        String ones = prefs.getString("hide_icons", "");
+        su("mkdir -p /data/system/miapp_xspace"
+                + " && printf 'hide_original_icons=" + (hide ? "1" : "0")
+                + "\\nhide_icons=" + ones + "\\n'"
+                + " > /data/system/miapp_xspace/ui.properties"
+                + " && chmod 644 /data/system/miapp_xspace/ui.properties"
+                + " && am force-stop com.miui.home", (out, code) -> { });
+    }
+
+    private void setHideOriginal(boolean hide) {
+        getSharedPreferences(ShortcutActivity.PREFS, 0).edit()
+                .putBoolean(KEY_HIDE_ORIGINAL, hide).apply();
+        writeUiProps();
+    }
+
+    private boolean isHiddenOne(String pkg, int slot) {
+        String ones = getSharedPreferences(ShortcutActivity.PREFS, 0)
+                .getString("hide_icons", "");
+        for (String item : ones.split(","))
+            if ((pkg + "@" + slot).equals(item.trim())) return true;
+        return false;
+    }
+
+    private void setHideOne(String pkg, int slot, boolean hide) {
+        android.content.SharedPreferences prefs =
+                getSharedPreferences(ShortcutActivity.PREFS, 0);
+        java.util.LinkedHashSet<String> ones = new java.util.LinkedHashSet<>();
+        for (String item : prefs.getString("hide_icons", "").split(","))
+            if (!item.trim().isEmpty()) ones.add(item.trim());
+        if (hide) ones.add(pkg + "@" + slot); else ones.remove(pkg + "@" + slot);
+        prefs.edit().putString("hide_icons", String.join(",", ones)).apply();
+        writeUiProps();
+    }
+
+    /** Replace this clone's desktop icon: badged shortcut + hide original. */
+    private void replaceOneIcon(String pkg, int slot) {
+        if (!shortcutPermAllowed()) {
+            Toast.makeText(ctx(), "需要先允许「桌面快捷方式」权限，授权后自动继续",
+                    Toast.LENGTH_LONG).show();
+            openShortcutPermSettings();
+            new Thread(() -> {
+                for (int i = 0; i < 45; i++) {
+                    try { Thread.sleep(2000); } catch (InterruptedException e) { return; }
+                    if (shortcutPermAllowed()) {
+                        main.post(() -> replaceOneInternal(pkg, slot));
+                        return;
+                    }
+                }
+            }).start();
+            return;
+        }
+        replaceOneInternal(pkg, slot);
+    }
+
+    private void replaceOneInternal(String pkg, int slot) {
+        if (pinShortcut(pkg, slot)) {
+            setHideOne(pkg, slot, true);
+            Toast.makeText(ctx(), "已替换：带角标图标已生成，原图标已隐藏",
+                    Toast.LENGTH_LONG).show();
+        } else {
+            Toast.makeText(ctx(), "替换失败：桌面不支持或图标生成失败",
+                    Toast.LENGTH_LONG).show();
+        }
+    }
+
+    /** All existing clones as [pkg, slot] pairs, slot 999 down to 991. */
+    private java.util.List<Object[]> allClones() {
+        java.util.List<Object[]> clones = new ArrayList<>();
+        for (int slot = 999; slot >= 991; slot--) {
+            java.util.List<String> pkgs = new ArrayList<>(
+                    slotApps.getOrDefault(slot, Collections.emptySet()));
+            Collections.sort(pkgs, (a, b) -> label(a).compareTo(label(b)));
+            for (String pkg : pkgs) clones.add(new Object[]{pkg, slot});
+        }
+        return clones;
+    }
+
+    private void batchReplaceIcons() {
+        java.util.List<Object[]> clones = allClones();
+        if (clones.isEmpty()) {
+            Toast.makeText(ctx(), "暂无已有分身，先刷新或创建分身", Toast.LENGTH_LONG).show();
+            return;
+        }
+        new AlertDialog.Builder(ctx())
+                .setTitle("批量替换现有图标")
+                .setMessage("将为全部 " + clones.size() + " 个已有分身按当前角标设置"
+                        + "生成带角标图标（同名快捷方式会更新，不重复创建）。\n\n"
+                        + "生成完成后会自动打开「隐藏桌面原分身图标」，"
+                        + "原图标从桌面消失（分身保留，不要手动删原图标，会卸载分身）。")
+                .setPositiveButton("开始", (d, w) -> batchReplaceWithPerm(clones))
+                .setNegativeButton("取消", null)
+                .show();
+    }
+
+    private void batchReplaceWithPerm(java.util.List<Object[]> clones) {
+        if (!shortcutPermAllowed()) {
+            Toast.makeText(ctx(), "需要先允许「桌面快捷方式」权限，授权后自动继续",
+                    Toast.LENGTH_LONG).show();
+            openShortcutPermSettings();
+            new Thread(() -> {
+                for (int i = 0; i < 45; i++) {
+                    try { Thread.sleep(2000); } catch (InterruptedException e) { return; }
+                    if (shortcutPermAllowed()) {
+                        main.post(() -> batchReplaceInternal(clones));
+                        return;
+                    }
+                }
+            }).start();
+            return;
+        }
+        batchReplaceInternal(clones);
+    }
+
+    private void batchReplaceInternal(java.util.List<Object[]> clones) {
+        LinearLayout box = column();
+        box.setPadding(dp(24), dp(20), dp(24), dp(20));
+        box.setBackground(panel(surface));
+        android.widget.ProgressBar bar = new android.widget.ProgressBar(ctx());
+        box.addView(bar, new LinearLayout.LayoutParams(-2, -2));
+        TextView tip = text(box, "正在生成带角标图标…", 15, ink, false);
+        tip.setPadding(0, dp(12), 0, 0);
+        AlertDialog progress = new AlertDialog.Builder(ctx()).setView(box).create();
+        progress.setCancelable(false);
+        progress.setCanceledOnTouchOutside(false);
+        if (progress.getWindow() != null)
+            progress.getWindow().setBackgroundDrawable(
+                    new android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT));
+        progress.show();
+        new Thread(() -> {
+            int ok = 0, fail = 0;
+            for (int i = 0; i < clones.size(); i++) {
+                String pkg = (String) clones.get(i)[0];
+                int slot = (Integer) clones.get(i)[1];
+                final int index = i + 1;
+                main.post(() -> tip.setText("正在生成带角标图标：第 " + index + " / "
+                        + clones.size() + " 个\n" + label(pkg) + " · "
+                        + CloneSlots.description(slot)));
+                // ShortcutManager calls must run on the main thread.
+                final boolean[] result = new boolean[1];
+                final java.util.concurrent.CountDownLatch latch =
+                        new java.util.concurrent.CountDownLatch(1);
+                main.post(() -> {
+                    result[0] = pinShortcut(pkg, slot);
+                    latch.countDown();
+                });
+                try { latch.await(); } catch (InterruptedException e) { break; }
+                if (result[0]) ok++; else fail++;
+                try { Thread.sleep(700); } catch (InterruptedException e) { break; }
+            }
+            final int doneOk = ok, doneFail = fail;
+            main.post(() -> {
+                progress.dismiss();
+                setHideOriginal(true);
+                render();
+                new AlertDialog.Builder(ctx())
+                        .setTitle("批量替换完成")
+                        .setMessage("已生成 " + doneOk + " 个带角标图标"
+                                + (doneFail > 0 ? "，" + doneFail + " 个失败" : "")
+                                + "。\n\n已自动隐藏桌面原分身图标，桌面刷新后"
+                                + "只保留带角标图标；想恢复在角标设置里关掉开关。")
+                        .setPositiveButton("知道了", null)
+                        .show();
+            });
+        }).start();
+    }
+
+    /** Create or update the pinned shortcut for one clone; same id updates in place. */
+    private boolean pinShortcut(String pkg, int slot) {
+        try {
+            android.content.pm.ShortcutManager sm =
+                    ctx().getSystemService(android.content.pm.ShortcutManager.class);
+            if (sm == null || !sm.isRequestPinShortcutSupported()) return false;
+            android.content.Intent intent = new android.content.Intent(ctx(), ShortcutActivity.class)
+                    .setAction(android.content.Intent.ACTION_VIEW)
+                    .putExtra("pkg", pkg).putExtra("slot", slot);
+            android.graphics.drawable.Drawable icon =
+                    getPackageManager().getApplicationIcon(pkg);
+            android.graphics.Bitmap bmp = ShortcutActivity.composeIcon(ctx(), icon, slot);
+            String id = pkg + "-" + slot;
+            android.content.pm.ShortcutInfo info =
+                    new android.content.pm.ShortcutInfo.Builder(ctx(), id)
+                            .setShortLabel(label(pkg) + CloneSlots.description(slot).replace("分身 ", ""))
+                            .setIcon(android.graphics.drawable.Icon.createWithBitmap(bmp))
+                            .setIntent(intent).build();
+            boolean pinned = false;
+            for (android.content.pm.ShortcutInfo existing : sm.getPinnedShortcuts())
+                if (id.equals(existing.getId())) { pinned = true; break; }
+            if (pinned) return sm.updateShortcuts(Collections.singletonList(info));
+            return sm.requestPinShortcut(info, null);
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    private void badgeOptionRow(LinearLayout parent, String title, String[][] options,
+                                String current, String key, boolean colorChips) {
+        TextView label = new TextView(this);
+        label.setText(title);
+        label.setTextSize(13);
+        label.setTextColor(muted);
+        label.setPadding(dp(4), dp(10), dp(4), dp(4));
+        parent.addView(label);
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setPadding(dp(4), dp(2), dp(4), dp(6));
+        for (String[] option : options) {
+            final String value = option[0];
+            TextView chip = new TextView(this);
+            chip.setText(option[1]);
+            chip.setTextSize(14);
+            chip.setGravity(Gravity.CENTER);
+            chip.setPadding(dp(14), dp(7), dp(14), dp(7));
+            boolean selected = value.equals(current);
+            GradientDrawable bg = new GradientDrawable();
+            bg.setCornerRadius(dp(16));
+            if (colorChips) {
+                bg.setColor(Color.parseColor(option[2]));
+                chip.setTextColor(Color.WHITE);
+                if (selected) { bg.setStroke(dp(3), ink); chip.setTypeface(Typeface.DEFAULT, Typeface.BOLD); }
+            } else {
+                bg.setColor(selected ? accent : surface);
+                if (!selected) bg.setStroke(dp(1), border);
+                chip.setTextColor(selected ? Color.WHITE : ink);
+            }
+            chip.setBackground(bg);
+            chip.setOnClickListener(v -> {
+                getSharedPreferences(ShortcutActivity.PREFS, 0).edit()
+                        .putString(key, value).apply();
+                render();
+            });
+            LinearLayout.LayoutParams params =
+                    new LinearLayout.LayoutParams(-2, -2);
+            params.rightMargin = dp(8);
+            row.addView(chip, params);
+        }
+        parent.addView(row);
+    }
+
+    // ---- MIUIX card-dialog menu rows (shared by clone/slot menus) ----
+
+    private void dialogDivider(LinearLayout box) {
+        View divider = new View(this);
+        divider.setBackgroundColor(border);
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, dp(1));
+        params.leftMargin = dp(4);
+        params.rightMargin = dp(4);
+        box.addView(divider, params);
+    }
+
+    private void dialogMenuRow(LinearLayout box, String title, String subtitle,
+                               int titleColor, View.OnClickListener click) {
+        LinearLayout row = column();
+        row.setPadding(dp(4), dp(11), dp(4), dp(11));
+        TextView name = new TextView(this);
+        name.setText(title);
+        name.setTextSize(16);
+        name.setTextColor(titleColor);
+        row.addView(name);
+        if (subtitle != null && !subtitle.isEmpty()) {
+            TextView sub = new TextView(this);
+            sub.setText(subtitle);
+            sub.setTextSize(12);
+            sub.setTextColor(muted);
+            sub.setPadding(0, dp(2), 0, 0);
+            row.addView(sub);
+        }
+        row.setOnClickListener(click);
+        box.addView(row, new LinearLayout.LayoutParams(-1, -2));
+    }
+
+    private void dialogCancelRow(LinearLayout box, AlertDialog dialog) {
+        dialogDivider(box);
+        TextView cancel = new TextView(this);
+        cancel.setText("取消");
+        cancel.setTextSize(15);
+        cancel.setTextColor(muted);
+        cancel.setGravity(Gravity.CENTER);
+        cancel.setPadding(dp(4), dp(13), dp(4), dp(10));
+        cancel.setOnClickListener(v -> dialog.dismiss());
+        box.addView(cancel, new LinearLayout.LayoutParams(-1, -2));
+    }
+
 
     private void pickApp(int slot) {
         PackageManager pm = getPackageManager();
@@ -535,7 +962,7 @@ public final class ManagementActivity extends Activity {
             dialog.getWindow().setBackgroundDrawable(
                     new android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT));
         TextView cancel = text(box, "取消", 15, muted, false);
-        cancel.setGravity(Gravity.END);
+        cancel.setGravity(Gravity.CENTER);
         cancel.setPadding(dp(4), dp(12), dp(4), dp(8));
         cancel.setOnClickListener(v -> dialog.dismiss());
         search.addTextChangedListener(new TextWatcher() {
@@ -575,29 +1002,51 @@ public final class ManagementActivity extends Activity {
     }
 
     private void cloneActions(String pkg, int slot) {
-        String[] items = slot == 999
-                ? new String[]{"启动", "改名", "备份数据", "恢复数据", "清除数据", "冻结", "解冻", "添加到桌面"}
-                : new String[]{"启动", "改名", "备份数据", "恢复数据", "清除数据", "冻结", "解冻", "添加到桌面", "删除分身"};
+        boolean hidden = isHiddenOne(pkg, slot);
+        String[] hideItem = hidden
+                ? new String[]{"取消隐藏原图标", "恢复桌面原分身图标"}
+                : new String[]{"隐藏原图标", "原图标从桌面消失，分身保留"};
+        String[][] items = slot == 999
+                ? new String[][]{{"启动", "打开这个分身"}, {"改名", "桌面显示名称"},
+                        {"备份数据", "打包分身数据，可加密"}, {"恢复数据", "从备份覆盖当前数据"},
+                        {"清除数据", "保留分身，账号需重新登录"}, {"冻结", "禁用并强停这个分身"},
+                        {"解冻", "恢复可用"}, {"添加到桌面", "合成带角标的快捷方式图标"},
+                        hideItem, {"替换图标", "生成带角标图标并隐藏原图标"}}
+                : new String[][]{{"启动", "打开这个分身"}, {"改名", "桌面显示名称"},
+                        {"备份数据", "打包分身数据，可加密"}, {"恢复数据", "从备份覆盖当前数据"},
+                        {"清除数据", "保留分身，账号需重新登录"}, {"冻结", "禁用并强停这个分身"},
+                        {"解冻", "恢复可用"}, {"添加到桌面", "合成带角标的快捷方式图标"},
+                        hideItem, {"替换图标", "生成带角标图标并隐藏原图标"},
+                        {"删除分身", "清除该分身全部数据"}};
         LinearLayout box = dialogBox(label(pkg) + " · " + CloneSlots.description(slot),
                 pkg + " · 用户ID " + slot);
         AlertDialog dialog = cardDialog(box);
         for (int i = 0; i < items.length; i++) {
             final int which = i;
-            actionButton(box, items[i]).setOnClickListener(v -> {
+            if (i > 0) dialogDivider(box);
+            boolean danger = which == items.length - 1 && slot != 999;
+            dialogMenuRow(box, items[i][0], items[i][1],
+                    danger ? Color.rgb(190, 65, 55) : ink, v -> {
                 dialog.dismiss();
-                    if (which == 0) operate(CLI + " start " + pkg + " " + slot, "正在启动…");
-                    else if (which == 1) renameDialog(pkg, slot);
-                    else if (which == 2) backupData(pkg, slot);
-                    else if (which == 3) restorePicker(pkg, slot);
-                    else if (which == 4) confirmClear(pkg, slot);
-                    else if (which == 5) operate("pm disable --user " + slot + " " + pkg
-                            + "; am force-stop --user " + slot + " " + pkg + "; echo frozen", "正在冻结…");
-                    else if (which == 6) operate("pm enable --user " + slot + " " + pkg + "; echo unfrozen", "正在解冻…");
-                    else if (which == 7) addShortcut(pkg, slot);
-                    else confirmDelete(pkg, slot);
+                if (which == 0) operate(CLI + " start " + pkg + " " + slot, "正在启动…");
+                else if (which == 1) renameDialog(pkg, slot);
+                else if (which == 2) backupData(pkg, slot);
+                else if (which == 3) restorePicker(pkg, slot);
+                else if (which == 4) confirmClear(pkg, slot);
+                else if (which == 5) operate("pm disable --user " + slot + " " + pkg
+                        + "; am force-stop --user " + slot + " " + pkg + "; echo frozen", "正在冻结…");
+                else if (which == 6) operate("pm enable --user " + slot + " " + pkg + "; echo unfrozen", "正在解冻…");
+                else if (which == 7) addShortcut(pkg, slot);
+                else if (which == 8) {
+                    setHideOne(pkg, slot, !hidden);
+                    Toast.makeText(ctx(), hidden ? "已恢复原图标，桌面刷新中"
+                            : "已隐藏原图标，桌面刷新中", Toast.LENGTH_SHORT).show();
+                }
+                else if (which == 9) replaceOneIcon(pkg, slot);
+                else confirmDelete(pkg, slot);
             });
         }
-        actionButton(box, "取消").setOnClickListener(v -> dialog.dismiss());
+        dialogCancelRow(box, dialog);
         dialog.show();
     }
 
@@ -776,16 +1225,19 @@ public final class ManagementActivity extends Activity {
         LinearLayout box = dialogBox(CloneSlots.description(slot) + "（用户ID " + slot + "）",
                 "当前空间名：" + current);
         AlertDialog dialog = cardDialog(box);
-        actionButton(box, "修改空间名称").setOnClickListener(v -> {
+        dialogMenuRow(box, "修改空间名称", "LSPosed 标签、系统多用户等处同步显示", ink, v -> {
             dialog.dismiss();
             renameSpaceDialog(slot);
         });
-        if (slot != 999)
-            actionButton(box, "删除整个槽位").setOnClickListener(v -> {
+        if (slot != 999) {
+            dialogDivider(box);
+            dialogMenuRow(box, "删除整个槽位", "该槽位全部应用分身和数据都会被清除",
+                    Color.rgb(190, 65, 55), v -> {
                 dialog.dismiss();
                 confirmRemoveSpace(slot);
             });
-        actionButton(box, "取消").setOnClickListener(v -> dialog.dismiss());
+        }
+        dialogCancelRow(box, dialog);
         dialog.show();
     }
 
@@ -812,7 +1264,7 @@ public final class ManagementActivity extends Activity {
         ip.bottomMargin = dp(6);
         box.addView(input, ip);
         AlertDialog dialog = cardDialog(box);
-        actionButton(box, "保存").setOnClickListener(v -> {
+        dialogMenuRow(box, "保存", null, accent, v -> {
             String name = input.getText().toString().trim().replace("'", "");
             if (name.isEmpty()) return;
             dialog.dismiss();
@@ -820,7 +1272,7 @@ public final class ManagementActivity extends Activity {
                     + "; cmd user list | grep 'UserInfo{" + slot + ":'",
                     "正在修改空间名称…");
         });
-        actionButton(box, "取消").setOnClickListener(v -> dialog.dismiss());
+        dialogCancelRow(box, dialog);
         dialog.show();
     }
 
@@ -847,34 +1299,63 @@ public final class ManagementActivity extends Activity {
     }
 
 
-    private void addShortcut(String pkg, int slot) {
+    /** MIUI "桌面快捷方式" AppOp (10017); unknown/non-MIUI counts as allowed. */
+    private boolean shortcutPermAllowed() {
         try {
-            android.content.pm.ShortcutManager sm =
-                    ctx().getSystemService(android.content.pm.ShortcutManager.class);
-            if (sm == null || !sm.isRequestPinShortcutSupported()) {
-                Toast.makeText(ctx(), "桌面不支持添加快捷方式", Toast.LENGTH_LONG).show();
-                return;
-            }
-            android.content.Intent intent = new android.content.Intent(ctx(), ShortcutActivity.class)
-                    .setAction(android.content.Intent.ACTION_VIEW)
-                    .putExtra("pkg", pkg).putExtra("slot", slot);
-            android.graphics.drawable.Drawable icon =
-                    getPackageManager().getApplicationIcon(pkg);
-            android.graphics.Bitmap bmp = android.graphics.Bitmap.createBitmap(
-                    192, 192, android.graphics.Bitmap.Config.ARGB_8888);
-            android.graphics.Canvas canvas = new android.graphics.Canvas(bmp);
-            icon.setBounds(0, 0, 192, 192);
-            icon.draw(canvas);
-            android.content.pm.ShortcutInfo info =
-                    new android.content.pm.ShortcutInfo.Builder(ctx(), pkg + "-" + slot)
-                            .setShortLabel(label(pkg) + CloneSlots.description(slot).replace("分身 ", ""))
-                            .setIcon(android.graphics.drawable.Icon.createWithBitmap(bmp))
-                            .setIntent(intent).build();
-            sm.requestPinShortcut(info, null);
-            Toast.makeText(ctx(), "已请求添加，确认桌面弹窗", Toast.LENGTH_LONG).show();
-        } catch (Exception e) {
-            Toast.makeText(ctx(), "添加失败：" + e.getMessage(), Toast.LENGTH_LONG).show();
+            Object ops = ctx().getSystemService(android.content.Context.APP_OPS_SERVICE);
+            java.lang.reflect.Method m = ops.getClass().getMethod(
+                    "checkOpNoThrow", int.class, int.class, String.class);
+            int mode = (Integer) m.invoke(ops, 10017,
+                    android.os.Process.myUid(), ctx().getPackageName());
+            return mode == android.app.AppOpsManager.MODE_ALLOWED;
+        } catch (Throwable e) {
+            return true;
         }
+    }
+
+    private void openShortcutPermSettings() {
+        String pkg = ctx().getPackageName();
+        android.content.Intent[] attempts = {
+                new android.content.Intent("miui.intent.action.APP_PERM_EDITOR")
+                        .setClassName("com.miui.securitycenter",
+                                "com.miui.permcenter.permissions.PermissionsEditorActivity")
+                        .putExtra("extra_pkgname", pkg),
+                new android.content.Intent("miui.intent.action.APP_PERM_EDITOR")
+                        .putExtra("extra_pkgname", pkg),
+                new android.content.Intent(
+                        android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
+                        .setData(android.net.Uri.parse("package:" + pkg)),
+        };
+        for (android.content.Intent intent : attempts) {
+            try { ctx().startActivity(intent); return; }
+            catch (Throwable ignored) { }
+        }
+    }
+
+    private void addShortcut(String pkg, int slot) {
+        if (!shortcutPermAllowed()) {
+            Toast.makeText(ctx(), "需要先允许「桌面快捷方式」权限，授权后自动继续创建",
+                    Toast.LENGTH_LONG).show();
+            openShortcutPermSettings();
+            new Thread(() -> {
+                for (int i = 0; i < 45; i++) {
+                    try { Thread.sleep(2000); } catch (InterruptedException e) { return; }
+                    if (shortcutPermAllowed()) {
+                        main.post(() -> addShortcutInternal(pkg, slot));
+                        return;
+                    }
+                }
+            }).start();
+            return;
+        }
+        addShortcutInternal(pkg, slot);
+    }
+
+    private void addShortcutInternal(String pkg, int slot) {
+        if (pinShortcut(pkg, slot))
+            Toast.makeText(ctx(), "已请求添加，确认桌面弹窗", Toast.LENGTH_LONG).show();
+        else
+            Toast.makeText(ctx(), "添加失败：桌面不支持或图标生成失败", Toast.LENGTH_LONG).show();
     }
 
     private void batchPickApp() {

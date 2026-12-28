@@ -3,17 +3,17 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Landroid/content/DialogInterface$OnClickListener;
+.implements Lio/github/cherwing/mixspacepp/ManagementActivity$Done;
 
 
 # instance fields
 .field public final synthetic f$0:Lio/github/cherwing/mixspacepp/ManagementActivity;
 
-.field public final synthetic f$1:Landroid/widget/EditText;
+.field public final synthetic f$1:Landroid/app/AlertDialog;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lio/github/cherwing/mixspacepp/ManagementActivity;Landroid/widget/EditText;)V
+.method public synthetic constructor <init>(Lio/github/cherwing/mixspacepp/ManagementActivity;Landroid/app/AlertDialog;)V
     .locals 0
 
     .line 0
@@ -21,22 +21,22 @@
 
     iput-object p1, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda16;->f$0:Lio/github/cherwing/mixspacepp/ManagementActivity;
 
-    iput-object p2, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda16;->f$1:Landroid/widget/EditText;
+    iput-object p2, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda16;->f$1:Landroid/app/AlertDialog;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final onClick(Landroid/content/DialogInterface;I)V
+.method public final run(Ljava/lang/String;I)V
     .locals 2
 
     .line 0
     iget-object v0, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda16;->f$0:Lio/github/cherwing/mixspacepp/ManagementActivity;
 
-    iget-object v1, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda16;->f$1:Landroid/widget/EditText;
+    iget-object v1, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda16;->f$1:Landroid/app/AlertDialog;
 
-    invoke-static {v0, v1, p1, p2}, Lio/github/cherwing/mixspacepp/ManagementActivity;->$r8$lambda$QgaQh_HJBRrAUhSJc6LP2La9dvo(Lio/github/cherwing/mixspacepp/ManagementActivity;Landroid/widget/EditText;Landroid/content/DialogInterface;I)V
+    invoke-static {v0, v1, p1, p2}, Lio/github/cherwing/mixspacepp/ManagementActivity;->$r8$lambda$ZN3su5fXHBbT6-nf8ze0PLJp7wY(Lio/github/cherwing/mixspacepp/ManagementActivity;Landroid/app/AlertDialog;Ljava/lang/String;I)V
 
     return-void
 .end method

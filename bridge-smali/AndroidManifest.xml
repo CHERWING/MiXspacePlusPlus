@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:compileSdkVersion="37" android:compileSdkVersionCodename="17" package="io.github.cherwing.mixspacepp" platformBuildVersionCode="37" platformBuildVersionName="17">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:compileSdkVersion="37" android:compileSdkVersionCodename="17" package="io.github.cherwing.mixspacepp" android:versionCode="10091" android:versionName="1.2.71" platformBuildVersionCode="37" platformBuildVersionName="17">
     <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"/>
     <queries>
         <intent>
@@ -17,7 +17,7 @@
             </intent-filter>
         </activity>
         <activity android:exported="false" android:label="分身管理" android:name=".ManagementActivity"/>
-        <activity android:exported="true" android:excludeFromRecents="true" android:name=".ShortcutActivity" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+        <activity android:exported="true" android:excludeFromRecents="true" android:name=".ShortcutActivity" android:theme="@android:style/Theme.NoDisplay"/>
         <provider android:authorities="io.github.cherwing.mixspacepp.XposedService" android:exported="true" android:name="io.github.libxposed.service.XposedProvider"/>
     </application>
 </manifest>

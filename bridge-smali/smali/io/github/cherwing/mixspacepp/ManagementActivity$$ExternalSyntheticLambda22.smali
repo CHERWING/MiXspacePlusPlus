@@ -3,7 +3,7 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Ljava/util/Comparator;
+.implements Landroid/content/DialogInterface$OnClickListener;
 
 
 # instance fields
@@ -24,19 +24,13 @@
 
 
 # virtual methods
-.method public final compare(Ljava/lang/Object;Ljava/lang/Object;)I
+.method public final onClick(Landroid/content/DialogInterface;I)V
     .locals 1
 
     .line 0
     iget-object v0, p0, Lio/github/cherwing/mixspacepp/ManagementActivity$$ExternalSyntheticLambda22;->f$0:Lio/github/cherwing/mixspacepp/ManagementActivity;
 
-    check-cast p1, Landroid/content/pm/ApplicationInfo;
+    invoke-static {v0, p1, p2}, Lio/github/cherwing/mixspacepp/ManagementActivity;->$r8$lambda$TfGq4--d4aZJGA3UKFl8QxHW7WI(Lio/github/cherwing/mixspacepp/ManagementActivity;Landroid/content/DialogInterface;I)V
 
-    check-cast p2, Landroid/content/pm/ApplicationInfo;
-
-    invoke-static {v0, p1, p2}, Lio/github/cherwing/mixspacepp/ManagementActivity;->$r8$lambda$V3ByfC4iJImSxK7I_yOi3f9q9_M(Lio/github/cherwing/mixspacepp/ManagementActivity;Landroid/content/pm/ApplicationInfo;Landroid/content/pm/ApplicationInfo;)I
-
-    move-result p1
-
-    return p1
+    return-void
 .end method

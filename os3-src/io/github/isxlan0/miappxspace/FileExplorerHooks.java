@@ -9,6 +9,7 @@ import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.view.Gravity;
+import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -85,8 +86,133 @@ final class FileExplorerHooks {
                     }
                 }));
         // The actual category-tile tap route (see class doc).
-        stage("category-click", () -> HookReflect.findAndHookMethod(
-                "com.android.fileexplorer.fragment.file.home.HomeFileFragment$4", loader,
+        stage("category-click", () -> {
+            // OS3: $4 is the click listener. OS4: $4 exists but is a
+            // ViewOutlineProvider, the listener moved to $3; findClass alone
+            // cannot tell, so try hooking and fall back on failure.
+            try {
+                hookCategoryClick(
+                    "com.android.fileexplorer.fragment.file.home.HomeFileFragment$4");
+            } catch (Throwable os4) {
+                Hooks.log(ProfileHook.TAG + ": OS3 file-explorer $4 click hook"
+                        + " failed (" + os4 + "), trying $3");
+                hookCategoryClick(
+                    "com.android.fileexplorer.fragment.file.home.HomeFileFragment$3");
+            }
+        });
+        // Generic route: every category tile (home, more-list, NAS) goes
+        // through CategoryEntryClickListener.onClick(View) with the entity
+        // in the view tag. OS4 home tile click did not reach $3.onClickEntry
+        // on device, so intercept here too and log the route name.
+        stage("category-click-generic", () -> HookReflect.findAndHookMethod(
+                "com.android.fileexplorer.model.category.CategoryEntryClickListener",
+                loader, "onClick", View.class, new HookCallback() {
+                    @Override protected void beforeHookedMethod(Param m) throws Throwable {
+                        View view = (View) m.args[0];
+                        if (view == null) return;
+                        Class<?> rId = HookReflect.findClass(
+                                "com.android.fileexplorer.R$id", loader);
+                        int tagId = rId.getField("category_item").getInt(null);
+                        Object entity = view.getTag(tagId);
+                        if (entity == null) return;
+                        Object index = Reflect.call(entity, "getIndex");
+                        Hooks.log(ProfileHook.TAG + ": file-explorer route=generic"
+                                + " category click index=" + index);
+                        if (!"xspace".equals(index)) return;
+                        List<Integer> ids = new ArrayList<>();
+                        List<String> paths = new ArrayList<>();
+                        collectSpaces(ids, paths);
+                        Hooks.log(ProfileHook.TAG + ": file-explorer route=generic"
+                                + " xspace click spaces=" + ids);
+                        if (ids.size() <= 1) return;
+                        Activity activity = activityOf(view.getContext());
+                        if (activity == null) return;
+                        m.setResult(null);
+                        picker(activity, ids, paths, path -> open(activity, path));
+                    }
+                }));
+        // OS4 browse page "来源" list: HomeSourceAdapter row click goes to
+        // HomeFileFragment.lambda$initSourceListView$4(entity), which
+        // navigates straight to the 999 path for index=xspace.
+        stage("source-click", () -> HookReflect.findAndHookMethod(
+                "com.android.fileexplorer.fragment.file.home.HomeFileFragment",
+                loader, "lambda$initSourceListView$4",
+                HookReflect.findClass(
+                    "com.android.fileexplorer.model.category.FileCategoryEntity", loader),
+                new HookCallback() {
+                    @Override protected void beforeHookedMethod(Param m) throws Throwable {
+                        Object entity = m.args[0];
+                        if (entity == null) return;
+                        Object index = Reflect.call(entity, "getIndex");
+                        Hooks.log(ProfileHook.TAG + ": file-explorer route=source"
+                                + " click index=" + index);
+                        if (!"xspace".equals(index)) return;
+                        List<Integer> ids = new ArrayList<>();
+                        List<String> paths = new ArrayList<>();
+                        collectSpaces(ids, paths);
+                        if (ids.size() <= 1) return;
+                        Object act = Reflect.call(m.thisObject, "getActivity");
+                        if (!(act instanceof Activity)) return;
+                        Activity activity = (Activity) act;
+                        m.setResult(null);
+                        picker(activity, ids, paths, path -> open(activity, path));
+                    }
+                }));
+        stage("volume-click", () -> HookReflect.findAndHookMethod(
+                "com.android.fileexplorer.adapter.recycle.viewholder.VHStorageVolumeView$1",
+                loader, "onClick", View.class, new HookCallback() {
+                    @Override protected void beforeHookedMethod(Param m) throws Throwable {
+                        try {
+                        View view = (View) m.args[0];
+                        Object holder = HookReflect.getObjectField(m.thisObject, "this$0");
+                        Object data = HookReflect.getObjectField(holder, "mData");
+                        Object info = data == null ? null
+                                : HookReflect.getObjectField(data, "storageInfo");
+                        Object pathObj = info == null ? null : Reflect.call(info, "getPath");
+                        String path = pathObj == null ? "" : String.valueOf(pathObj);
+                        Hooks.log(ProfileHook.TAG + ": file-explorer route=volume"
+                                + " click path=" + path);
+                        String norm = path.endsWith("/") && path.length() > 1
+                                ? path.substring(0, path.length() - 1) : path;
+                        if (!norm.endsWith("/999")) return;
+                        List<Integer> ids = new ArrayList<>();
+                        List<String> paths = new ArrayList<>();
+                        collectSpaces(ids, paths);
+                        Hooks.log(ProfileHook.TAG + ": file-explorer route=volume"
+                                + " xspace click spaces=" + ids);
+                        if (ids.size() <= 1 || view == null) return;
+                        Activity activity = activityOf(view.getContext());
+                        if (activity == null) return;
+                        // SAF / DocumentsUI pickers already list clone volumes
+                        // separately; only intercept in the file manager's own
+                        // browsing UI.
+                        String actName = activity.getClass().getName();
+                        String action = activity.getIntent() == null ? null
+                                : activity.getIntent().getAction();
+                        boolean pickerScene = actName.contains("Documents")
+                                || actName.contains("Picker")
+                                || (action != null && (action.contains("OPEN_DOCUMENT")
+                                || action.contains("GET_CONTENT")
+                                || action.contains("PICK")));
+                        Hooks.log(ProfileHook.TAG + ": file-explorer route=volume"
+                                + " scene activity=" + actName + " action=" + action
+                                + " pickerScene=" + pickerScene);
+                        if (pickerScene) return;
+                        m.setResult(null);
+                        picker(activity, ids, paths, p -> open(activity, p));
+                        } catch (Throwable e) {
+                            Hooks.log(ProfileHook.TAG + ": file-explorer route=volume"
+                                    + " failed: " + e);
+                            Hooks.log(e);
+                        }
+                    }
+                }));
+        installAggregate();
+    }
+
+    private static void hookCategoryClick(String clickClass) throws Throwable {
+            HookReflect.findAndHookMethod(
+                clickClass, loader,
                 "onClickEntry",
                 HookReflect.findClass(
                         "com.android.fileexplorer.model.category.FileCategoryEntity", loader),
@@ -108,14 +234,20 @@ final class FileExplorerHooks {
                                     + " not intercepted, spaces=" + ids);
                             return; // stock single-space route
                         }
-                        Object fragment = HookReflect.getObjectField(m.thisObject, "this$0");
+                        Object fragment = null;
+                        try { fragment = HookReflect.getObjectField(m.thisObject, "this$0"); }
+                        catch (Throwable missing) { fragment = HookReflect.getObjectField(m.thisObject, "a"); }
+                        final Object fragmentRef = fragment;
                         Object activity = Reflect.call(fragment, "getActivity");
                         if (!(activity instanceof Activity)) return; // let stock try
                         m.setResult(null);
                         picker((Activity) activity, ids, paths,
-                                path -> navigate(fragment, path));
+                                path -> navigate(fragmentRef, path));
                     }
-                }));
+                });
+    }
+
+    private static void installAggregate() {
         // Category aggregation: append clone-space media files to the
         // stock MediaStore category query (which only sees user 0).
         stage("category-aggregate", () -> HookReflect.findAndHookMethod(
@@ -265,7 +397,7 @@ final class FileExplorerHooks {
         box.setPadding(pad, Math.round(16 * density), pad, Math.round(8 * density));
         GradientDrawable bg = new GradientDrawable();
         bg.setColor(surface);
-        bg.setCornerRadius(16 * density);
+        bg.setCornerRadius(20 * density);
         bg.setStroke(Math.max(1, Math.round(density)), border);
         box.setBackground(bg);
         TextView title = new TextView(activity);
@@ -273,14 +405,20 @@ final class FileExplorerHooks {
         title.setTextSize(18);
         title.setTextColor(ink);
         title.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
-        title.setPadding(0, 0, 0, Math.round(12 * density));
+        title.setPadding(0, 0, 0, Math.round(4 * density));
         box.addView(title);
+        TextView subtitle = new TextView(activity);
+        subtitle.setText("共 " + ids.size() + " 个双开空间，点按进入对应空间的文件");
+        subtitle.setTextSize(13);
+        subtitle.setTextColor(muted);
+        subtitle.setPadding(0, 0, 0, Math.round(10 * density));
+        box.addView(subtitle);
         ScrollView scroll = new ScrollView(activity);
         LinearLayout rows = new LinearLayout(activity);
         rows.setOrientation(LinearLayout.VERTICAL);
         scroll.addView(rows);
         int scrollHeight = Math.min(Math.round(420 * density),
-                Math.max(1, ids.size()) * Math.round(64 * density));
+                Math.max(1, ids.size()) * Math.round(66 * density));
         box.addView(scroll, new LinearLayout.LayoutParams(-1, scrollHeight));
         // No AlertDialog button panel: on MIUI themes it renders as a
         // second detached card under the custom view (stacked-layer look).
@@ -297,20 +435,29 @@ final class FileExplorerHooks {
             int id = ids.get(i);
             String path = paths.get(i);
             LinearLayout row = new LinearLayout(activity);
-            row.setOrientation(LinearLayout.VERTICAL);
+            row.setOrientation(LinearLayout.HORIZONTAL);
             row.setGravity(Gravity.CENTER_VERTICAL);
-            row.setPadding(Math.round(4 * density), Math.round(10 * density),
-                    Math.round(4 * density), Math.round(10 * density));
+            row.setPadding(Math.round(4 * density), Math.round(11 * density),
+                    Math.round(4 * density), Math.round(11 * density));
+            LinearLayout texts = new LinearLayout(activity);
+            texts.setOrientation(LinearLayout.VERTICAL);
             TextView name = new TextView(activity);
             name.setText(id == 999 ? "系统双开" : "分身 " + (1001 - id));
             name.setTextSize(16);
             name.setTextColor(ink);
-            row.addView(name);
+            texts.addView(name);
             TextView sub = new TextView(activity);
             sub.setText("用户ID " + id + " · " + path);
             sub.setTextSize(12);
             sub.setTextColor(muted);
-            row.addView(sub);
+            sub.setPadding(0, Math.round(2 * density), 0, 0);
+            texts.addView(sub);
+            row.addView(texts, new LinearLayout.LayoutParams(0, -2, 1f));
+            TextView chevron = new TextView(activity);
+            chevron.setText("›");
+            chevron.setTextSize(22);
+            chevron.setTextColor(muted);
+            row.addView(chevron);
             row.setOnClickListener(v -> { dialog.dismiss(); opener.open(path); });
             rows.addView(row, new LinearLayout.LayoutParams(-1, -2));
             if (i + 1 < ids.size()) {
@@ -320,13 +467,17 @@ final class FileExplorerHooks {
                         Math.max(1, Math.round(density))));
             }
         }
+        android.view.View cancelDivider = new android.view.View(activity);
+        cancelDivider.setBackgroundColor(border);
+        box.addView(cancelDivider, new LinearLayout.LayoutParams(-1,
+                Math.max(1, Math.round(density))));
         TextView cancel = new TextView(activity);
         cancel.setText("取消");
         cancel.setTextSize(15);
         cancel.setTextColor(muted);
-        cancel.setGravity(Gravity.END);
-        cancel.setPadding(Math.round(4 * density), Math.round(12 * density),
-                Math.round(4 * density), Math.round(8 * density));
+        cancel.setGravity(Gravity.CENTER);
+        cancel.setPadding(Math.round(4 * density), Math.round(13 * density),
+                Math.round(4 * density), Math.round(10 * density));
         cancel.setOnClickListener(v -> dialog.dismiss());
         box.addView(cancel, new LinearLayout.LayoutParams(-1, -2));
         try {
@@ -346,11 +497,24 @@ final class FileExplorerHooks {
             bundle.putString("current_directory", path);
             Class<?> detail = HookReflect.findClass(
                     "com.android.fileexplorer.pad.fragment.PadFileDetailFragment", loader);
-            Object info = HookReflect.newInstance(
-                    HookReflect.findClass(
-                            "com.android.fileexplorer.fragment.NavInfo.FragmentMethodAddNavInfo",
-                            loader),
-                    20992, detail, bundle);
+            Object info;
+            try {
+                info = HookReflect.newInstance(
+                        HookReflect.findClass(
+                                "com.android.fileexplorer.fragment.NavInfo.FragmentMethodAddNavInfo",
+                                loader),
+                        20992, detail, bundle);
+            } catch (Throwable os4) {
+                Bundle b = new Bundle();
+                b.putBoolean("bundle_key_page_is_navigator", true);
+                b.putInt("bundle_key_page_navigator_id", 20992);
+                b.putString("current_directory", path);
+                info = HookReflect.newInstance(
+                        HookReflect.findClass(
+                                "com.android.fileexplorer.fragment.NavInfo.HomeCategoryFragmentNavInfo",
+                                loader),
+                        20992, fragment, detail, b);
+            }
             Class<?> navigatorClass = HookReflect.findClass("miuix.navigator.Navigator", loader);
             Object navigator = HookReflect.callStaticMethod(navigatorClass, "get", fragment);
             Reflect.call(navigator, "navigate", info);
