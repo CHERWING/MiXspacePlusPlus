@@ -74,7 +74,117 @@ final class Os4SecurityUi {
             Hooks.log(ProfileHook.TAG + ": OS4 stock-service guard failed: " + e);
             Hooks.log(e);
         }
+        try {
+            installResolver(loader);
+        } catch (Throwable e) {
+            Hooks.log(ProfileHook.TAG + ": OS4 resolver hook failed: " + e);
+            Hooks.log(e);
+        }
         Hooks.log(ProfileHook.TAG + ": OS4 security UI hooks ready");
+    }
+
+    // ---- resolver: n3.d (OS4 sample p081n3/d.java) ----
+    // Stock run() only ever shows main user + 999 (app1/app2 rows), so
+    // extra clones never appear in share/open-with. Fields match OS3
+    // x6.d: b=activity, c=outer, d=original, e=aim pkg, h=dialog
+    // builder; a(int) launches. Builder letters shifted vs OS3:
+    // d(false)=cancelable, i()=icon, y(title), z(view), n(cancel).
+    private static void installResolver(ClassLoader loader) throws Throwable {
+        HookReflect.findAndHookMethod("n3.d", loader, "run", new HookCallback() {
+            @Override protected void beforeHookedMethod(Param m) throws Throwable {
+                Intent outer = (Intent) HookReflect.getObjectField(m.thisObject, "c");
+                String pkg = outer.getStringExtra("android.intent.extra.xspace_resolver_activity_aim_package");
+                if (pkg == null) return;
+                Bundle result = ProfileRpc.call("instances", pkg, -1);
+                int[] ids = result.getIntArray("ids");
+                if (ids == null || ids.length < 2) return;
+                chooser(m.thisObject, outer, pkg, ids, result);
+                m.setResult(null);
+            }
+        });
+        Hooks.log(ProfileHook.TAG + ": OS4 resolver hook ready");
+    }
+
+    private static void chooser(Object runner, Intent outer, String pkg, int[] ids, Bundle names)
+            throws Exception {
+        Activity activity = (Activity) HookReflect.getObjectField(runner, "b");
+        Context context = activity;
+        Intent original = outer.getParcelableExtra("android.intent.extra.xspace_resolver_activity_original_intent");
+        if (original == null) throw new IllegalArgumentException("Missing original Intent");
+        HookReflect.setObjectField(runner, "d", original);
+        HookReflect.setObjectField(runner, "e", pkg);
+        String key = original.getComponent() == null ? pkg : original.getComponent().getClassName();
+        String calling = original.getStringExtra("miui.intent.extra.xspace_resolver_activity_calling_package");
+        if ("com.miui.voiceassist".equals(calling) || "com.google.android.googlequicksearchbox".equals(calling))
+            key = calling + "-" + pkg;
+        final String savedKey = pkg + "|" + key;
+        SharedPreferences prefs = context.getSharedPreferences("miapp_xspace_defaults", 0);
+        Class<?> settings = HookReflect.findClass("android.provider.MiuiSettings$XSpace", context.getClassLoader());
+        int ask = (Integer) HookReflect.callStaticMethod(settings, "getAskType", context, key);
+        int saved = outer.getBooleanExtra(ProfileRouting.FORCE_ASK, false) ? ResolverDefaults.ASK
+                : ResolverDefaults.selected(prefs.getAll(), pkg, key, ask, ids);
+        for (int id : ids) if (id == saved) { launch(runner, original, outer, id); return; }
+        Object builder = HookReflect.getObjectField(runner, "h");
+        Reflect.call(builder, "d", false);
+        Reflect.call(builder, "i");
+        Reflect.call(builder, "y", "选择要使用的应用");
+        LinearLayout content = new LinearLayout(context);
+        content.setOrientation(LinearLayout.VERTICAL);
+        content.setPadding(SecurityUi.dp(context, 20), SecurityUi.dp(context, 6),
+                SecurityUi.dp(context, 20), SecurityUi.dp(context, 8));
+        CheckBox remember = new CheckBox(context);
+        remember.setText("下次默认选择此项，不再提示");
+        LinearLayout list = new LinearLayout(context);
+        list.setOrientation(LinearLayout.VERTICAL);
+        CharSequence label = context.getPackageManager()
+                .getApplicationLabel(context.getPackageManager().getApplicationInfo(pkg, 0));
+        for (int id : ids) {
+            LinearLayout row = new LinearLayout(context);
+            row.setGravity(android.view.Gravity.CENTER_VERTICAL);
+            row.setPadding(SecurityUi.dp(context, 8), SecurityUi.dp(context, 12),
+                    SecurityUi.dp(context, 8), SecurityUi.dp(context, 12));
+            ImageView image = new ImageView(context);
+            android.graphics.drawable.Drawable fresh = context.getPackageManager().getApplicationIcon(pkg);
+            image.setImageDrawable(id == 0 ? fresh
+                    : context.getPackageManager().getUserBadgedIcon(fresh, (UserHandle) HookReflect.newInstance(UserHandle.class, id)));
+            row.addView(image, new LinearLayout.LayoutParams(
+                    SecurityUi.dp(context, 48), SecurityUi.dp(context, 48)));
+            TextView text = new TextView(context);
+            text.setText(CloneSlots.display(names, label, id));
+            text.setTextSize(17);
+            text.setPadding(SecurityUi.dp(context, 16), 0, 0, 0);
+            row.addView(text);
+            row.setContentDescription(label + "，" + SecurityUi.name(id));
+            row.setOnClickListener(v -> {
+                try {
+                    if (remember.isChecked()) prefs.edit().putInt(savedKey, id).apply();
+                    launch(runner, original, outer, id);
+                } catch (Exception e) { SecurityUi.message(context, e); }
+            });
+            list.addView(row);
+        }
+        ScrollView scroll = new ScrollView(context);
+        scroll.addView(list);
+        content.addView(scroll, new LinearLayout.LayoutParams(-1,
+                Math.min(SecurityUi.dp(context, 360), SecurityUi.dp(context, 76) * ids.length)));
+        content.addView(remember);
+        Reflect.call(builder, "z", content);
+        int cancel = context.getResources().getIdentifier(
+                "cancel_button", "string", "com.miui.securitycore");
+        Reflect.call(builder, "n", cancel != 0 ? cancel : android.R.string.cancel,
+                (DialogInterface.OnClickListener) (d, n) -> activity.finish());
+    }
+
+    private static void launch(Object runner, Intent original, Intent outer, int id) throws Exception {
+        Class<?> compat = HookReflect.findClass("miui.securityspace.XSpaceIntentCompat",
+                runner.getClass().getClassLoader());
+        HookReflect.callStaticMethod(compat, "prepareToLeaveUser", original,
+                outer.getIntExtra("io.github.cherwing.mixspacepp.source_user", 0));
+        original.putExtra("android.intent.extra.xspace_userid_selected", true);
+        original.putExtra("android.intent.extra.picked_user_id", id);
+        android.util.Log.i(ProfileHook.TAG, "Selected package=" + original.getComponent()
+                + " actualUser=" + id);
+        Reflect.call(runner, "a", id);
     }
 
     private static int resId(Context c, String name) {
